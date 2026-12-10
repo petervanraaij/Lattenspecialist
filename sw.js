@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lattenspecialist-v162-pakketverschillen';
+const CACHE_NAME = 'lattenspecialist-v163-kanten-uitleg';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -6,12 +6,12 @@ const APP_SHELL = [
   '/waxstick-offer.js?v=20261109-1',
   '/waxstick-offer.css?v=20261109-1',
   '/onderhoud-kiezen.html',
-  '/treatment-overview.js?v=20261210-pakketten',
+  '/treatment-overview.js?v=20261210-kanten-uitleg',
   '/treatment-overview.css?v=20261101-gold-3',
   '/webshop.html',
   '/homepage.css?v=20261210-pakketten-bovenaan',
   '/homepage.js?v=3',
-  '/maintenance-selection.js?v=20261210-pakketten',
+  '/maintenance-selection.js?v=20261210-kanten-uitleg',
   '/manual-maintenance.js?v=20261210-pakketten',
   '/maintenance-guide-ui.js?v=20261101-gold-3',
   '/maintenance-guide.css?v=20261030-materials-3',
