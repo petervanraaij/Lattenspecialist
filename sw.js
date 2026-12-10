@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lattenspecialist-v164-racing-diamant';
+const CACHE_NAME = 'lattenspecialist-v165-waxverschil';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -6,7 +6,7 @@ const APP_SHELL = [
   '/waxstick-offer.js?v=20261109-1',
   '/waxstick-offer.css?v=20261109-1',
   '/onderhoud-kiezen.html',
-  '/treatment-overview.js?v=20261210-racing-diamant',
+  '/treatment-overview.js?v=20261210-waxverschil',
   '/treatment-overview.css?v=20261101-gold-3',
   '/webshop.html',
   '/homepage.css?v=20261210-pakketten-bovenaan',

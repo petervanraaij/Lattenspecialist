@@ -9,10 +9,10 @@
   function group(scope) {
     const standard=[],extra=[];
     if(scope.tier){
-      standard.push('Vloeibaar reinigen volgens productinstructie; belag volledig laten drogen.');
-      if(scope.tier==='standaard')standard.push('Hot scraping: oude waxresten en vervuiling zoveel mogelijk verwijderen met warme reinigingswax.');
-      standard.push('Belag vullen met Holmenkol BetaMix hotwax, laten afkoelen, afschrapen en bestaande structuur vrijborstelen.');
-      if(scope.tier==='standaard')standard.push('Belag polijsten.');
+      if(scope.tier==='standaard')standard.push('Hot scraping: intensieve waxreiniging om oude waxresten en vervuiling zoveel mogelijk te verwijderen.');
+      standard.push('Belag zorgvuldig schoonmaken en voorbereiden op de waxbeurt.');
+      standard.push('Verzorgen met Holmenkol BetaMix hotwax, zorgvuldig afwerken en de bestaande structuur vrijborstelen.');
+      if(scope.tier==='standaard')standard.push('Belag polijsten: extra polijstafwerking van het glijvlak.');
       if(scope.filing)standard.push(scope.tier==='standaard'?'Uitgebreide handmatige kantentuning, met hoogwaardige racing-diamantvijlen voor een extra fijne kantenafwerking.':'Kanten op de afgesproken hoek slijpen en zorgvuldig afwerken voor grip en controle.');
     }
     if(!scope.tier&&scope.filing)standard.push(...filing);
@@ -23,6 +23,7 @@
     if(!scope.tier&&scope.premium&&!scope.premiumIncluded)extra.push({title:'Premium slijpen',fee:price(rates().premiumFiling)+' per materiaal',steps:['Na de standaardbewerking fijn afwerken met Racing File S.','Resterende bramen nalopen met World Cup-diamant medium.','Dezelfde afgesproken hoek aanhouden; geen automatische hoekwijziging.']});
     if(waxes[scope.finishWax])extra.push({title:'Extra eindwax · '+waxes[scope.finishWax][0],fee:scope.tier||scope.finishWax==='performance'?'ski’s '+price(rates().purpleSki)+' · snowboard '+price(rates().purpleSnowboard):price(rates().extraEndWax)+' per materiaal',steps:['Eerst de rode basis aanbrengen, laten afkoelen en overtollige wax afschrapen. Base Brushing & Finishing: bestaande structuur vrijborstelen en belag polijsten.','Daarna de gekozen eindwax aanbrengen, laten afkoelen en overtollige wax afschrapen. Base Brushing & Finishing: bestaande structuur vrijborstelen en belag polijsten.',waxes[scope.finishWax][1]+'.']});
     if(scope.intensive)extra.push({title:'Hot Scraping – intensieve warmwaxreiniging',fee:price(rates().intensiveCleaning)+' per materiaal',steps:['Een vrijwillige aanvulling die je vooraf zelf kiest; normale voorbereiding blijft inbegrepen.','Bij Hot Scraping brengen we warme reinigingswax aan en schrapen we die af terwijl de wax nog warm is. Zo nemen we extra vuil en oude waxresten mee vóór de nieuwe waxbeurt.']});
+    if(scope.tier)extra.filter(item=>item.title.startsWith('Extra eindwax')).forEach(item=>{item.steps=['Extra eindwax bovenop de BetaMix-basis, met een verzorgde borstelafwerking.',waxes[scope.finishWax][1]+'.'];});
     if(scope.tier==='basis')extra.forEach(item=>{item.steps=item.steps.map(step=>step.replace(' en polijsten we het belag','').replace(' en belag polijsten',''));});
     return {title:scope.title||'Gekozen behandeling',standard,extra,training:!!scope.training,yellowPractice:!!scope.yellowPractice};
   }
