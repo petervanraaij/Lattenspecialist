@@ -2,7 +2,7 @@
 export function maintenancePriceQuote(selection,extras={}){
  if(!selection)return null;
  const value=typeof selection==='string'?JSON.parse(selection):selection;
- const prices={basis_wax:[1995,2495],basis_slijpen:[3495,3995],standaard_wax:[2495,2995],standaard_slijpen:[4245,4745],brons:[1995,2495],slijpen:[2495,2995],zilver:[3495,3995],goud:[4245,4745],platinum:[4995,5495]};
+ const prices={opslagwax:[1495,1995],basis_wax:[1995,2495],basis_slijpen:[3495,3995],standaard_wax:[2495,2995],standaard_slijpen:[4245,4745],brons:[1995,2495],slijpen:[2495,2995],zilver:[3495,3995],goud:[4245,4745],platinum:[4995,5495]};
  let cents=0,cleaning=0;
  for(const [id,p]of Object.entries(value.p)){
   cents+=p.s*prices[id][0]+p.b*prices[id][1];

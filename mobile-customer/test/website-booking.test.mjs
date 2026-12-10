@@ -35,10 +35,10 @@ const chosen=d=>JSON.parse(new URL(d.querySelector('#packageRequest').href).sear
 const waxChoices={beta:'Holmenkol BetaMix Red (standaard inbegrepen)',alpha:'Holmenkol AlphaMix Yellow (+ € 2,50)',ultra:'Holmenkol UltraMix Blue (+ € 2,50)',performance:'Performance Wax (ski + € 5,00 · snowboard + € 7,50)'};
 
 const ids=['basis_wax','basis_slijpen','standaard_wax','standaard_slijpen'];
-test('four offers form two groups and every link targets the corresponding choice card',async t=>{
+test('five offers include storage wax and every link targets the corresponding choice card',async t=>{
  const {d}=homepage(t);const landing=new JSDOM(await read('index.html'));t.after(()=>landing.window.close());
- assert.deepEqual([...d.querySelectorAll('[data-package] .price-row strong')].map(e=>e.textContent),['€ 19,95','€ 24,95','€ 34,95','€ 39,95','€ 24,95','€ 29,95','€ 42,45','€ 47,45']);assert.equal(d.querySelectorAll('[data-package]').length,4);assert.equal(d.querySelectorAll('.package-grid--packages > [data-package]').length,4);
- assert.equal(landing.window.document.querySelectorAll('.offer-grid--packages > .offer-card').length,4);
+ assert.deepEqual([...d.querySelectorAll('[data-package] .price-row strong')].map(e=>e.textContent),['€ 19,95','€ 24,95','€ 34,95','€ 39,95','€ 24,95','€ 29,95','€ 42,45','€ 47,45','€ 14,95','€ 19,95']);assert.equal(d.querySelectorAll('[data-package]').length,5);assert.equal(d.querySelectorAll('.package-grid--packages > [data-package]').length,5);
+ assert.equal(landing.window.document.querySelectorAll('.offer-grid--packages > .offer-card').length,5);
  for(const id of ids){const card=landing.window.document.querySelector(`[data-offer-card=${id}]`);assert.equal(new URL(card.querySelector('a').getAttribute('href'),'https://lattenspecialist.nl').hash,'#'+d.querySelector(`[data-package=${id}]`).id);}
  assert.equal(d.querySelectorAll('[name=homepageCleaning],[name=homepagePremium]').length,0);
  assert.equal(chosen(d),null);
@@ -83,4 +83,11 @@ test('rental is absent from public pages, the form, customer app, sitemap and ol
  }
  const page=await setup(t,{url:'https://lattenspecialist.nl/afspraak.html?dienst=verhuur'});assert.equal(page.d.querySelector('[name=service]:checked').value,'Onderhoud');
  assert.equal(page.d.querySelector('#rentalFields').hidden,true);
+});
+
+test('storage wax uses its own price, survives mixed booking and does not offer a finishing wax',async t=>{
+ const page=homepage(t);change(page.w,page.d.querySelector('#opslagwax-ski'),'1');change(page.w,page.d.querySelector('#opslagwax-snowboard'),'1');const value=chosen(page.d);assert.equal(page.model.estimate(value).total,34.9);assert.equal(value.p.opslagwax.w,'beta');
+ const book=await setup(t,{url:page.d.querySelector('#packageRequest').href});complete(book.w,book.f);submit(book.w,book.f);await turn();await turn();assert.equal(book.posts.length,1);const {readAndValidateLattenspecialist}=await import('../../worker/src/index.js');assert.equal(readAndValidateLattenspecialist(book.posts[0]).data.priceQuote.knownTotalCents,3490);assert.match(book.posts[0].notes || book.posts[0].message || JSON.stringify(book.posts[0]),/waxlaag blijft zitten/);
+ const direct=await setup(t,{url:'https://lattenspecialist.nl/afspraak.html?pakket=Opslagwax&wax=performance'});assert.equal(direct.f.elements.package.value,'Opslagwax');assert.equal(direct.f.elements.performanceWax.disabled,true);change(direct.w,direct.f.elements.pickupDate,'In overleg');direct.f.elements.name.value='Opslag test';direct.f.elements.phone.value='0612345678';direct.f.elements.email.value='test@example.test';direct.f.elements.privacyConsent.checked=true;submit(direct.w,direct.f);await turn();await turn();assert.equal(direct.posts.length,1);assert.equal(readAndValidateLattenspecialist(direct.posts[0]).data.priceQuote.knownTotalCents,1495);
+ const invalid={p:{opslagwax:{s:1,b:0,w:'performance',u:false}},e:{},u:false};assert.equal(page.model.normalize(invalid),null);
 });
