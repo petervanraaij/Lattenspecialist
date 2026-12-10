@@ -13,7 +13,7 @@
       if(scope.tier==='standaard')standard.push('Hot scraping: oude waxresten en vervuiling zoveel mogelijk verwijderen met warme reinigingswax.');
       standard.push('Belag vullen met Holmenkol BetaMix hotwax, laten afkoelen, afschrapen en bestaande structuur vrijborstelen.');
       if(scope.tier==='standaard')standard.push('Belag polijsten.');
-      if(scope.filing)standard.push(scope.tier==='standaard'?'Waar mogelijk ontbramen, tunen, op de afgesproken hoek slijpen en afwerken met diamantvijlen.':'Waar mogelijk ontbramen en op de afgesproken hoek slijpen.');
+      if(scope.filing)standard.push(scope.tier==='standaard'?'Uitgebreide handmatige kantentuning met extra bewerkingsstappen en een fijne kantenafwerking.':'Kanten op de afgesproken hoek slijpen en zorgvuldig afwerken voor grip en controle.');
     }
     if(!scope.tier&&scope.filing)standard.push(...filing);
     if(!scope.tier&&scope.wax)standard.push(...waxing);
