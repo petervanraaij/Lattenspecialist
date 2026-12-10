@@ -766,7 +766,7 @@
 
 /* Compact homepage: each subject has one home. */
 .home-page .section{padding:40px 0}.home-page .section-head{margin-bottom:24px}.home-page .section h2{font-size:clamp(1.7rem,2.7vw,2.5rem)}
-.home-page .hero-bg{background-image:url('images/werkplaats-chalet-zonder-stoelen.webp');background-position:center 56%}.home-page .hero-grid{min-height:360px;padding:40px 0}.home-page .hero h1{font-size:clamp(2.4rem,4vw,3.8rem)}.home-page .hero-lead{margin-top:16px}.home-page .hero-actions{margin-top:20px}
+.home-page .hero-bg{background-image:url('images/werkplaats-wamel.webp');background-position:center 56%}.home-page .hero-grid{min-height:360px;padding:40px 0}.home-page .hero h1{font-size:clamp(2.4rem,4vw,3.8rem)}.home-page .hero-lead{margin-top:16px}.home-page .hero-actions{margin-top:20px}
 .home-comparison{display:grid;grid-template-columns:1fr 1fr;gap:32px}.home-comparison h3{margin:8px 0}.home-comparison p{margin:0;line-height:1.6}.home-extras{margin-top:24px;padding-top:16px;border-top:1px solid #ded6c6}.home-extras p{margin:8px 0;font-size:.94rem}
 .workshop-gallery{display:grid;grid-template-columns:1fr 1fr;gap:24px}.workshop-gallery figure{margin:0;min-width:0}.workshop-gallery img{width:100%;height:280px;object-fit:cover;object-position:center 55%;border-radius:8px}.workshop-gallery figcaption{font-size:.88rem;color:#615b50;padding-top:9px}
 .home-page .brand-offer{padding:24px 0}.waxstick-strip{display:flex;align-items:center;gap:28px}.waxstick-strip>a:first-child{flex:0 0 120px}.waxstick-strip img{object-fit:contain;display:block}.waxstick-strip h2{margin:0 0 8px;font-size:1.5rem}.waxstick-strip p{margin:0;line-height:1.6}.waxstick-strip>.quiet-link{margin-left:auto}
