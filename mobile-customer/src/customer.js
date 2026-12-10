@@ -173,13 +173,10 @@ window.addEventListener('message', event => {
 });
 $('reloadBooking').addEventListener('click', loadBooking);
 function requestBooking(values) { bookingPrefill=values; if(activeScreen==='aanvragen') sendPrefill(); else location.hash='aanvragen'; }
-$('requestRental').addEventListener('click', () => requestBooking({service:'Verhuur'}));
 
 async function loadOffers() {
   const request=++offersRequest;
   $('packages').innerHTML='<p>Pakketten ophalen…</p>';
-  $('inventory').innerHTML='<p>Dakkoffer ophalen…</p>';
-  $('requestRental').hidden=true;
   await Promise.allSettled([
     (async () => {
       try {
@@ -191,22 +188,13 @@ async function loadOffers() {
         $('packages').innerHTML=cards.map(card => {
           const tier=card.querySelector('.tier')?.textContent.trim() || '';
           const name=card.querySelector('h3')?.textContent || tier;
+          const packageName=(tier.startsWith('Basis')?'Basis ':tier.startsWith('Standaard')?'Standaard ':'')+name.toLowerCase();
           const prices=[...card.querySelectorAll('.price-row > div')].map(p=>`<div><small>${escape(p.querySelector('small')?.textContent)}</small><strong>${escape(p.querySelector('strong')?.textContent)}</strong></div>`).join('');
           const points=[...card.querySelectorAll('li')].map(li=>`<li>${escape(li.textContent)}</li>`).join('');
-          return `<article class="card"><span class="tag">${escape(tier)}</span><h2>${escape(name)}</h2><div class="price-row">${prices}</div><ul class="package-features">${points}</ul><p class="muted">Inclusief btw.</p><button class="button dark" type="button" data-package="${escape(tier)}">${escape(tier)} aanvragen</button></article>`;
+          return `<article class="card"><span class="tag">${escape(tier)}</span><h2>${escape(name)}</h2><div class="price-row">${prices}</div><ul class="package-features">${points}</ul><p class="muted">Inclusief btw.</p><button class="button dark" type="button" data-package="${escape(packageName)}">${escape(packageName)} aanvragen</button></article>`;
         }).join('');
       } catch { if(request===offersRequest)$('packages').innerHTML=fail('De actuele pakketten en prijzen zijn niet bereikbaar. Vernieuw het aanbod of bekijk de website.'); }
     })(),
-    (async () => {
-      try {
-        const data=await fetchResource(`${SITE}/data/aanbod.json`);
-        if(request!==offersRequest)return;
-        if(!Array.isArray(data.items))throw new Error();
-        const roofBoxes=data.items.filter(item=>item.type==='Dakkoffer met daksteunen');
-        $('inventory').innerHTML=roofBoxes.length ? roofBoxes.map(item=>`<article class="card"><span class="eyebrow">${escape(item.type)}</span><h3>${escape(item.title)}</h3><p>${escape(item.details)}</p><span class="availability ${item.available?'':'unavailable'}">${item.available?'Op aanvraag beschikbaar':'Momenteel verhuurd'}</span></article>`).join('') : '<div class="card"><h3>Dakkoffer huren</h3><p>De dakkoffer is momenteel niet beschikbaar. App ons om de mogelijkheden voor jouw huurperiode te bespreken.</p></div>';
-        $('requestRental').hidden=!roofBoxes.some(item=>item.available===true);
-      } catch { if(request===offersRequest)$('inventory').innerHTML=fail('De beschikbaarheid van de dakkoffer kon niet worden opgehaald. Vernieuw of neem contact op via WhatsApp.'); }
-    })()
   ]);
 }
 $('packages').addEventListener('click', event => {

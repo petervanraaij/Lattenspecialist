@@ -13,7 +13,7 @@ function catalogue(t,url='https://lattenspecialist.nl/onderhoud-kiezen.html'){
  const w=dom.window,d=w.document;[selection,choice].forEach(code=>w.eval(code));
  return{w,d,next:()=>d.getElementById('packageRequest').href};
 }
-function appointment(t,url='https://lattenspecialist.nl/afspraak.html?pakket=Koper'){
+function appointment(t,url='https://lattenspecialist.nl/afspraak.html?pakket=Basis%20waxen'){
  const dom=new JSDOM(bookingHtml,{url,runScripts:'outside-only'});t.after(()=>dom.window.close());
  const w=dom.window,d=w.document,posts=[];
  w.LATTENSPECIALIST_BOOKING={endpoint:'https://example.invalid',turnstileSiteKey:'synthetic-public-key'};
@@ -27,34 +27,6 @@ function appointment(t,url='https://lattenspecialist.nl/afspraak.html?pakket=Kop
 const submit=async page=>{page.f.dispatchEvent(new page.w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();};
 function twoWaxedSkis(t){const page=catalogue(t);change(page.w,page.d.getElementById('brons-ski'),'2');return page;}
 
-test('optional cleaning defaults to zero and can be declined in the single appointment flow, with correct extras totals',async t=>{
- const catalog=twoWaxedSkis(t);
- assert.equal(catalog.d.getElementById('testReservationDialog'),null);
- assert.equal(catalog.d.querySelector('script[src*=test-reservation-modal]'),null);
- assert.equal(catalog.d.getElementById('brons-cleaning').value,'0');
- const next=new URL(catalog.next());assert.equal(next.pathname,'/afspraak.html');assert.ok(next.searchParams.get('keuze'));
- const page=appointment(t,next.href),{w,d,f,posts}=page;
- assert.equal(f.elements.firstWaxCount.value,'0');assert.equal(f.elements.waxstickCount.value,'0');
- assert.match(d.getElementById('requestSummary').textContent,/39,90/);
- change(w,f.elements.firstWaxCount,'2');change(w,f.elements.waxstickCount,'1');assert.match(d.getElementById('requestSummary').textContent,/67,40/);
- change(w,f.elements.firstWaxCount,'0');assert.match(d.getElementById('requestSummary').textContent,/57,40/);
- await submit(page);assert.equal(posts.length,1,d.getElementById('bookingStatus').textContent);
- assert.equal(posts[0].logistics,'Zelf brengen en zelf ophalen');assert.equal(posts[0].address,undefined);assert.equal(posts[0].postcode,undefined);
- assert.match(posts[0].notes,/Standaard reiniging/);assert.match(posts[0].notes,/Natural Skiwax Stick 50g 1x/);assert.doesNotMatch(posts[0].notes,/Extra waxreiniging \d+x/);
- assert.equal(readAndValidateLattenspecialist(posts[0]).data.notes,posts[0].notes.replace(/\s+/g,' ').trim());
-});
-
-test('cleaning cannot exceed waxed material count and invalid optional quantities cannot submit',async t=>{
- const catalog=twoWaxedSkis(t),page=appointment(t,catalog.next()),{w,d,f,posts}=page;
- change(w,f.elements.firstWaxCount,'3');assert.equal(f.checkValidity(),false);await submit(page);assert.equal(posts.length,0);
- for(const bad of ['-1','0.5','21']){change(w,f.elements.firstWaxCount,'0');change(w,f.elements.waxstickCount,bad);assert.equal(f.checkValidity(),false);}
- const onlyEdges=catalogue(t);change(onlyEdges.w,onlyEdges.d.getElementById('slijpen-ski'),'1');
- const edgePage=appointment(t,onlyEdges.next());assert.equal(edgePage.f.elements.firstWaxCount.disabled,true);assert.equal(edgePage.f.elements.firstWaxCount.value,'0');
- const mixed={p:{brons:{s:1,b:0,w:'beta',u:false},slijpen:{s:1,b:0,w:'none',u:false}},e:{},u:false};
- const mixedPage=appointment(t,'https://lattenspecialist.nl/afspraak.html?keuze='+encodeURIComponent(JSON.stringify(mixed)));
- assert.equal(mixedPage.f.elements.firstWaxCount.max,'1');
-});
-
 test('Wednesday bringing preferences cross the Dutch year boundary without promising a collection date',t=>{
  const {w,f,d}=appointment(t),RealDate=w.Date;
  w.Date=class extends RealDate{constructor(...args){super(...(args.length?args:['2026-12-29T23:30:00Z']));}};
@@ -67,54 +39,11 @@ test('Wednesday bringing preferences cross the Dutch year boundary without promi
  assert.match(d.getElementById('requestSummary').textContent,/Brengen 2027-01-06; ophalen op afspraak/);
  assert.doesNotMatch(d.getElementById('requestSummary').textContent,/2027-01-13/);
 });
-
-test('direct booking preserves extra services and a requested Wednesday without calling pickup availability',async t=>{
- const page=appointment(t),{w,d,f,posts}=page;
- change(w,f.elements.firstWaxCount,'1');change(w,f.elements.waxstickCount,'2');
- const date=[...f.elements.pickupDate.options].find(o=>/^\d{4}-/.test(o.value)).value;change(w,f.elements.pickupDate,date);
- assert.match(d.getElementById('requestSummary').textContent,/Hot Scraping \(extra waxreiniging\): 1×/);
- await submit(page);assert.equal(posts.length,1);assert.equal(posts[0].pickupDate,'In overleg');
- assert.match(posts[0].notes,new RegExp(`Brengen ${date}; ophalen op afspraak`));assert.match(posts[0].notes,/Extra waxreiniging 1x/);assert.match(posts[0].notes,/Stick 50g 2x/);
- assert.equal(posts[0].address,undefined);assert.equal(readAndValidateLattenspecialist(posts[0]).data.notes,posts[0].notes.replace(/\s+/g,' ').trim());
+test('waxstick is the only separate checkout extra and never duplicates included standard hot scraping',async t=>{
+ const page=appointment(t,'https://lattenspecialist.nl/afspraak.html?pakket=Standaard%20waxen');assert.equal(page.f.elements.firstWaxCount.value,'0');assert.equal(page.f.elements.firstWaxCount.type,'hidden');
+ change(page.w,page.f.elements.waxstickCount,'2');assert.match(page.d.querySelector('#reservationExtrasTotal').textContent,/59,95/);await submit(page);
+ assert.equal(page.posts.length,1);assert.equal(readAndValidateLattenspecialist(page.posts[0]).data.priceQuote.knownTotalCents,5995);
 });
-
-test('catalogue cleaning reaches the appointment once and remains editable without double charging',async t=>{
- const catalog=twoWaxedSkis(t),clean=catalog.d.getElementById('brons-cleaning');
- assert.equal(clean.value,'0');assert.equal(clean.disabled,false);assert.equal(catalog.d.querySelector('[data-package=slijpen] [name=homepageCleaning]'),null);
- change(catalog.w,clean,'2');assert.match(catalog.d.getElementById('bookingCartTotal').textContent,/49,90/);
- const page=appointment(t,catalog.next()),{w,d,f,posts}=page;
- assert.equal(f.elements.firstWaxCount.value,'2');assert.match(d.getElementById('requestSummary').textContent,/49,90/);
- change(w,f.elements.firstWaxCount,'1');assert.match(d.getElementById('requestSummary').textContent,/44,90/);
- await submit(page);assert.equal(posts.length,1);assert.equal((posts[0].notes.match(/Extra waxreiniging 1x/g)||[]).length,1);
- assert.equal(w.LATTEN_SELECTION.cleaningCount(JSON.parse(posts[0].maintenanceSelection)),0);
- assert.equal(readAndValidateLattenspecialist(posts[0]).data.notes,posts[0].notes.replace(/\s+/g,' ').trim());
-});
-
-test('reducing material counts clamps optional cleaning and the edit URL restores all remaining choices',t=>{
- const catalog=twoWaxedSkis(t);change(catalog.w,catalog.d.getElementById('brons-cleaning'),'2');change(catalog.w,catalog.d.getElementById('brons-ski'),'1');
- assert.equal(catalog.d.getElementById('brons-cleaning').value,'1');assert.match(catalog.d.getElementById('bookingCartTotal').textContent,/24,95/);
- const page=appointment(t,catalog.next()),restored=catalogue(t,page.d.getElementById('editMaintenanceSelection').href);
- assert.equal(restored.d.getElementById('brons-ski').value,'1');assert.equal(restored.d.getElementById('brons-cleaning').value,'1');
- change(catalog.w,catalog.d.getElementById('brons-ski'),'0');assert.equal(catalog.d.getElementById('brons-cleaning').value,'0');assert.equal(catalog.d.getElementById('brons-cleaning').disabled,true);assert.match(catalog.d.getElementById('bookingCartTotal').textContent,/0,00/);
- for(const c of [-1,.5,3])assert.equal(catalog.w.LATTEN_SELECTION.normalize({p:{brons:{s:2,b:0,w:'beta',u:false,c}},e:{},u:false}),null);
-});
-
-test('package cleaning can be explicitly removed in the appointment with the plain package price restored',t=>{
- const value={p:{brons:{s:2,b:0,w:'beta',u:false,c:2}},e:{},u:false};
- const {w,d,f}=appointment(t,'https://lattenspecialist.nl/afspraak.html?keuze='+encodeURIComponent(JSON.stringify(value)));
- assert.equal(f.elements.firstWaxCount.value,'2');assert.match(d.getElementById('requestSummary').textContent,/49,90/);
- change(w,f.elements.firstWaxCount,'0');assert.match(d.getElementById('requestSummary').textContent,/39,90/);assert.doesNotMatch(d.getElementById('requestSummary').textContent,/49,90/);
- const editUrl=d.getElementById('editMaintenanceSelection').href,edited=w.LATTEN_SELECTION.parse(new URL(editUrl).searchParams.get('keuze'));
- assert.equal(w.LATTEN_SELECTION.cleaningCount(edited),0,'Declining cleaning must survive the edit link');
- const restored=catalogue(t,editUrl);assert.equal(restored.d.getElementById('brons-cleaning').value,'0');assert.match(restored.d.getElementById('bookingCartTotal').textContent,/39,90/);
- const back=appointment(t,restored.next());assert.equal(back.f.elements.firstWaxCount.value,'0');assert.match(back.d.getElementById('requestSummary').textContent,/39,90/);
-});
-
-test('editing retains a preferred cleaning package and distributes newly chosen cleaning without duplication',t=>{
- const value={p:{brons:{s:1,b:0,w:'beta',u:false},goud:{s:1,b:0,w:'beta',u:false,c:1},slijpen:{s:1,b:0,w:'none',u:false}},e:{},u:false};
- const {w,d,f}=appointment(t,'https://lattenspecialist.nl/afspraak.html?keuze='+encodeURIComponent(JSON.stringify(value)));
- const editing=()=>w.LATTEN_SELECTION.parse(new URL(d.getElementById('editMaintenanceSelection').href).searchParams.get('keuze'));
- assert.equal(editing().p.goud.c,1);assert.equal(editing().p.brons.c,undefined);
- change(w,f.elements.firstWaxCount,'2');const updated=editing();assert.equal(updated.p.goud.c,1);assert.equal(updated.p.brons.c,1);assert.equal(updated.p.slijpen.c,undefined);assert.equal(w.LATTEN_SELECTION.cleaningCount(updated),2);
- change(w,f.elements.firstWaxCount,'1');assert.equal(editing().p.goud.c,1);assert.equal(editing().p.brons.c,undefined);
+test('invalid waxstick quantities cannot submit',async t=>{
+ const page=appointment(t);for(const n of ['-1','1.5','21']){change(page.w,page.f.elements.waxstickCount,n);await submit(page);assert.equal(page.posts.length,0);}
 });

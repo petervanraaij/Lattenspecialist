@@ -896,12 +896,9 @@
     if (activeScreen === "aanvragen") sendPrefill();
     else location.hash = "aanvragen";
   }
-  $("requestRental").addEventListener("click", () => requestBooking({ service: "Verhuur" }));
   async function loadOffers() {
     const request = ++offersRequest;
     $("packages").innerHTML = "<p>Pakketten ophalen\u2026</p>";
-    $("inventory").innerHTML = "<p>Dakkoffer ophalen\u2026</p>";
-    $("requestRental").hidden = true;
     await Promise.allSettled([
       (async () => {
         try {
@@ -914,27 +911,16 @@
             var _a2, _b;
             const tier = ((_a2 = card.querySelector(".tier")) == null ? void 0 : _a2.textContent.trim()) || "";
             const name = ((_b = card.querySelector("h3")) == null ? void 0 : _b.textContent) || tier;
+            const packageName = (tier.startsWith("Basis") ? "Basis " : tier.startsWith("Standaard") ? "Standaard " : "") + name.toLowerCase();
             const prices = [...card.querySelectorAll(".price-row > div")].map((p) => {
               var _a3, _b2;
               return `<div><small>${escape2((_a3 = p.querySelector("small")) == null ? void 0 : _a3.textContent)}</small><strong>${escape2((_b2 = p.querySelector("strong")) == null ? void 0 : _b2.textContent)}</strong></div>`;
             }).join("");
             const points = [...card.querySelectorAll("li")].map((li) => `<li>${escape2(li.textContent)}</li>`).join("");
-            return `<article class="card"><span class="tag">${escape2(tier)}</span><h2>${escape2(name)}</h2><div class="price-row">${prices}</div><ul class="package-features">${points}</ul><p class="muted">Inclusief btw.</p><button class="button dark" type="button" data-package="${escape2(tier)}">${escape2(tier)} aanvragen</button></article>`;
+            return `<article class="card"><span class="tag">${escape2(tier)}</span><h2>${escape2(name)}</h2><div class="price-row">${prices}</div><ul class="package-features">${points}</ul><p class="muted">Inclusief btw.</p><button class="button dark" type="button" data-package="${escape2(packageName)}">${escape2(packageName)} aanvragen</button></article>`;
           }).join("");
         } catch {
           if (request === offersRequest) $("packages").innerHTML = fail("De actuele pakketten en prijzen zijn niet bereikbaar. Vernieuw het aanbod of bekijk de website.");
-        }
-      })(),
-      (async () => {
-        try {
-          const data = await fetchResource(`${SITE}/data/aanbod.json`);
-          if (request !== offersRequest) return;
-          if (!Array.isArray(data.items)) throw new Error();
-          const roofBoxes = data.items.filter((item) => item.type === "Dakkoffer met daksteunen");
-          $("inventory").innerHTML = roofBoxes.length ? roofBoxes.map((item) => `<article class="card"><span class="eyebrow">${escape2(item.type)}</span><h3>${escape2(item.title)}</h3><p>${escape2(item.details)}</p><span class="availability ${item.available ? "" : "unavailable"}">${item.available ? "Op aanvraag beschikbaar" : "Momenteel verhuurd"}</span></article>`).join("") : '<div class="card"><h3>Dakkoffer huren</h3><p>De dakkoffer is momenteel niet beschikbaar. App ons om de mogelijkheden voor jouw huurperiode te bespreken.</p></div>';
-          $("requestRental").hidden = !roofBoxes.some((item) => item.available === true);
-        } catch {
-          if (request === offersRequest) $("inventory").innerHTML = fail("De beschikbaarheid van de dakkoffer kon niet worden opgehaald. Vernieuw of neem contact op via WhatsApp.");
         }
       })()
     ]);

@@ -3,10 +3,6 @@
   const section = document.querySelector('#pakketten');
   if (!model || !section) return;
   const cards = [...section.querySelectorAll('[data-package]')];
-  cards.filter(card => card.dataset.package !== 'brons').forEach(card => {
-    if(['goud','platinum'].includes(card.dataset.package)){card.querySelector('.package-wax').insertAdjacentHTML('afterend','<p class="package-premium-included">Premium slijpen inbegrepen · Racing File S + diamant medium</p>');return;}
-    card.querySelector('.package-wax').insertAdjacentHTML('afterend','<label class="package-urgent"><input type="checkbox" name="homepagePremium"><span>Premium slijpen + &euro; 7,50 per paar ski’s of snowboard<small>Extra afwerking met fijne Racing File S en World Cup-diamant medium; dezelfde afgesproken hoek. Geldt voor alle materialen binnen dit pakket.</small></span></label>');
-  });
   const extras = [...section.querySelectorAll('[data-extra]')];
   const message = document.querySelector('#packageSelection');
   const list = document.querySelector('#selectionItems');
@@ -75,7 +71,7 @@
         if (repairs.disabled) repairs.value = '0';
         card.querySelector('.package-repairs-hint').textContent = repairs.disabled
           ? 'Kies eerst het aantal ski’s of snowboards.'
-          : 'Totaal voor alle materialen in dit pakket. Vanaf € 7,50 per reparatie; definitieve prijs na beoordeling.';
+          : 'Totaal voor alle materialen in dit pakket. € 7,50 per reparatie; grotere schade na overleg.';
       }
       const bindings = card.querySelector('[name="homepageBindings"]');
       if (Number.isInteger(snowboards) && snowboards >= 0) {
@@ -97,7 +93,7 @@
     cards.forEach(card => {
       card.classList.toggle('is-selected',amount(card,'homepageSki') + amount(card,'homepageSnowboard') > 0);
       const wax = card.querySelector('[name="homepageWax"]').value;
-      card.querySelector('.package-wax-price').textContent = wax === 'performance' ? 'Ski + € 5,00 · snowboard + € 7,50' : ['alpha','ultra'].includes(wax) ? '+ € 2,50 per paar ski’s of snowboard' : wax === 'none' ? 'Dit pakket is alleen slijpen.' : 'Inbegrepen';
+      card.querySelector('.package-wax-price').textContent = ['alpha','ultra','performance'].includes(wax) ? 'Ski + € 5,00 · snowboard + € 7,50' : ['alpha','ultra'].includes(wax) ? '+ € 2,50 per paar ski’s of snowboard' : wax === 'none' ? 'Dit pakket is alleen slijpen.' : 'Inbegrepen';
     });
     const value = read();
     valid = !!value;
