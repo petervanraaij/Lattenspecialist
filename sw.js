@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lattenspecialist-v159-pakketten-naast-elkaar';
+const CACHE_NAME = 'lattenspecialist-v160-pakketten-bovenaan';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -9,7 +9,7 @@ const APP_SHELL = [
   '/treatment-overview.js?v=20261210-pakketten',
   '/treatment-overview.css?v=20261101-gold-3',
   '/webshop.html',
-  '/homepage.css?v=20261210-pakketten-rij',
+  '/homepage.css?v=20261210-pakketten-bovenaan',
   '/homepage.js?v=3',
   '/maintenance-selection.js?v=20261210-pakketten',
   '/manual-maintenance.js?v=20261210-pakketten',
