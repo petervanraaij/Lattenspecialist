@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lattenspecialist-v160-pakketten-bovenaan';
+const CACHE_NAME = 'lattenspecialist-v161-tunen-uitleg';
 const APP_SHELL = [
   '/',
   '/index.html',
