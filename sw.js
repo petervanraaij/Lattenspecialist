@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lattenspecialist-v172-werkplaats-herstel';
+const CACHE_NAME = 'lattenspecialist-v173-werkplaats-subtiel';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -9,7 +9,7 @@ const APP_SHELL = [
   '/treatment-overview.js?v=20261210-opslagwax',
   '/treatment-overview.css?v=20261101-gold-3',
   '/webshop.html',
-  '/homepage.css?v=20261210-werkplaats-herstel',
+  '/homepage.css?v=20261210-werkplaats-subtiel',
   '/homepage.js?v=3',
   '/maintenance-selection.js?v=20261210-opslagwax-2',
   '/manual-maintenance.js?v=20261210-opslagwax',
