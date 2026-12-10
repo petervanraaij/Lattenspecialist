@@ -26,12 +26,12 @@ test('maintenance books a bringing preference without holiday details or an inve
  for(const name of ['skidate','destination','conditions'])assert.equal(f.elements[name],undefined);
  assert.equal(d.getElementById('planningStepTitle').textContent,'Brengafspraak');
  assert.doesNotMatch(d.querySelector('#maintenancePlanningFields').textContent,/komend weekend|woensdag erop|eerste skidag/i);
- change(w,f.elements.package,'Koper');change(w,f.elements.firstWaxCount,'1');change(w,f.elements.waxstickCount,'1');
+ change(w,f.elements.package,'Basis waxen');change(w,f.elements.waxstickCount,'1');
  const date=[...f.elements.pickupDate.options].find(o=>/^\d{4}-\d{2}-\d{2}$/.test(o.value)).value;
  change(w,f.elements.pickupDate,date);
  const summary=d.getElementById('requestSummary').textContent;
  assert.match(summary,/ophalen op afspraak/);assert.doesNotMatch(summary,/Eerste skidag|Bestemming:|Omstandigheden:/);
- assert.match(summary,/42,45/);
+ assert.match(summary,/37,45/);
  f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
  assert.equal(posts.length,1,d.getElementById('bookingStatus').textContent);
  for(const name of ['skidate','destination','conditions'])assert.equal(Object.hasOwn(posts[0],name),false);
@@ -40,27 +40,18 @@ test('maintenance books a bringing preference without holiday details or an inve
 });
 
 test('legacy package and rush links still submit while stale embedded trip fields are discarded',async t=>{
- const {w,d,f,posts}=setup(t,'https://lattenspecialist.nl/afspraak.html?pakket=Goud&spoed=1');
- assert.equal(f.elements.package.value,'Goud');assert.match(f.elements.urgent.value,/in overleg/);
+ const {w,d,f,posts}=setup(t,'https://lattenspecialist.nl/afspraak.html?pakket=Standaard%20waxen%20%26%20slijpen&spoed=1');
+ assert.equal(f.elements.package.value,'Standaard waxen & slijpen');assert.match(f.elements.urgent.value,/in overleg/);
  for(const [name,value] of Object.entries({skidate:'1999-01-01',destination:'Oude bestemming',conditions:'Koud'})){
   const input=d.createElement('input');input.type='hidden';input.name=name;input.value=value;f.append(input);
  }
  change(w,f.elements.pickupDate,'In overleg');
  assert.doesNotMatch(d.getElementById('requestSummary').textContent,/Oude bestemming|1999|Omstandigheden:/);
  f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
- assert.equal(posts.length,1);assert.equal(posts[0].package,'Goud');assert.match(posts[0].urgent,/in overleg/);
+ assert.equal(posts.length,1);assert.equal(posts[0].package,'Standaard waxen & slijpen');assert.match(posts[0].urgent,/in overleg/);
  for(const name of ['skidate','destination','conditions'])assert.equal(Object.hasOwn(posts[0],name),false);
 });
 
-test('rental retains its own date fields and end-date validation',async t=>{
- const {w,d,f,posts}=setup(t,'https://lattenspecialist.nl/afspraak.html?dienst=verhuur');
- assert.equal(d.getElementById('planningStepTitle').textContent,'Huurperiode');
- assert.equal(f.elements.pickupDate.disabled,true);assert.equal(f.elements.rentfrom.disabled,false);
- assert.match(f.elements.rentfrom.min,/^\d{4}-\d{2}-\d{2}$/);
- change(w,f.elements.rentfrom,'2099-02-20');change(w,f.elements.rentto,'2099-02-19');
- assert.equal(f.elements.rentto.checkValidity(),false);
- change(w,f.elements.rentto,'2099-02-27');assert.equal(f.elements.rentto.checkValidity(),true);
- f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
- assert.equal(posts.length,1,d.getElementById('bookingStatus').textContent);
- assert.equal(posts[0].rentfrom,'2099-02-20');assert.equal(posts[0].rentto,'2099-02-27');assert.equal(posts[0].pickupDate,undefined);
+test('retired rental links retain maintenance planning and cannot request rental',t=>{
+ const {d,f}=setup(t,'https://lattenspecialist.nl/afspraak.html?dienst=verhuur');assert.equal(d.getElementById('planningStepTitle').textContent,'Brengafspraak');assert.equal(f.querySelector('[name=service][value=Verhuur]'),null);assert.equal(f.elements.rentfrom.disabled,true);
 });

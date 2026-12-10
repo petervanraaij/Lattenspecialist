@@ -240,11 +240,7 @@
   const waxChoice = [...form.elements.performanceWax.options].find(option => option.dataset.wax === params.get('wax'));
   if (waxChoice) form.elements.performanceWax.value = waxChoice.value;
   if (params.get('spoed') === '1') form.elements.urgent.value = form.elements.urgent.querySelector('[data-urgent="yes"]').value;
-  if (params.get('dienst') === 'verhuur') {
-    form.querySelector('input[name="service"][value="Verhuur"]').checked = true;
-    const requestedRental = params.get('type');
-    if (requestedRental && [...form.elements.rentaltype.options].some(option => option.value === requestedRental)) form.elements.rentaltype.value = requestedRental;
-  }
+
   const loadTurnstile = () => {
     if (!config.turnstileSiteKey) return;
     turnstileContainer.hidden = false;

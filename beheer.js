@@ -268,7 +268,7 @@
           ${record.service==='Onderhoud'?`<details class="edit-maintenance" data-edit-maintenance>
             <summary>Sets, pakketten en werkzaamheden aanpassen</summary>
             <label>Aantal paren ski’s<input type="number" min="0" max="20" step="1" required data-ski-count value="${record.material==='Ski'?Number(record.amount)||0:Object.values(window.LATTEN_SELECTION?.parse(record.maintenanceSelection)?.p||{}).reduce((total,item)=>total+item.s,0)}"></label>
-            <label>Pakket voor nieuwe paren<select data-extra-ski-package>${['Koper','Brons','Zilver','Goud','Platinum'].map(name=>`<option${name===record.package?' selected':''}>${name}</option>`).join('')}</select></label>
+            <label>Pakket voor nieuwe paren<select data-extra-ski-package>${['Basis waxen','Basis waxen & slijpen','Standaard waxen','Standaard waxen & slijpen','Koper','Brons','Zilver','Goud','Platinum'].map(name=>`<option${name===record.package?' selected':''}>${name}</option>`).join('')}</select></label>
             <button type="button" class="btn btn-gold" data-add-ski-pair>Aantal opslaan</button>
             <p data-add-ski-message role="status"></p>
             <div><div class="material-labels" aria-live="polite"></div><button class="btn btn-dark create-material-labels" type="button">Onderhoudscodes en QR-stickers maken</button></div>

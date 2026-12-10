@@ -38,8 +38,8 @@
     : getValue('urgent') !== 'Nee');
   const usesPickup = () => false;
   const serviceOptions=window.LATTEN_SERVICE;
-  const waxAmount=()=>selectedService()!=='Onderhoud'||sharpeningOnly()?0:maintenanceSelection?Object.entries(maintenanceSelection.p).reduce((n,[id,item])=>n+(id==='slijpen'?0:item.s+item.b),0):Number(getValue('amount'))||0;
-  const extraOptions=()=>serviceOptions.read(form,waxAmount());
+  const waxAmount=()=>selectedService()!=='Onderhoud'||sharpeningOnly()?0:maintenanceSelection?Object.entries(maintenanceSelection.p).reduce((n,[id,item])=>n+(id==='slijpen'||id.startsWith('basis_')||id.startsWith('standaard_')?0:item.s+item.b),0):Number(getValue('amount'))||0;
+  const extraOptions=()=>serviceOptions.read(form,maintenanceSelection?waxAmount():Object.keys(selectionModel.packages).some(id=>(id.startsWith('basis_')||id.startsWith('standaard_'))&&selectionModel.packages[id]===getValue('package'))?0:waxAmount());
   const planningNote=()=>getValue('pickupDate')&&getValue('pickupDate')!=='In overleg'?`Brengen ${getValue('pickupDate')}; ophalen op afspraak`:'Brengen en ophalen op afspraak';
   const totalWithExtras=()=>{
     if(selectedService()!=='Onderhoud')return null;
@@ -250,11 +250,7 @@
   const waxChoice = [...form.elements.performanceWax.options].find(option => option.dataset.wax === params.get('wax'));
   if (waxChoice) form.elements.performanceWax.value = waxChoice.value;
   if (params.get('spoed') === '1') form.elements.urgent.value = form.elements.urgent.querySelector('[data-urgent="yes"]').value;
-  if (params.get('dienst') === 'verhuur') {
-    form.querySelector('input[name="service"][value="Verhuur"]').checked = true;
-    const requestedRental = params.get('type');
-    if (requestedRental && [...form.elements.rentaltype.options].some(option => option.value === requestedRental)) form.elements.rentaltype.value = requestedRental;
-  }
+
   const loadTurnstile = () => {
     if (!config.turnstileSiteKey) return;
     turnstileContainer.hidden = false;
@@ -299,7 +295,7 @@
     if (selectedService() === 'Onderhoud') {
       payload.logistics = getValue('logistics');
       if (maintenanceSelection) payload.maintenanceSelection = JSON.stringify(maintenanceSelection);
-      else if(form.elements.premiumFiling?.checked&&singleSelection())payload.maintenanceSelection=JSON.stringify(singleSelection());
+      else if(singleSelection())payload.maintenanceSelection=JSON.stringify(singleSelection());
       delete payload.premiumFiling;
       payload.notes = [selectionNotes(),String(payload.notes || '').trim()].filter(Boolean).join('\n');
     }

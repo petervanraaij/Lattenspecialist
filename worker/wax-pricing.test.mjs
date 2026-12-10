@@ -1,9 +1,18 @@
 import assert from 'node:assert/strict';
 import vm from 'node:vm';import {readFileSync} from 'node:fs';
 import {maintenancePriceQuote} from './src/maintenance-pricing.js';
-import {maintenanceFixture} from './maintenance-fixture.mjs';import {getWorkflow} from './src/inventory.js';
+import {maintenanceFixture} from './maintenance-fixture.mjs';import {getWorkflow,materialPlans,definitionFor} from './src/inventory.js';
 const context={window:{},Intl};vm.runInNewContext(readFileSync(new URL('../maintenance-selection.js',import.meta.url),'utf8'),context);
 for(const w of ['beta','alpha','ultra','performance'])for(const c of [0,1]){const value={p:{zilver:{s:1,b:1,d:0,w,u:false,c}},e:{},u:false};assert.equal(Math.round(context.window.LATTEN_SELECTION.estimate(value).total*100),maintenancePriceQuote(value).knownTotalCents);}
+for(const id of ['basis_wax','basis_slijpen','standaard_wax','standaard_slijpen']){
+ const selection={p:{[id]:{s:1,b:0,w:'alpha',u:false,r:2}},e:{},u:false};
+ assert.equal(Math.round(context.window.LATTEN_SELECTION.estimate(selection).total*100),maintenancePriceQuote(selection).knownTotalCents);
+ const plan=materialPlans({maintenanceSelection:selection})[0];assert.equal(plan.options.extraCleaning,id.startsWith('standaard_'));assert.equal(plan.options.premiumIncluded,id==='standaard_slijpen');assert.equal(plan.options.repairCount,2);
+ const steps=definitionFor({kind:plan.kind,package_code:plan.packageCode,wax_type:plan.waxType,selected_options:JSON.stringify({...plan.options,waxSku:plan.waxSku})});
+ const codes=steps.map(s=>s.code);assert.equal(codes.includes('deep_clean'),id.startsWith('standaard_'));assert.equal(codes.includes('filing_premium'),id==='standaard_slijpen');assert.equal(codes.includes('filing'),id==='basis_slijpen');assert.ok(codes.includes('repair'));
+ assert.ok(codes.indexOf('base_wax')<codes.indexOf('wax'));
+ if(id.startsWith('standaard_'))assert.ok(codes.indexOf('liquid_clean')<codes.indexOf('deep_clean')&&codes.indexOf('deep_clean')<codes.indexOf('base_wax'));
+}
 const f=await maintenanceFixture();try{
  const ski=f.materials.find(m=>m.kind==='Ski'),row=()=>f.sql.prepare('SELECT * FROM materials WHERE id=?').get(ski.id);
  let flow=await getWorkflow(f.db,row());assert.ok(flow.steps.find(s=>s.code==='base_wax').order<flow.steps.find(s=>s.code==='wax').order);

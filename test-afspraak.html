@@ -28,11 +28,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="De Lattenspecialist">
   <link rel="stylesheet" href="styles.css?v=20">
-  <link rel="stylesheet" href="homepage.css?v=20261101-clear-1">
+  <link rel="stylesheet" href="homepage.css?v=20261210-pakketten">
   <link rel="stylesheet" href="waxstick-offer.css?v=20261109-1">
   <link rel="stylesheet" href="customer-booking.css?v=1">
   <link rel="stylesheet" href="test-environment.css?v=1">
-  <script src="customer-booking.js?v=20261101-clear-1"></script>
+  <script src="customer-booking.js?v=20261210-pakketten"></script>
 </head>
 <body class="booking-page test-environment" data-booking-environment="test">
   <a class="skip-link" href="#main">Naar de inhoud</a>
@@ -77,7 +77,7 @@
             <label class="form-label">Je aanvraag</label>
             <div class="choice-buttons">
               <label><input type="radio" name="service" value="Onderhoud" checked><span>Onderhoud</span></label>
-              <label><input type="radio" name="service" value="Verhuur"><span>Dakkoffer huren</span></label>
+
             </div>
           </div>
 
@@ -101,12 +101,7 @@
             </div>
           </div>
 
-          <div id="rentalFields" hidden>
-            <div class="form-grid">
-              <label><span>Wat wil je huren?</span><select name="rentaltype"><option value="Dakkoffer met daksteunen">Dakkoffer met daksteunen — € 10/dag · € 15/weekend · € 20/week</option></select></label>
-            </div>
-            <p class="field-note" id="rentalPrice">Dakkoffer met daksteunen: € 10 per dag, € 15 per weekend of € 20 per week. Prijzen zijn inclusief btw.</p>
-          </div>
+          <div id="rentalFields" hidden><input type="hidden" name="rentaltype" value=""></div>
           <div class="form-step-actions"><span></span><button class="btn btn-dark step-next" type="button">Volgende: planning</button></div>
           </fieldset>
 
@@ -122,9 +117,7 @@
               </div>
               <p class="field-note">Woensdag brengen, de woensdag erop ophalen, of op afspraak. Reserveer altijd vooraf en wacht onze bevestiging af. Voor spoed zijn minimaal 2 werkdagen nodig.</p>
             </div>
-            <div id="rentalPlanningFields" hidden>
-              <div class="form-grid"><label><span>Van</span><input type="date" name="rentfrom"></label><label><span>Tot en met</span><input type="date" name="rentto"></label></div>
-            </div>
+            <div id="rentalPlanningFields" hidden><input type="hidden" name="rentfrom"><input type="hidden" name="rentto"></div>
             <div class="form-step-actions"><button class="quiet-step step-back" type="button">← Terug</button><button class="btn btn-dark step-next" type="button">Volgende: gegevens</button></div>
           </fieldset>
 
@@ -192,9 +185,9 @@
 
   <script src="script.js?v=10"></script>
   <script src="booking-config.js?v=2"></script>
-  <script src="maintenance-selection.js?v=20261109-techniques-1"></script>
+  <script src="maintenance-selection.js?v=20261210-pakketten"></script>
   <script src="waxstick-offer.js?v=20261109-1"></script>
-  <script src="test-booking.js?v=20261109-waxstick-1"></script>
+  <script src="test-booking.js?v=20261210-pakketten"></script>
   <script src="website-metrics.js?v=1"></script>
 </body>
 </html>

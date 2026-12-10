@@ -27,7 +27,7 @@
     const lines=[];
     if(c) lines.push(`Hot Scraping (extra waxreiniging): ${c}× € 5,00 = ${price(c*5)}`);
     if(k) lines.push(`Holmenkol Natural Skiwax Stick 50 g: ${k}× € 17,50 = ${price(k*17.5)} · meenemen bij ophalen`);
-    const note=valid ? `${c ? `Extra waxreiniging ${c}x à€5` : waxAmount ? 'Standaard reiniging; nieuwe wax over aanwezige wax' : 'Geen waxreiniging gekozen'}${k ? `; Natural Skiwax Stick 50g ${k}x à€17,50; afhalen` : ''}` : '';
+    const note=valid ? `${c ? `Extra waxreiniging ${c}x à€5` : 'Reiniging volgens gekozen pakket'}${k ? `; Natural Skiwax Stick 50g ${k}x à€17,50; afhalen` : ''}` : '';
     return {valid,total,lines,note};
   }
   const compactNote = text => text.length <= 550 ? text : text.replaceAll('Onderhoudskeuze:','Keuze:').replaceAll('snowboard','sb').replaceAll('bindingen','bind.').replaceAll('kleine rep.','rep.').replaceAll('v.a.€7,50/st.','v.a.€7,50').replaceAll('Complexe reparaties (prijs in overleg)','Complex (overleg)').replaceAll('Bindingen dem./mont.','Bind. dem./mont.').replaceAll('Spoed: 2 werkd.; zelf brengen/halen.','Spoed: 2 werkd.');

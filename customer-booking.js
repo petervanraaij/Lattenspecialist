@@ -15,7 +15,7 @@
     const values=event.data.values;
     if (!values || typeof values !== 'object') return;
     const form=document.getElementById('requestForm');
-    if (['Onderhoud','Verhuur'].includes(values.service)) form.querySelector(`input[name="service"][value="${values.service}"]`).checked=true;
+    if (['Onderhoud'].includes(values.service)) form.querySelector('input[name="service"][value="Onderhoud"]').checked=true;
     for (const name of ['package']) {
       const select=form.elements[name];
       if (select && [...select.options].some(option=>option.value===values[name])) select.value=values[name];

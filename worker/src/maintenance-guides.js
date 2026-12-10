@@ -40,6 +40,7 @@ definitions.premium_diamond={title:'Premium: World Cup-diamant medium',goal:'Ver
 
 definitions.practice_finish_wax={...structuredClone(definitions.wax),title:'Oefenen: gekozen extra eindwax',goal:'Breng de gekozen extra eindwax aan na de afgewerkte rode basis en weeg dit blok afzonderlijk.'};
 
+definitions.liquid_clean={title:'Vloeibaar reinigen',goal:'Reinig het belag vóór hot scraping of hotwax.',supplies:['Geschikte vloeibare belagreiniger','Schone doek','Productinstructie'],steps:['Verwijder los vuil.','Gebruik de belagreiniger volgens de productinstructie en neem het belag schoon af.','Laat de reiniger volledig verdampen en het belag drogen vóór warme werkzaamheden.'],stop:['Stop bij onbekende vervuiling of schade en overleg.'],checks:[check('clean_dry','Belag is vloeibaar gereinigd en volledig droog')]};
 export function maintenanceGuide(code,material={},overrides={}){
  const configured={...definitions,...overrides};
  if(code==='filing'||code==='practice_filing')configured.filing={...configured.filing,steps:[...configured.filing.steps,'Set PRO bevat volgens bestellijst V3 M-MINI 25527, Racing File S 25529 en World Cup-diamant medium 24483. Voor afgesproken premium afwerking: na basisbewerking fijn afwerken met Racing File S en diamant medium op dezelfde afgesproken hoek. Alleen nodige passages; controleer telkens.','Diamond File Coarse 24684 is een grove steen, geen fijnste polijststap. Kies niet automatisch een scherpere hoek. Premium meerwerk eerst afspreken: EUR 7,50 per paar ski’s of snowboard. Zonder premiumkeuze voer je alleen de standaardbewerking uit.']};
@@ -71,6 +72,12 @@ export function maintenanceGuide(code,material={},overrides={}){
    stop:[...new Set([...(source.stop||[]),...(configured.scrape.stop||[]),...(configured.brush.stop||[])])],
    checks:[...source.checks,check('finish','De wax is afgekoeld, geschraapt en geborsteld')],
    videos:[...new Map([...(source.videos||[]),...(configured.brush.videos||[])].map(video=>[video.url,video])).values()]};
+ }
+ if(options.serviceTier){
+  if(code==='setup_clean')source={...source,steps:['Zet het materiaal stabiel vast.','Reinig het belag met geschikte vloeibare belagreiniger volgens de productinstructie.','Laat de reiniger volledig verdampen en het belag drogen.']};
+  if(code==='deep_clean')source={...source,goal:'Hot scraping is inbegrepen bij Standaard. Meet het gele reinigingswaxverbruik afzonderlijk.',steps:source.steps.map(step=>step.replace('Vraag vooraf akkoord op intensieve reiniging en de bijbehorende toeslag.','Controleer de werkbon: hot scraping is inbegrepen bij Standaard.'))};
+  if(code==='base_wax'&&options.serviceTier==='basis')source={...source,steps:source.steps.map(step=>step.replace(' en polijst het belag',''))};
+  if(code==='wax')source={...source,goal:'BetaMix-basis inbegrepen; geel, blauw of Performance eindwax EUR 5,00 per paar ski of EUR 7,50 per snowboard.',steps:source.steps.map(step=>options.serviceTier==='basis'?step.replace(' en polijst het belag','').replace('en belag polijsten',''):step)};
  }
  if(code==='practice_wax')source={...configured.wax,title:'Oefenen: een complete waxhandeling',steps:['Inspecteer het oefenmateriaal en zet het stabiel vast. Normale voorbereiding: afnemen en borstelen; intensieve reiniging met gele wax alleen wanneer nodig, warm afschrapen en apart registreren.','Oefen hier de gekozen afzonderlijke waxhandeling. In een klantbeurt is rood de basis; geel, blauw of Purple is een extra eindlaag op een afgewerkte rode basis. Geen tweede rode laag nodig.',...configured.wax.steps,...configured.scrape.steps,...configured.brush.steps],supplies:[...configured.wax.supplies,'Kunststof schraper en passende borstels'],checks:[...configured.wax.checks,check('finish','Oefenwax is afgekoeld, geschraapt en uitgeborsteld')]};
  if(code==='practice_clean')source={...structuredClone(yellowCleaning),title:'Oefenen: gele reinigingswax',goal:options.activity==='warm_clean'?'Gebruik Alpha Mix Yellow en weeg hetzelfde gele blok vóór en na het warm reinigen.':'Blok 1 van 2: Alpha Mix Yellow voor reinigen. Weeg het gele blok apart voor en na de reinigingsgang; daarna volgt rode basiswax.'};
