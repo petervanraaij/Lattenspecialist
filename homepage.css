@@ -760,3 +760,5 @@
   .home-page .compact-offers .offer-grid--packages,
   .booking-choice-page .package-grid--packages { grid-template-columns:1fr; }
 }
+
+.home-page .packages-top { padding:24px 0 32px; }
