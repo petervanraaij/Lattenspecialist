@@ -775,3 +775,5 @@
 
 .workshop-gallery--comparison{max-width:960px;margin-inline:auto;gap:20px}.workshop-gallery--comparison figure{position:relative;background:#282828;border-radius:8px;overflow:hidden}.workshop-gallery--comparison a{display:block}.workshop-gallery--comparison img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:center;border-radius:0}.comparison-label{position:absolute;z-index:1;top:14px;left:14px;padding:7px 13px;border-radius:5px;background:#111e;color:#fff;font-size:.95rem;font-weight:750;pointer-events:none}
 @media(max-width:600px){.workshop-gallery--comparison{gap:10px}.workshop-gallery--comparison img{height:auto;aspect-ratio:3/4}.comparison-label{top:8px;left:8px;padding:5px 9px;font-size:.82rem}}
+
+.home-page .pickup-visual{margin:0;min-width:0}.home-page .pickup-visual img{display:block;width:100%;height:auto;aspect-ratio:14/9;object-fit:contain;border-radius:8px}
