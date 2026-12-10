@@ -37,8 +37,8 @@ const waxChoices={beta:'Holmenkol BetaMix Red (standaard inbegrepen)',alpha:'Hol
 const ids=['basis_wax','basis_slijpen','standaard_wax','standaard_slijpen'];
 test('four offers form two groups and every link targets the corresponding choice card',async t=>{
  const {d}=homepage(t);const landing=new JSDOM(await read('index.html'));t.after(()=>landing.window.close());
- assert.deepEqual([...d.querySelectorAll('[data-package] .price-row strong')].map(e=>e.textContent),['€ 19,95','€ 24,95','€ 34,95','€ 39,95','€ 24,95','€ 29,95','€ 42,45','€ 47,45']);assert.equal(d.querySelectorAll('[data-package]').length,4);assert.equal(d.querySelectorAll('.package-group-title').length,2);
- assert.equal(landing.window.document.querySelectorAll('.offer-card').length,4);
+ assert.deepEqual([...d.querySelectorAll('[data-package] .price-row strong')].map(e=>e.textContent),['€ 19,95','€ 24,95','€ 34,95','€ 39,95','€ 24,95','€ 29,95','€ 42,45','€ 47,45']);assert.equal(d.querySelectorAll('[data-package]').length,4);assert.equal(d.querySelectorAll('.package-grid--packages > [data-package]').length,4);
+ assert.equal(landing.window.document.querySelectorAll('.offer-grid--packages > .offer-card').length,4);
  for(const id of ids){const card=landing.window.document.querySelector(`[data-offer-card=${id}]`);assert.equal(new URL(card.querySelector('a').getAttribute('href'),'https://lattenspecialist.nl').hash,'#'+d.querySelector(`[data-package=${id}]`).id);}
  assert.equal(d.querySelectorAll('[name=homepageCleaning],[name=homepagePremium]').length,0);
  assert.equal(chosen(d),null);
