@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lattenspecialist-v174-originele-achtergrond';
+const CACHE_NAME = 'lattenspecialist-v175-fotobijschriften';
 const APP_SHELL = [
   '/',
   '/index.html',
