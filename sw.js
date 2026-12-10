@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lattenspecialist-v169-snow-wrap';
+const CACHE_NAME = 'lattenspecialist-v170-zonder-animatie';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -32,8 +32,6 @@ const APP_SHELL = [
   '/service-options.js?v=20261210-pakketten',
   '/test-reservation-modal.js?v=20261101-gold-3',
   '/images/holmenkol-natural-skiwax-stick.png',
-  '/wax-illustration.css?v=6',
-  '/maintenance-film.js?v=2',
   '/customer-booking.css?v=1',
   '/customer-booking.js?v=20261210-opslagwax',
   '/customer-app.css?v=1',
