@@ -8,6 +8,7 @@
   const waxing = ['Normale voorbereiding: belag beoordelen, afnemen en borstelen.','Hot Waxing: BetaMix Red als warme basiswax aanbrengen.','Afkoelen en overtollige wax afschrapen.','Base Brushing & Finishing: bestaande structuur vrijborstelen en belag polijsten.'];
   function group(scope) {
     const standard=[],extra=[];
+    if(scope.storage)return{title:scope.title||'Opslagwax',standard:['Belag reinigen en voorzien van een beschermende opslagwax.','De waxlaag blijft zitten tijdens de opslag.','Vóór de volgende wintersport moet de opslaglaag nog worden afgewerkt.'],extra:[]};
     if(scope.tier){
       if(scope.tier==='standaard')standard.push('Hot scraping: intensieve waxreiniging om oude waxresten en vervuiling zoveel mogelijk te verwijderen.');
       standard.push('Belag zorgvuldig schoonmaken en voorbereiden op de waxbeurt.');
@@ -29,7 +30,7 @@
   }
   function selection(value,{intensiveCount=0}={}) {
     if(!value)return[];
-    const groups=Object.entries(value.p||{}).filter(([,item])=>item.s+item.b>0).map(([id,item])=>group({title:window.LATTEN_SELECTION.packages[id],tier:id.startsWith('basis_')?'basis':id.startsWith('standaard_')?'standaard':'',filing:id.endsWith('_slijpen')||(!id.includes('_')&&id!=='brons'),wax:id!=='slijpen',premium:!!item.f,premiumIncluded:['goud','platinum','standaard_slijpen'].includes(id),finishWax:item.w,intensive:item.c>0,repair:id==='platinum'||item.r>0}));
+    const groups=Object.entries(value.p||{}).filter(([,item])=>item.s+item.b>0).map(([id,item])=>group({title:window.LATTEN_SELECTION.packages[id],storage:id==='opslagwax',tier:id.startsWith('basis_')?'basis':id.startsWith('standaard_')?'standaard':'',filing:id.endsWith('_slijpen')||(!id.includes('_')&&id!=='brons'),wax:id!=='slijpen',premium:!!item.f,premiumIncluded:['goud','platinum','standaard_slijpen'].includes(id),finishWax:item.w,intensive:item.c>0,repair:id==='platinum'||item.r>0}));
     if(intensiveCount>0){const extra=group({title:'Hot Scraping · '+intensiveCount+' materiaal',intensive:true});groups.push(extra);}
     return groups;
   }
@@ -39,13 +40,13 @@
     const finish=skuKey(wax?.waxDetails?.sku || wax?.requiredItems?.find(i=>skuKey(i.sku))?.sku || '') || (/alpha|yellow/i.test(material.waxType||'')?'alpha':/ultra|blue/i.test(material.waxType||'')?'ultra':/purple|performance/i.test(material.waxType||'')?'performance':'beta');
     const base=has('base_wax')||steps.some(step=>['practice_wax','wax'].includes(step.code)&&(step.waxDetails?.sku==='24057'||step.requiredItems?.some(i=>i.sku==='24057')));
     const tier=(material.package||'').startsWith('Basis ')?'basis':(material.package||'').startsWith('Standaard ')?'standaard':'';
-    const result=group({title:material.package||'Deze opdracht',tier,filing:has('filing')||has('filing_premium')||has('practice_filing'),wax:base,premium:has('filing_premium')||has('premium_file')||has('premium_diamond'),premiumIncluded:!!material.premiumIncluded,finishWax:finish!=='beta'&&wax?finish:'',intensive:!tier&&has('deep_clean'),structure:has('structure'),repair:has('repair')||has('practice_repair'),training:!!value.isTraining||!!value.summary?.isTraining,yellowPractice:has('practice_clean')});
+    const result=group({title:material.package||'Deze opdracht',storage:material.package==='Opslagwax',tier,filing:has('filing')||has('filing_premium')||has('practice_filing'),wax:base,premium:has('filing_premium')||has('premium_file')||has('premium_diamond'),premiumIncluded:!!material.premiumIncluded,finishWax:finish!=='beta'&&wax?finish:'',intensive:!tier&&has('deep_clean'),structure:has('structure'),repair:has('repair')||has('practice_repair'),training:!!value.isTraining||!!value.summary?.isTraining,yellowPractice:has('practice_clean')});
     // Historical workplans describe their actual stored steps, never promise a newly inserted base layer.
     if(wax&&!base)result.standard.push('Voer de vastgelegde waxbewerking uit volgens de bewaarde instructie bij deze stap.');
     return result.standard.length||result.extra.length||result.yellowPractice?[result]:[];
   }
   function offer(id){
-    const groups=selection({p:{[id]:{s:1,b:0,w:id==='slijpen'?'none':'beta',u:false}},e:{},u:false});const item=groups[0];if(!item)return[];
+    const groups=selection({p:{[id]:{s:1,b:0,w:id==='slijpen'?'none':'beta',u:false}},e:{},u:false});const item=groups[0];if(!item||id==='opslagwax')return groups;
     if(['slijpen','zilver'].includes(id))item.extra.push(...group({premium:true}).extra);
     if(id!=='slijpen'){for(const finishWax of ['alpha','ultra','performance'])item.extra.push(...group({finishWax,tier:id.includes('_')?id.split('_')[0]:''}).extra);if(!id.includes('_'))item.extra.push(...group({intensive:true}).extra);}
     if(!['slijpen','platinum'].includes(id))item.extra.push({title:'Kleine belagreparaties',fee:price(rates().repair)+' per beschadiging',steps:['Kleine, oppervlakkige beschadigingen beoordelen, vullen en handmatig vlak afwerken. Grotere of complexe schade en de prijs daarvan bespreken we vooraf.']});

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import vm from 'node:vm';import {readFileSync} from 'node:fs';
+import {maintenanceGuide} from './src/maintenance-guides.js';
 import {maintenancePriceQuote} from './src/maintenance-pricing.js';
 import {maintenanceFixture} from './maintenance-fixture.mjs';import {getWorkflow,materialPlans,definitionFor} from './src/inventory.js';
 const context={window:{},Intl};vm.runInNewContext(readFileSync(new URL('../maintenance-selection.js',import.meta.url),'utf8'),context);
@@ -12,6 +13,13 @@ for(const id of ['basis_wax','basis_slijpen','standaard_wax','standaard_slijpen'
  const codes=steps.map(s=>s.code);assert.equal(codes.includes('deep_clean'),id.startsWith('standaard_'));assert.equal(codes.includes('filing_premium'),id==='standaard_slijpen');assert.equal(codes.includes('filing'),id==='basis_slijpen');assert.ok(codes.includes('repair'));
  assert.ok(codes.indexOf('base_wax')<codes.indexOf('wax'));
  if(id.startsWith('standaard_'))assert.ok(codes.indexOf('liquid_clean')<codes.indexOf('deep_clean')&&codes.indexOf('deep_clean')<codes.indexOf('base_wax'));
+}
+const storageSelection={p:{opslagwax:{s:1,b:1,w:'beta',u:false}},e:{},u:false};
+assert.equal(maintenancePriceQuote(storageSelection).knownTotalCents,3490);
+for(const plan of materialPlans({maintenanceSelection:storageSelection})){
+ assert.equal(plan.options.storageWax,true);const material={kind:plan.kind,package_code:plan.packageCode,wax_type:plan.waxType,selected_options:JSON.stringify({...plan.options,waxSku:plan.waxSku})};
+ const flow=definitionFor(material),wax=flow.find(step=>step.code==='wax');assert.ok(wax);assert.match(wax.instruction,/Niet afschrapen/);assert.deepEqual(wax.requiredItems,['24057','24580']);assert.ok(!flow.some(step=>step.code==='filing'||step.code==='filing_premium'||step.code==='deep_clean'));
+ const guide=maintenanceGuide('wax',{...material,combinedWax:true});assert.match(guide.title,/Opslagwax/);assert.ok(guide.checks.some(c=>c.id==='storage_layer'));assert.ok(!guide.checks.some(c=>c.id==='finish'));assert.match(guide.steps.join(' '),/Schraap de opslagwax niet af/);
 }
 const f=await maintenanceFixture();try{
  const ski=f.materials.find(m=>m.kind==='Ski'),row=()=>f.sql.prepare('SELECT * FROM materials WHERE id=?').get(ski.id);

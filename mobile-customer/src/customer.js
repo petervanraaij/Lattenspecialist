@@ -188,7 +188,7 @@ async function loadOffers() {
         $('packages').innerHTML=cards.map(card => {
           const tier=card.querySelector('.tier')?.textContent.trim() || '';
           const name=card.querySelector('h3')?.textContent || tier;
-          const packageName=(tier.startsWith('Basis')?'Basis ':tier.startsWith('Standaard')?'Standaard ':'')+name.toLowerCase();
+          const packageName=tier.startsWith('Basis')?'Basis '+name.toLowerCase():tier.startsWith('Standaard')?'Standaard '+name.toLowerCase():name;
           const prices=[...card.querySelectorAll('.price-row > div')].map(p=>`<div><small>${escape(p.querySelector('small')?.textContent)}</small><strong>${escape(p.querySelector('strong')?.textContent)}</strong></div>`).join('');
           const points=[...card.querySelectorAll('li')].map(li=>`<li>${escape(li.textContent)}</li>`).join('');
           return `<article class="card"><span class="tag">${escape(tier)}</span><h2>${escape(name)}</h2><div class="price-row">${prices}</div><ul class="package-features">${points}</ul><p class="muted">Inclusief btw.</p><button class="button dark" type="button" data-package="${escape(packageName)}">${escape(packageName)} aanvragen</button></article>`;

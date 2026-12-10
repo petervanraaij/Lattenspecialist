@@ -38,8 +38,8 @@
     : getValue('urgent') !== 'Nee');
   const usesPickup = () => false;
   const serviceOptions=window.LATTEN_SERVICE;
-  const waxAmount=()=>selectedService()!=='Onderhoud'||sharpeningOnly()?0:maintenanceSelection?Object.entries(maintenanceSelection.p).reduce((n,[id,item])=>n+(id==='slijpen'||id.startsWith('basis_')||id.startsWith('standaard_')?0:item.s+item.b),0):Number(getValue('amount'))||0;
-  const extraOptions=()=>serviceOptions.read(form,maintenanceSelection?waxAmount():Object.keys(selectionModel.packages).some(id=>(id.startsWith('basis_')||id.startsWith('standaard_'))&&selectionModel.packages[id]===getValue('package'))?0:waxAmount());
+  const waxAmount=()=>selectedService()!=='Onderhoud'||sharpeningOnly()?0:maintenanceSelection?Object.entries(maintenanceSelection.p).reduce((n,[id,item])=>n+(id==='slijpen'||id==='opslagwax'||id.startsWith('basis_')||id.startsWith('standaard_')?0:item.s+item.b),0):Number(getValue('amount'))||0;
+  const extraOptions=()=>serviceOptions.read(form,maintenanceSelection?waxAmount():Object.keys(selectionModel.packages).some(id=>(id==='opslagwax'||id.startsWith('basis_')||id.startsWith('standaard_'))&&selectionModel.packages[id]===getValue('package'))?0:waxAmount());
   const planningNote=()=>getValue('pickupDate')&&getValue('pickupDate')!=='In overleg'?`Brengen ${getValue('pickupDate')}; ophalen op afspraak`:'Brengen en ophalen op afspraak';
   const totalWithExtras=()=>{
     if(selectedService()!=='Onderhoud')return null;
@@ -47,7 +47,7 @@
     const id=Object.keys(selectionModel.packages).find(key=>selectionModel.packages[key]===getValue('package'));
     if(!id||!['Ski','Snowboard'].includes(getValue('material')))return null;
     const value=selectionModel.empty(), amount=Number(getValue('amount'));
-    value.p[id]={s:getValue('material')==='Ski'?amount:0,b:getValue('material')==='Snowboard'?amount:0,w:id==='slijpen'?'none':form.elements.performanceWax.selectedOptions[0]?.dataset.wax||'beta',u:needsRush(),...(form.elements.premiumFiling?.checked&&id!=='brons'?{f:true}:{})};
+    value.p[id]={s:getValue('material')==='Ski'?amount:0,b:getValue('material')==='Snowboard'?amount:0,w:id==='slijpen'?'none':id==='opslagwax'?'beta':form.elements.performanceWax.selectedOptions[0]?.dataset.wax||'beta',u:needsRush(),...(form.elements.premiumFiling?.checked&&id!=='brons'?{f:true}:{})};
     const estimate=selectionModel.estimate(value);
     return estimate?estimate.total+extraOptions().total:null;
   };
@@ -117,7 +117,7 @@
   function singleSelection(){
     const id=Object.keys(selectionModel.packages).find(key=>selectionModel.packages[key]===getValue('package'));
     if(!id||!['Ski','Snowboard'].includes(getValue('material')))return null;
-    const value=selectionModel.empty();value.p[id]={s:getValue('material')==='Ski'?Number(getValue('amount')):0,b:getValue('material')==='Snowboard'?Number(getValue('amount')):0,w:id==='slijpen'?'none':form.elements.performanceWax.selectedOptions[0]?.dataset.wax||'beta',u:needsRush(),...(id!=='brons'&&form.elements.premiumFiling?.checked?{f:true}:{})};return selectionModel.normalize(value);
+    const value=selectionModel.empty();value.p[id]={s:getValue('material')==='Ski'?Number(getValue('amount')):0,b:getValue('material')==='Snowboard'?Number(getValue('amount')):0,w:id==='slijpen'?'none':id==='opslagwax'?'beta':form.elements.performanceWax.selectedOptions[0]?.dataset.wax||'beta',u:needsRush(),...(id!=='brons'&&form.elements.premiumFiling?.checked?{f:true}:{})};return selectionModel.normalize(value);
   }
   function updateTreatmentOverview(){
     const value=maintenanceSelection||singleSelection();
@@ -163,7 +163,7 @@
     form.elements.logistics.closest('label').title = rush ? 'Bij spoed breng en haal je het materiaal altijd zelf.' : '';
     const premiumField=document.querySelector('#singlePremiumField');
     if(premiumField){const allowed=selectedService()==='Onderhoud'&&!maintenanceSelection&&['Brons','Zilver'].includes(getValue('package'))&&['Ski','Snowboard'].includes(getValue('material'));premiumField.hidden=!allowed;form.elements.premiumFiling.disabled=!allowed;if(!allowed)form.elements.premiumFiling.checked=false;}
-    const hideWax = selectedService() !== 'Onderhoud' || !!maintenanceSelection || sharpeningOnly();
+    const hideWax = selectedService() !== 'Onderhoud' || !!maintenanceSelection || sharpeningOnly() || getValue('package')==='Opslagwax';
     document.querySelector('#waxChoiceField').hidden = hideWax;
     document.querySelector('#waxChoiceNote').hidden = hideWax;
     form.elements.performanceWax.disabled = hideWax;

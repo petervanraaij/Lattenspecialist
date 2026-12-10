@@ -911,7 +911,7 @@
             var _a2, _b;
             const tier = ((_a2 = card.querySelector(".tier")) == null ? void 0 : _a2.textContent.trim()) || "";
             const name = ((_b = card.querySelector("h3")) == null ? void 0 : _b.textContent) || tier;
-            const packageName = (tier.startsWith("Basis") ? "Basis " : tier.startsWith("Standaard") ? "Standaard " : "") + name.toLowerCase();
+            const packageName = tier.startsWith("Basis") ? "Basis " + name.toLowerCase() : tier.startsWith("Standaard") ? "Standaard " + name.toLowerCase() : name;
             const prices = [...card.querySelectorAll(".price-row > div")].map((p) => {
               var _a3, _b2;
               return `<div><small>${escape2((_a3 = p.querySelector("small")) == null ? void 0 : _a3.textContent)}</small><strong>${escape2((_b2 = p.querySelector("strong")) == null ? void 0 : _b2.textContent)}</strong></div>`;
