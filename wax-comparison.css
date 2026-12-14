@@ -1,0 +1,62 @@
+/* Shared, directly visible wax comparison on the homepage and selector. */
+.wax-comparison-guide{--wax-red:#d63b3b;--wax-yellow:#e5b318;--wax-blue:#2879d9;--wax-purple:#8847c2;color:#29251f;scroll-margin-top:105px}
+.wax-comparison-guide .wax-color--red{--wax-color:var(--wax-red)}
+.wax-comparison-guide .wax-color--yellow{--wax-color:var(--wax-yellow)}
+.wax-comparison-guide .wax-color--blue{--wax-color:var(--wax-blue)}
+.wax-comparison-guide .wax-color--purple{--wax-color:var(--wax-purple)}
+.wax-comparison-guide .wax-intro,.wax-comparison-guide .wax-guide,.wax-comparison-guide .wax-chart,.wax-comparison-guide .wax-conclusion,.wax-comparison-guide .wax-sources{max-width:940px;margin-inline:auto;min-width:0}
+.wax-comparison-guide .wax-intro{margin-bottom:26px}
+.wax-comparison-guide .wax-intro h2{margin:8px 0 16px;line-height:1.2;font-size:clamp(1.7rem,3vw,2.4rem)}
+.wax-comparison-guide .wax-intro>p{margin:0;max-width:800px;font-size:1rem;line-height:1.7;color:#514b43}
+.wax-comparison-guide .wax-guide{overflow:hidden;background:#fffcf6;border:1px solid #ded7c9;border-radius:14px}
+.wax-comparison-guide .wax-guide>.wax-card{position:relative;display:block;padding:26px 28px 26px 48px;margin:0;border:0;border-bottom:1px solid #ded7c9;border-radius:0;background:transparent;box-shadow:none;color:#29251f;transform:none;min-height:0}
+.wax-comparison-guide .wax-guide>.wax-card:last-child{border-bottom:0}
+.wax-comparison-guide .wax-card::before{content:"";position:absolute;inset:26px auto 26px 20px;width:6px;border-radius:4px;background:var(--wax-color)}
+.wax-comparison-guide .wax-card h3{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;color:#24211d;font-size:1.2rem;line-height:1.35;letter-spacing:-.02em}
+.wax-comparison-guide .wax-dot{display:inline-block;width:12px;height:12px;flex:0 0 12px;border-radius:50%;background:var(--wax-color)}
+.wax-comparison-guide .wax-card>p{margin:10px 0 0;color:#514b43;font-size:1rem;line-height:1.65}
+.wax-comparison-guide .wax-card>.wax-meta{color:#645b4c;font-size:.94rem;line-height:1.5;margin:0 0 14px}
+.wax-comparison-guide .wax-meta>span{display:block;margin-top:3px}
+.wax-comparison-guide .wax-meta strong{color:#332d25}
+.wax-comparison-guide .wax-card>.wax-practice{color:#332d25}
+.wax-comparison-guide .wax-card>.wax-fee{display:inline-block;margin-top:15px;padding:7px 11px;background:#efe8d8;border-radius:6px;color:#46371d;font-size:.9rem;line-height:1.6}
+.wax-comparison-guide .wax-card>.wax-fee--included{background:#e8eddf;color:#35402b;font-weight:700}
+.wax-comparison-guide .wax-chart{margin-top:32px;margin-bottom:28px;padding:26px;background:#fffcf6;border:1px solid #ded7c9;border-radius:14px}
+.wax-comparison-guide .wax-chart h3{font-size:1.35rem;line-height:1.3;margin:0 0 8px;color:#24211d}
+.wax-comparison-guide .wax-chart-subtitle{margin:0 0 24px;color:#645b4c;font-size:.94rem}
+.wax-comparison-guide .wax-range-chart{--label-width:112px;--chart-gap:18px;padding-right:24px}
+.wax-comparison-guide .wax-chart-row{display:grid;grid-template-columns:var(--label-width) minmax(0,1fr);gap:var(--chart-gap);align-items:center}
+.wax-comparison-guide .wax-chart-label{font-size:.94rem;font-weight:700;color:#332d25;overflow-wrap:normal}
+.wax-comparison-guide .wax-chart-track{position:relative;height:48px;background:linear-gradient(to right,#ded7c9 1px,transparent 1px) left/25% 100%;border-right:1px solid #ded7c9}
+.wax-comparison-guide .wax-chart-bar{position:absolute;top:11px;height:26px;left:var(--range-start);width:var(--range-width);background:var(--wax-color);border-radius:4px}
+.wax-comparison-guide .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wax-comparison-guide .wax-chart-axis{position:relative;margin:8px 0 0 calc(var(--label-width) + var(--chart-gap));height:24px;color:#514b43;font-size:.82rem;white-space:nowrap}
+.wax-comparison-guide .wax-chart-axis>span{position:absolute;transform:translateX(-50%)}
+.wax-comparison-guide .wax-chart-axis>span:nth-child(1){left:0}.wax-comparison-guide .wax-chart-axis>span:nth-child(2){left:25%}.wax-comparison-guide .wax-chart-axis>span:nth-child(3){left:50%}.wax-comparison-guide .wax-chart-axis>span:nth-child(4){left:75%}.wax-comparison-guide .wax-chart-axis>span:nth-child(5){left:100%}
+.wax-comparison-guide .wax-legend{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:12px 22px;list-style:none;padding:0;margin:20px 0 14px;color:#332d25;font-size:.9rem}
+.wax-comparison-guide .wax-legend li{display:flex;align-items:center;gap:8px;margin:0}
+.wax-comparison-guide .wax-chart figcaption{font-size:.9rem;color:#645b4c;line-height:1.6}
+.wax-comparison-guide .wax-conclusion{padding:24px 0 0;border-top:1px solid #ded7c9}
+.wax-comparison-guide .wax-conclusion h3{font-size:1.4rem;margin:0 0 14px;line-height:1.3;color:#24211d}
+.wax-comparison-guide .wax-conclusion p{margin:12px 0;font-size:1rem;line-height:1.7;color:#514b43}
+.wax-comparison-guide .wax-conclusion .wax-price{padding:14px 18px;background:#efe8d8;border-radius:8px;color:#46371d}
+.wax-comparison-guide .wax-conclusion .btn{margin-top:8px}
+.wax-comparison-guide .wax-sources{margin-top:22px;font-size:.82rem;line-height:1.7;color:#645b4c}
+.wax-comparison-guide .wax-sources a{color:#755711;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+ .wax-comparison-guide .wax-intro{margin-bottom:22px}
+ .wax-comparison-guide .wax-guide>.wax-card{padding:22px 16px 22px 34px}
+ .wax-comparison-guide .wax-card::before{left:12px;top:22px;bottom:22px;width:5px}
+ .wax-comparison-guide .wax-card h3{font-size:1.06rem;gap:8px}
+ .wax-comparison-guide .wax-card>p{font-size:.95rem}
+ .wax-comparison-guide .wax-chart{padding:20px 14px;margin-top:24px}
+ .wax-comparison-guide .wax-chart h3{font-size:1.2rem}
+ .wax-comparison-guide .wax-range-chart{--label-width:83px;--chart-gap:10px;padding-right:17px}
+ .wax-comparison-guide .wax-chart-label{font-size:.75rem}
+ .wax-comparison-guide .wax-chart-axis{font-size:.69rem}
+ .wax-comparison-guide .wax-chart-track{height:44px}
+ .wax-comparison-guide .wax-chart-bar{height:24px;top:10px}
+ .wax-comparison-guide .wax-legend{gap:10px 15px;font-size:.82rem}
+ .wax-comparison-guide .wax-chart figcaption{font-size:.84rem}
+ .wax-comparison-guide .wax-conclusion .wax-price{padding:12px 14px}
+}
