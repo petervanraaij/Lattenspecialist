@@ -54,7 +54,7 @@ test('live snow estimate fails clearly without inventing temperatures',async t =
   assert.doesNotMatch(d.querySelector('#snowLive').textContent,/≈/);
 });
 
-test('wax guide, indoor slopes and customer destination search stay in one temperature panel',async t => {
+test('live conditions, indoor slopes and destination search stay together beside the visible wax comparison',async t => {
   const dom = new JSDOM(html,{url:'https://lattenspecialist.nl/',runScripts:'outside-only'});t.after(()=>dom.window.close());
   const {window:w}=dom,d=w.document;
   w.setInterval=()=>1;
@@ -65,7 +65,9 @@ test('wax guide, indoor slopes and customer destination search stay in one tempe
     return {ok:true,json:async()=>row(-7,.3)};
   };
   w.eval(code);await turn();
-  assert.equal(d.querySelectorAll('.wax-card').length,0);
+  assert.equal(d.querySelectorAll('#snowLive .wax-card').length,0);
+  assert.equal(d.querySelectorAll('#eindwax .wax-card').length,4);
+  assert.equal(d.querySelector('#eindwax').closest('details,[hidden]'),null);
   assert.ok(d.querySelector('#snowLive #wax'));
   assert.equal(d.querySelectorAll('.snow-resort-tab').length,8);
   assert.equal(d.querySelectorAll('#snowResortPanel .snow-resort-card').length,1);

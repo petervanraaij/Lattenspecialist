@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lattenspecialist-v178-hotscraping';
+const CACHE_NAME = 'lattenspecialist-v179-waxvergelijking';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -10,6 +10,7 @@ const APP_SHELL = [
   '/treatment-overview.css?v=20261101-gold-3',
   '/webshop.html',
   '/homepage.css?v=20261210-hotscraping',
+  '/wax-comparison.css?v=20261214-1',
   '/homepage.js?v=3',
   '/maintenance-selection.js?v=20261210-opslagwax-2',
   '/manual-maintenance.js?v=20261210-opslagwax',
