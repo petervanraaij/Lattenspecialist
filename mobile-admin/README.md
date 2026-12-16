@@ -14,6 +14,10 @@ npm run sync
 
 Installeer voor het genereren van de appafbeeldingen eenmalig Pillow 12.3.0 voor Python. `npm run prepare:assets` maakt alle Android- en iPhone-formaten van het bestaande Lattenspecialist-icoon. `npm run sync` kopieert de actuele beheerpagina, scripts en styling naar de app en werkt daarna Android en iOS bij.
 
+## Update 1.8.47 (68) · 16 december 2026
+
+Onderhoudsteksten verduidelijkt naar belagstructuur vrijborstelen en polijsten. De vijf behandelingen, prijzen, widgets en bediening blijven gelijk. Foto’s blijven optioneel.
+
 ## Update 1.8.46 (67) · 16 december 2026
 
 Vijf behandelingen in vaste volgorde: Seizoensklaar (€ 45 / € 50), Tussen seizoen door compleet (€ 25 / € 30), Tussen seizoen door opfrissen (€ 35 / € 40), Tussen seizoen door bijvullen (€ 19,95 / € 24,95), Na het seizoen (€ 15 / € 20). Ski’s per paar / snowboards per stuk. Compleet bevat hot scraping; opfrissen bevat slijpen zonder hot scraping. Alle gebruiksklare waxbeurten bevatten vrijborstelen en polijsten. Opslagwax blijft zitten en moet vóór gebruik nog afgewerkt worden. Bindingsservice blijft € 7,50; waxstick € 17,50. Foto’s blijven optioneel. Versie66 was alleen een vervangen conceptbundel en is niet uitgerold.

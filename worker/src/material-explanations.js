@@ -32,7 +32,7 @@ const wax={
  '25018':{snow:'Alle temperaturen',iron:'Geen waxijzer nodig',use:'Tussendoor de glijlaag bijwerken: opwrijven en polijsten.'}
 };
 const brushes=[
- {title:'Brons / metaal',what:'Een relatief stevige borstel voor reinigen en het vrijborstelen van de bestaande structuur.',purpose:'Vuil of waxresten uit de bestaande structuur helpen verwijderen.',how:'Gebruik alleen een geschikte belagborstel, werk met lichte druk en controleer het resultaat. Een vijlborstel hoort niet op het belag.'},
+ {title:'Brons / metaal',what:'Een relatief stevige borstel voor reinigen en het belagstructuur vrijborstelen van de bestaande structuur.',purpose:'Vuil of waxresten uit de bestaande structuur helpen verwijderen.',how:'Gebruik alleen een geschikte belagborstel, werk met lichte druk en controleer het resultaat. Een vijlborstel hoort niet op het belag.'},
  {title:'Paardenhaar',what:'Een borstel met paardenhaar voor het uitborstelen van wax.',purpose:'Overtollige wax uit de structuur verwijderen na het schrapen.',how:'Werk gelijkmatig in de voorgeschreven richting. Houd een roterende borstel in beweging en volg de snelheid van precies dat model.'},
  {title:'Nylon',what:'Een nylon afwerkborstel voor de bedoelde waxfinish.',purpose:'Losse waxresten verwijderen en het belag polijsten.',how:'Gebruik een schone borstel met weinig druk. Ga niet met extra druk of snelheid warmte op één plek opbouwen.'},
  {title:'Fleece / wol',what:'Een applicator of afwerkrol voor producten die deze verwerking voorschrijven.',purpose:'Het specifiek daarvoor bedoelde finishingproduct verdelen of afwerken.',how:'Gebruik uitsluitend volgens het productvoorschrift. Het is geen universele vervanger voor een borstel die harde wax uit de structuur moet halen.'}
