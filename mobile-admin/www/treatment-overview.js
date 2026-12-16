@@ -11,10 +11,10 @@
     if(scope.storage)return{title:scope.title||'Opslagwax',standard:['Belag reinigen en voorzien van een beschermende opslagwax.','De waxlaag blijft zitten tijdens de opslag.','Vóór de volgende wintersport moet de opslaglaag nog worden afgewerkt.'],extra:[]};
     if(scope.tier){
       if(scope.tier==='standaard')standard.push('Hot scraping: intensieve waxreiniging om oude waxresten en vervuiling zoveel mogelijk te verwijderen.');
-      standard.push('Belag zorgvuldig schoonmaken en voorbereiden op de waxbeurt.');
+      standard.push('Belag reinigen met waxreiniger en volledig laten drogen vóór de waxbeurt.');
       standard.push('Verzorgen met Holmenkol BetaMix hotwax, zorgvuldig afwerken en de bestaande structuur vrijborstelen.');
       standard.push('Belag polijsten voor een verzorgde afwerking.');
-      if(scope.filing)standard.push(scope.tier==='standaard'?'Uitgebreide handmatige kantentuning, met hoogwaardige racing-diamantvijlen voor een extra fijne kantenafwerking.':'Kanten op de afgesproken hoek slijpen en zorgvuldig afwerken voor grip en controle.');
+      if(scope.filing)standard.push('Volledig handmatig kanten slijpen en fijn afwerken met passende vijlen en diamantstenen op de afgesproken hoek.');
     }
     if(!scope.tier&&scope.filing)standard.push(...filing);
     if(!scope.tier&&scope.wax)standard.push(...waxing);
@@ -39,8 +39,8 @@
     const wax=steps.find(step=>['practice_finish_wax','wax'].includes(step.code));
     const finish=skuKey(wax?.waxDetails?.sku || wax?.requiredItems?.find(i=>skuKey(i.sku))?.sku || '') || (/alpha|yellow/i.test(material.waxType||'')?'alpha':/ultra|blue/i.test(material.waxType||'')?'ultra':/purple|performance/i.test(material.waxType||'')?'performance':'beta');
     const base=has('base_wax')||steps.some(step=>['practice_wax','wax'].includes(step.code)&&(step.waxDetails?.sku==='24057'||step.requiredItems?.some(i=>i.sku==='24057')));
-    const tier=((material.package||'').startsWith('Basis ')||material.package==='Tussentijds bijwaxen')?'basis':((material.package||'').startsWith('Standaard ')||['Complete waxbeurt','Complete seizoensbeurt'].includes(material.package))?'standaard':'';
-    const result=group({title:material.package||'Deze opdracht',storage:material.package==='Opslagwax',tier,filing:has('filing')||has('filing_premium')||has('practice_filing'),wax:base,premium:has('filing_premium')||has('premium_file')||has('premium_diamond'),premiumIncluded:!!material.premiumIncluded,finishWax:finish!=='beta'&&wax?finish:'',intensive:!tier&&has('deep_clean'),structure:has('structure'),repair:has('repair')||has('practice_repair'),training:!!value.isTraining||!!value.summary?.isTraining,yellowPractice:has('practice_clean')});
+    const tier=((material.package||'').startsWith('Basis ')||['Tussen seizoen door bijvullen','Tussen seizoen door opfrissen'].includes(material.package))?'basis':((material.package||'').startsWith('Standaard ')||['Tussen seizoen door compleet','Seizoensklaar'].includes(material.package))?'standaard':'';
+    const result=group({title:material.package||'Deze opdracht',storage:['Opslagwax','Na het seizoen'].includes(material.package),tier,filing:has('filing')||has('filing_premium')||has('practice_filing'),wax:base,premium:has('filing_premium')||has('premium_file')||has('premium_diamond'),premiumIncluded:!!material.premiumIncluded,finishWax:finish!=='beta'&&wax?finish:'',intensive:!tier&&has('deep_clean'),structure:has('structure'),repair:has('repair')||has('practice_repair'),training:!!value.isTraining||!!value.summary?.isTraining,yellowPractice:has('practice_clean')});
     // Historical workplans describe their actual stored steps, never promise a newly inserted base layer.
     if(wax&&!base)result.standard.push('Voer de vastgelegde waxbewerking uit volgens de bewaarde instructie bij deze stap.');
     return result.standard.length||result.extra.length||result.yellowPractice?[result]:[];

@@ -13,7 +13,7 @@ async function setup(t,records=[]){
  w.eval(model);w.eval(manual);w.eval(beheer);await tick();await tick();return{w,d,posts};
 }
 test('widget shortcuts prefill the requested material with a current package',async t=>{
- const {w,d}=await setup(t);for(const material of ['Ski','Snowboard']){w.dispatchEvent(new w.CustomEvent('lattenspecialist:new-request',{detail:{material}}));const card=d.querySelector('[data-manual-package=basis_wax]');assert.equal(card.open,true);assert.equal(card.querySelector('[data-count=s]').value,material==='Ski'?'1':'0');assert.equal(card.querySelector('[data-count=b]').value,material==='Snowboard'?'1':'0');assert.equal(d.querySelector('[data-manual-package=brons]').hidden,true);}
+ const {w,d}=await setup(t);for(const material of ['Ski','Snowboard']){w.dispatchEvent(new w.CustomEvent('lattenspecialist:new-request',{detail:{material}}));const card=d.querySelector('[data-manual-package=standaard_slijpen]');assert.equal(card.open,true);assert.equal(card.querySelector('[data-count=s]').value,material==='Ski'?'1':'0');assert.equal(card.querySelector('[data-count=b]').value,material==='Snowboard'?'1':'0');assert.equal(d.querySelector('[data-manual-package=brons]').hidden,true);}
 });
 test('a received request can be closed directly without photos or a workplan',async t=>{
  const {d,posts}=await setup(t,[{reference:'LS-2612-ABC234',name:'Fictieve klant',phone:'0612345678',service:'Onderhoud',material:'Ski',amount:'1',package:'Basis waxen',currentStep:3,plannedMinutes:60,waxType:'Nog te bepalen',revision:0}]);

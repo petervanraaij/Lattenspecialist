@@ -1,5 +1,5 @@
 (() => {
-  const oldPackageNames={'Basis waxen':'Tussentijds bijwaxen','Standaard waxen':'Complete waxbeurt','Standaard waxen & slijpen':'Complete seizoensbeurt'};
+  const oldPackageNames={'Basis waxen & slijpen':'Tussen seizoen door opfrissen','Basis waxen':'Tussen seizoen door bijvullen','Standaard waxen':'Tussen seizoen door compleet','Standaard waxen & slijpen':'Seizoensklaar','Tussentijds bijwaxen':'Tussen seizoen door bijvullen','Complete waxbeurt':'Tussen seizoen door compleet','Complete seizoensbeurt':'Seizoensklaar','Opslagwax':'Na het seizoen'};
   const bookingUrl=new URL(location.href);if(oldPackageNames[bookingUrl.searchParams.get('pakket')]){bookingUrl.searchParams.set('pakket',oldPackageNames[bookingUrl.searchParams.get('pakket')]);history.replaceState(null,'',bookingUrl);}
   const form = document.querySelector('#requestForm');
   if (!form) return;
@@ -171,7 +171,7 @@
       form.elements[kind+'Package'].disabled=!active;
       form.elements[kind+'Package'].required=active;
       form.elements[kind+'Package'].closest('label').hidden=!active;
-      const waxActive=active&&!['Opslagwax','Brons'].includes(getValue(kind+'Package'));
+      const waxActive=active&&!['Opslagwax','Na het seizoen','Brons'].includes(getValue(kind+'Package'));
       form.elements[kind+'Wax'].disabled=!waxActive;
       form.elements[kind+'Wax'].closest('label').hidden=!waxActive;
     }
@@ -191,7 +191,7 @@
     form.elements.logistics.closest('label').title = rush ? 'Bij spoed breng en haal je het materiaal altijd zelf.' : '';
     const premiumField=document.querySelector('#singlePremiumField');
     if(premiumField){const allowed=selectedService()==='Onderhoud'&&!maintenanceSelection&&['Brons','Zilver'].includes(getValue('package'))&&['Ski','Snowboard'].includes(getValue('material'));premiumField.hidden=!allowed;form.elements.premiumFiling.disabled=!allowed;if(!allowed)form.elements.premiumFiling.checked=false;}
-    const hideWax = selectedService() !== 'Onderhoud' || !!maintenanceSelection || sharpeningOnly() || !['ski','snowboard'].some(kind=>Number(getValue(kind+'Count'))>0&&!['Opslagwax','Brons'].includes(getValue(kind+'Package')));
+    const hideWax = selectedService() !== 'Onderhoud' || !!maintenanceSelection || sharpeningOnly() || !['ski','snowboard'].some(kind=>Number(getValue(kind+'Count'))>0&&!['Opslagwax','Na het seizoen','Brons'].includes(getValue(kind+'Package')));
     document.querySelector('#waxChoiceField').hidden = true;
     document.querySelector('#waxChoiceNote').hidden = true;
     form.elements.performanceWax.disabled = hideWax;

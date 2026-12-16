@@ -19,7 +19,7 @@ async function setup(t, {url='https://lattenspecialist.nl/afspraak.html',confirm
 }
 const change=(w,input,value)=>{input.value=value;input.dispatchEvent(new w.Event('change',{bubbles:true}));};
 function complete(w,f) {
- change(w,f.elements.package,'Complete seizoensbeurt');change(w,f.elements.logistics,'Zelf brengen en zelf ophalen');change(w,f.elements.pickupDate,'In overleg');
+ change(w,f.elements.package,'Seizoensklaar');change(w,f.elements.logistics,'Zelf brengen en zelf ophalen');change(w,f.elements.pickupDate,'In overleg');
  f.elements.name.value='Voorbeeld';f.elements.phone.value='0612345678';f.elements.privacyConsent.checked=true;
 }
 const submit=(w,f)=>f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
@@ -34,18 +34,18 @@ function homepage(t,url='https://lattenspecialist.nl/onderhoud-kiezen.html') {
 const chosen=d=>JSON.parse(new URL(d.querySelector('#packageRequest').href).searchParams.get('keuze'));
 const waxChoices={beta:'Holmenkol BetaMix Red (standaard inbegrepen)',alpha:'Holmenkol AlphaMix Yellow (+ € 2,50)',ultra:'Holmenkol UltraMix Blue (+ € 2,50)',performance:'Performance Wax (ski + € 5,00 · snowboard + € 7,50)'};
 
-const ids=['basis_wax','standaard_wax','standaard_slijpen'];
+const ids=['standaard_slijpen','standaard_wax','basis_slijpen','basis_wax'];
 test('five offers include storage wax and every link opens the preselected reservation',async t=>{
  const {d}=homepage(t);const landing=new JSDOM(await read('index.html'));t.after(()=>landing.window.close());
- assert.deepEqual([...d.querySelectorAll('[data-package] .price-row strong')].map(e=>e.textContent),['€ 19,95','€ 24,95','€ 25,00','€ 30,00','€ 45,00','€ 50,00']);assert.equal(d.querySelectorAll('[data-package]').length,3);assert.equal(d.querySelectorAll('.package-grid--packages > [data-package]').length,3);
- assert.equal(landing.window.document.querySelectorAll('.offer-grid--packages > .offer-card').length,3);
- for(const id of ids){const card=landing.window.document.querySelector(`[data-offer-card=${id}]`);const link=new URL(card.querySelector('a').getAttribute('href'),'https://lattenspecialist.nl');assert.equal(link.pathname,'/afspraak.html');assert.equal(link.searchParams.get('pakket'),Object.values({basis_wax:'Tussentijds bijwaxen',standaard_wax:'Complete waxbeurt',standaard_slijpen:'Complete seizoensbeurt'})[ids.indexOf(id)]);}
+ assert.deepEqual([...d.querySelectorAll('[data-package] .price-row strong')].map(e=>e.textContent),['€ 45,00','€ 50,00','€ 25,00','€ 30,00','€ 35,00','€ 40,00','€ 19,95','€ 24,95','€ 15,00','€ 20,00']);assert.equal(d.querySelectorAll('[data-package]').length,5);assert.equal(d.querySelectorAll('.package-grid--packages > [data-package]').length,5);
+ assert.equal(landing.window.document.querySelectorAll('.offer-grid--packages > .offer-card').length,5);
+ for(const id of ids){const card=landing.window.document.querySelector(`[data-offer-card=${id}]`);const link=new URL(card.querySelector('a').getAttribute('href'),'https://lattenspecialist.nl');assert.equal(link.pathname,'/afspraak.html');assert.equal(link.searchParams.get('pakket'),({basis_slijpen:'Tussen seizoen door opfrissen',basis_wax:'Tussen seizoen door bijvullen',standaard_wax:'Tussen seizoen door compleet',standaard_slijpen:'Seizoensklaar'})[id]);}
  assert.equal(d.querySelectorAll('[name=homepageCleaning],[name=homepagePremium]').length,0);
  assert.equal(chosen(d),null);
 });
 test('all four treatments price every wax, repairs and both materials identically on client and server',async t=>{
  const {model}=homepage(t);const {maintenancePriceQuote}=await import('../../worker/src/maintenance-pricing.js');
- const prices=[[1995,2495],[2500,3000],[4500,5000]];
+ const prices=[[4500,5000],[2500,3000],[3500,4000],[1995,2495]];
  for(const [i,id]of ids.entries())for(const w of ['beta','alpha','ultra','performance'])for(const kind of ['s','b']){
   const value=model.normalize({p:{[id]:{s:kind==='s'?1:0,b:kind==='b'?1:0,w,u:false,r:2}},e:{},u:false});
   const expected=prices[i][kind==='s'?0:1]+1600+(w==='beta'?0:kind==='s'?500:800);
@@ -67,7 +67,7 @@ test('mixed selection transfers repairs, wax, bindings and rush to one valid req
  const restored=homepage(t,page.d.querySelector('#editMaintenanceSelection').href);assert.deepEqual(chosen(restored.d),value);
 });
 test('new direct bookings submit a structured package with included standard cleaning and no optional surcharge',async t=>{
- for(const [id,name]of Object.entries({basis_wax:'Tussentijds bijwaxen',standaard_wax:'Complete waxbeurt',standaard_slijpen:'Complete seizoensbeurt'})){
+ for(const [id,name]of Object.entries({basis_slijpen:'Tussen seizoen door opfrissen',basis_wax:'Tussen seizoen door bijvullen',standaard_wax:'Tussen seizoen door compleet',standaard_slijpen:'Seizoensklaar'})){
   const page=await setup(t,{url:'https://lattenspecialist.nl/afspraak.html?pakket='+encodeURIComponent(name)});complete(page.w,page.f);change(page.w,page.f.elements.package,name);submit(page.w,page.f);await turn();await turn();
   assert.equal(page.posts.length,1);const value=JSON.parse(page.posts[0].maintenanceSelection);assert.ok(value.p[id]);assert.equal(value.p[id].c,undefined);assert.equal(page.posts[0].firstWaxCount||0,0);
  }
@@ -85,9 +85,9 @@ test('rental is absent from public pages, the form, customer app, sitemap and ol
  assert.equal(page.d.querySelector('#rentalFields').hidden,true);
 });
 
-test('retired storage wax remains readable in historical selections but is absent from new offers',t=>{
- const page=homepage(t);assert.equal(page.d.querySelector('[data-package=opslagwax]'),null);
- const old=page.model.normalize({p:{opslagwax:{s:1,b:1,w:'beta',u:false}},e:{},u:false});assert.equal(page.model.estimate(old).total,34.9);
+test('storage wax offers a protective layer at the current price',t=>{
+ const page=homepage(t);assert.ok(page.d.querySelector('[data-package=opslagwax]'));
+ const old=page.model.normalize({p:{opslagwax:{s:1,b:1,w:'beta',u:false}},e:{},u:false});assert.equal(page.model.estimate(old).total,35);
  assert.equal(page.model.normalize({p:{opslagwax:{s:1,b:0,w:'performance',u:false}},e:{},u:false}),null);
 });
 
