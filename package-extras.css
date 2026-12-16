@@ -1,12 +1,12 @@
 /* Extra information beside the five treatments. */
 .home-page .packages-top>.container{width:min(1560px,calc(100% - 64px))}
-.packages-with-extras{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;align-items:start}
+.packages-with-extras{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;align-items:start}
 .packages-with-extras .offer-grid{min-width:0}
-.package-extras{display:grid;gap:12px}
-.package-extras article{background:#fffdf9;border:1px solid #ded5c6;border-radius:12px;padding:16px}
-.package-extras h3{font-size:1rem;line-height:1.3;margin:0 0 8px}
-.package-extras strong{display:block;color:#805e14;font-size:.95rem;line-height:1.5}
-.package-extras p{font-size:.84rem;line-height:1.5;margin:8px 0 0}
+.package-extras{display:grid;gap:8px}
+.package-extras article{background:#fffdf9;border:1px solid #ded5c6;border-radius:12px;padding:12px 14px}
+.package-extras h3{font-size:1rem;line-height:1.3;margin:0 0 6px}
+.package-extras strong{display:block;color:#805e14;font-size:.92rem;line-height:1.35}
+.package-extras p{font-size:.84rem;line-height:1.4;margin:6px 0 0}
 @media(min-width:901px) and (max-width:1399px){.home-page .packages-with-extras .offer-grid--packages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.packages-with-extras{grid-template-columns:1fr}.package-extras{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.home-page .packages-top>.container{width:calc(100% - 32px)}.package-extras{grid-template-columns:1fr}}
