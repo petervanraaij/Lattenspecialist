@@ -1,9 +1,9 @@
-const CACHE_NAME = 'lattenspecialist-v182-materiaalregels';
+const CACHE_NAME = 'lattenspecialist-v183-snowboardbindingen';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/afspraak.html',
-  '/quick-booking.css?v=20261216-4',
+  '/quick-booking.css?v=20261216-5',
   '/waxstick-offer.js?v=20261109-1',
   '/waxstick-offer.css?v=20261109-1',
   '/onderhoud-kiezen.html',
@@ -30,7 +30,7 @@ const APP_SHELL = [
   '/images/pierfinity-digital.png',
   '/script.js?v=10',
   '/booking-config.js?v=2',
-  '/booking.js?v=20261216-materiaalregels',
+  '/booking.js?v=20261216-bindingen',
   '/service-options.js?v=20261216-woensdag',
   '/test-reservation-modal.js?v=20261101-gold-3',
   '/images/holmenkol-natural-skiwax-stick.png',

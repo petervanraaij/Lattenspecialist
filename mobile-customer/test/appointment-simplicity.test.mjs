@@ -70,13 +70,24 @@ test('direct reservation needs only contact details and consent, with optional c
 test('two material rows price and submit ski pairs and snowboards together',async t=>{
  const {w,d,f,posts}=setup(t,'https://lattenspecialist.nl/afspraak.html?pakket=Basis%20waxen');
  change(w,f.elements.skiCount,'2');change(w,f.elements.snowboardCount,'1');
- assert.match(d.querySelector('#reservationExtrasTotal').textContent,/64,85/);
+ assert.match(d.querySelector('#reservationExtrasTotal').textContent,/72,35/);
  assert.equal(f.elements.material.value,'Meerdere / combinatie');assert.equal(f.elements.amount.value,'3');
  f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
  assert.equal(posts.length,1);const value=JSON.parse(posts[0].maintenanceSelection);assert.equal(value.p.basis_wax.s,2);assert.equal(value.p.basis_wax.b,1);
- assert.equal(readAndValidateLattenspecialist(posts[0]).data.priceQuote.knownTotalCents,6485);
+ assert.equal(readAndValidateLattenspecialist(posts[0]).data.priceQuote.knownTotalCents,7235);
 });
 test('material counts require at least one item and at most twenty, with no fractional or negative amounts',t=>{
  const {w,f}=setup(t);for(const [ski,board]of [['0','0'],['20','1'],['-1','1'],['1.5','0']]){change(w,f.elements.skiCount,ski);change(w,f.elements.snowboardCount,board);assert.equal(f.checkValidity(),false);}
  change(w,f.elements.skiCount,'0');change(w,f.elements.snowboardCount,'2');change(w,f.elements.package,'Basis waxen');assert.equal(f.checkValidity(),true);assert.equal(f.elements.material.value,'Snowboard');
+});
+
+test('snowboard bindings default on, opt out is free, and zero boards cannot charge bindings',async t=>{
+ for(const selected of [true,false]){const {w,d,f,posts}=setup(t,'https://lattenspecialist.nl/afspraak.html?pakket=Basis%20waxen');
+ assert.equal(d.querySelector('#snowboardBindingsField').hidden,true);assert.equal(f.elements.snowboardBindings.disabled,true);
+ change(w,f.elements.skiCount,'0');change(w,f.elements.snowboardCount,'2');assert.equal(d.querySelector('#snowboardBindingsField').hidden,false);assert.equal(f.elements.snowboardBindings.checked,true);
+ f.elements.snowboardBindings.checked=selected;f.elements.snowboardBindings.dispatchEvent(new w.Event('change',{bubbles:true}));
+ assert.match(d.querySelector('#reservationExtrasTotal').textContent,selected?/64,90/:/49,90/);
+ f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();assert.equal(posts.length,1);
+ assert.equal(JSON.parse(posts[0].maintenanceSelection).p.basis_wax.d,selected?2:0);assert.equal(readAndValidateLattenspecialist(posts[0]).data.priceQuote.knownTotalCents,selected?6490:4990);}
+ const {w,d,f}=setup(t,'https://lattenspecialist.nl/afspraak.html?pakket=Basis%20waxen');change(w,f.elements.snowboardCount,'1');change(w,f.elements.snowboardCount,'0');assert.equal(d.querySelector('#snowboardBindingsField').hidden,true);assert.match(d.querySelector('#reservationExtrasTotal').textContent,/19,95/);
 });
