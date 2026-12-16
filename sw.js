@@ -1,5 +1,6 @@
-const CACHE_NAME = 'lattenspecialist-v197-compacte-vragen';
+const CACHE_NAME = 'lattenspecialist-v198-ruimte-verhoudingen';
 const APP_SHELL = [
+  '/public-spacing.css?v=20261216-2',
   '/',
   '/hotwax-promo.css?v=20261216-4',
   '/index.html',
