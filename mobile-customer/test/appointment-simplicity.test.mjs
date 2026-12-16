@@ -91,3 +91,22 @@ test('snowboard bindings default on, opt out is free, and zero boards cannot cha
  assert.equal(JSON.parse(posts[0].maintenanceSelection).p.basis_wax.d,selected?2:0);assert.equal(readAndValidateLattenspecialist(posts[0]).data.priceQuote.knownTotalCents,selected?6490:4990);}
  const {w,d,f}=setup(t,'https://lattenspecialist.nl/afspraak.html?pakket=Basis%20waxen');change(w,f.elements.snowboardCount,'1');change(w,f.elements.snowboardCount,'0');assert.equal(d.querySelector('#snowboardBindingsField').hidden,true);assert.match(d.querySelector('#reservationExtrasTotal').textContent,/19,95/);
 });
+
+test('each material keeps its own package and the server receives both with correct binding charges',async t=>{
+ const {w,d,f,posts}=setup(t,'https://lattenspecialist.nl/afspraak.html?pakket=Basis%20waxen');
+ change(w,f.elements.snowboardCount,'1');change(w,f.elements.skiPackage,'Basis waxen');change(w,f.elements.snowboardPackage,'Standaard waxen & slijpen');
+ assert.equal(f.elements.skiPackage.value,'Basis waxen');assert.equal(f.elements.package.value,'Meerdere pakketten / losse werkzaamheden');assert.match(d.querySelector('#reservationExtrasTotal').textContent,/74,90/);
+ change(w,f.elements.skiCount,'2');assert.equal(f.elements.snowboardPackage.value,'Standaard waxen & slijpen');assert.match(d.querySelector('#reservationExtrasTotal').textContent,/94,85/);
+ f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();assert.equal(posts.length,1);const value=JSON.parse(posts[0].maintenanceSelection);
+ assert.equal(value.p.basis_wax.s,2);assert.equal(value.p.basis_wax.b,0);assert.equal(value.p.standaard_slijpen.b,1);assert.equal(value.p.standaard_slijpen.d,1);assert.equal(readAndValidateLattenspecialist(posts[0]).data.priceQuote.knownTotalCents,9485);
+});
+test('storage wax and a different snowboard package retain their own wax rules',async t=>{
+ const {w,d,f,posts}=setup(t,'https://lattenspecialist.nl/afspraak.html?pakket=Opslagwax');change(w,f.elements.snowboardCount,'1');change(w,f.elements.snowboardPackage,'Standaard waxen');
+ assert.equal(f.elements.performanceWax.disabled,false);change(w,f.elements.performanceWax,'Performance Wax (ski + € 5,00 · snowboard + € 7,50)');assert.match(d.querySelector('#reservationExtrasTotal').textContent,/59,90/);
+ f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();assert.equal(posts.length,1);const value=JSON.parse(posts[0].maintenanceSelection);assert.equal(value.p.opslagwax.w,'beta');assert.equal(value.p.standaard_wax.w,'performance');assert.equal(readAndValidateLattenspecialist(posts[0]).data.priceQuote.knownTotalCents,5990);
+});
+test('only material rows with a quantity require a package',t=>{
+ const {w,f}=setup(t);assert.equal(f.checkValidity(),false);change(w,f.elements.skiPackage,'Basis waxen');assert.equal(f.checkValidity(),true);
+ change(w,f.elements.snowboardCount,'1');assert.equal(f.checkValidity(),false);change(w,f.elements.snowboardPackage,'Standaard waxen');assert.equal(f.checkValidity(),true);
+ change(w,f.elements.snowboardCount,'0');assert.equal(f.elements.snowboardPackage.disabled,true);change(w,f.elements.snowboardCount,'1');assert.equal(f.elements.snowboardPackage.value,'Standaard waxen');
+});
