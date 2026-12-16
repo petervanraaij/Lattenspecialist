@@ -38,8 +38,11 @@
     : getValue('urgent') !== 'Nee');
   const usesPickup = () => false;
   const serviceOptions=window.LATTEN_SERVICE;
-  const waxAmount=()=>selectedService()!=='Onderhoud'||sharpeningOnly()?0:maintenanceSelection?Object.entries(maintenanceSelection.p).reduce((n,[id,item])=>n+(id==='slijpen'||id==='opslagwax'||id.startsWith('basis_')||id.startsWith('standaard_')?0:item.s+item.b),0):Number(getValue('amount'))||0;
-  const extraOptions=()=>serviceOptions.read(form,maintenanceSelection?waxAmount():Object.keys(selectionModel.packages).some(id=>(id==='opslagwax'||id.startsWith('basis_')||id.startsWith('standaard_'))&&selectionModel.packages[id]===getValue('package'))?0:waxAmount());
+  const waxAmount=()=>{
+    const value=maintenanceSelection||singleSelection();
+    return value?Object.entries(value.p).reduce((n,[id,item])=>n+(id==='slijpen'||id==='opslagwax'||id.startsWith('basis_')||id.startsWith('standaard_')?0:item.s+item.b),0):0;
+  };
+  const extraOptions=()=>serviceOptions.read(form,waxAmount());
   const planningNote=()=>getValue('pickupDate')&&getValue('pickupDate')!=='In overleg'?`Brengen ${getValue('pickupDate')}; ophalen op afspraak`:'Brengen en ophalen op afspraak';
   const totalWithExtras=()=>{
     if(selectedService()!=='Onderhoud')return null;
@@ -96,7 +99,7 @@
         lines.push(`Totaal vanaf: ${selectionModel.estimate(maintenanceSelection).formatted}`);
       }
       else {
-        lines.push(`Ski’s (paren): ${getValue('skiCount')}`, `Snowboards: ${getValue('snowboardCount')}`, `Pakket: ${getValue('package') || 'Nog kiezen'}`);
+        const value=singleSelection();if(value)lines.push(...selectionModel.describe(value));else lines.push('Kies voor elk materiaal een pakket.');
         if (!sharpeningOnly()) lines.push(`Wax: ${getValue('performanceWax') || 'Holmenkol BetaMix Red (standaard inbegrepen)'}`);
       }
       if(!maintenanceSelection&&Number(getValue('snowboardCount'))>0)lines.push(form.elements.snowboardBindings.checked?`Bindingen demonteren en monteren: ${getValue('snowboardCount')} × € 7,50`:'Bindingen zelf verwijderen: geen toeslag');
@@ -114,16 +117,22 @@
     return lines.join('\n');
   };
   function singleSelection(){
-    const id=Object.keys(selectionModel.packages).find(key=>selectionModel.packages[key]===getValue('package'));
-    if(!id)return null;
-    const value=selectionModel.empty();value.p[id]={s:Number(getValue('skiCount')),b:Number(getValue('snowboardCount')),d:form.elements.snowboardBindings.checked?Number(getValue('snowboardCount')):0,w:id==='slijpen'?'none':id==='opslagwax'?'beta':form.elements.performanceWax.selectedOptions[0]?.dataset.wax||'beta',u:needsRush(),...(id!=='brons'&&form.elements.premiumFiling?.checked?{f:true}:{})};return selectionModel.normalize(value);
+    const value=selectionModel.empty();
+    for (const [kind,key] of [['ski','s'],['snowboard','b']]) {
+      const count=Number(getValue(kind+'Count'));if(!count)continue;
+      const id=Object.keys(selectionModel.packages).find(key=>selectionModel.packages[key]===getValue(kind+'Package'));
+      if(!id)return null;
+      const item=value.p[id]||(value.p[id]={s:0,b:0,d:0,w:id==='slijpen'?'none':id==='opslagwax'?'beta':form.elements.performanceWax.selectedOptions[0]?.dataset.wax||'beta',u:needsRush(),...(id!=='brons'&&form.elements.premiumFiling?.checked?{f:true}:{})});
+      item[key]=count;if(key==='b'&&form.elements.snowboardBindings.checked)item.d=count;
+    }
+    return selectionModel.normalize(value);
   }
   function updateTreatmentOverview(){
     const value=maintenanceSelection||singleSelection();
     let scope=document.querySelector('#requestTreatmentOverview');if(!scope){scope=document.createElement('div');scope.id='requestTreatmentOverview';summary.after(scope);}
     if(window.LSTreatmentOverview)scope.innerHTML=selectedService()==='Onderhoud'?window.LSTreatmentOverview.render(window.LSTreatmentOverview.selection(value,{intensiveCount:Number(form.elements.firstWaxCount.value)||0})):'';
   }
-  const baseSelectionNotes = () => selectedService() !== 'Onderhoud' ? '' : maintenanceSelection ? selectionModel.notes(maintenanceSelection) : (form.elements.premiumFiling?.checked||getValue('material')==='Meerdere / combinatie'||form.elements.snowboardBindings.checked&&Number(getValue('snowboardCount'))>0)&&singleSelection()?selectionModel.notes(singleSelection()):sharpeningOnly() ? 'Alleen kanten slijpen en tunen; geen wax.' : `Waxkeuze: ${getValue('performanceWax') || 'Holmenkol BetaMix Red (standaard inbegrepen)'}`;
+  const baseSelectionNotes = () => {const value=maintenanceSelection||singleSelection();return selectedService()==='Onderhoud'&&value?selectionModel.notes(value):'';};
   const selectionNotes = () => selectedService()!=='Onderhoud'?'':[serviceOptions.compactNote(baseSelectionNotes()),extraOptions().note,planningNote()].filter(Boolean).join(' | ');
   function currentEditingSelection(){
     const value=selectionModel.normalize(maintenanceSelection);
@@ -144,6 +153,7 @@
       const skis=Number(getValue('skiCount')), boards=Number(getValue('snowboardCount'));
       form.elements.material.value=skis&&boards?'Meerdere / combinatie':boards?'Snowboard':'Ski';
       form.elements.amount.value=skis+boards;
+      const value=singleSelection();if(value&&selectionModel.hasItems(value))form.elements.package.value=selectionModel.legacy(value).package;
       form.elements.skiCount.setCustomValidity(skis+boards<1?'Vul minstens één paar ski’s of één snowboard in.':skis+boards>20?'Kies maximaal 20 materialen in totaal.':'');
     }
     toggleFields(maintenanceFields, selectedService() === 'Onderhoud');
@@ -152,6 +162,12 @@
     toggleFields(rentalPlanningFields, selectedService() === 'Verhuur');
     singleMaintenanceFields.hidden = !!maintenanceSelection;
     for (const name of ['skiCount','snowboardCount']) form.elements[name].disabled=!!maintenanceSelection;
+    for(const kind of ['ski','snowboard']){
+      const active=!maintenanceSelection&&Number(getValue(kind+'Count'))>0;
+      form.elements[kind+'Package'].disabled=!active;
+      form.elements[kind+'Package'].required=active;
+      form.elements[kind+'Package'].closest('label').hidden=!active;
+    }
     const bindingsVisible=!maintenanceSelection&&Number(getValue('snowboardCount'))>0;
     document.querySelector('#snowboardBindingsField').hidden=!bindingsVisible;
     form.elements.snowboardBindings.disabled=!bindingsVisible;
@@ -168,7 +184,7 @@
     form.elements.logistics.closest('label').title = rush ? 'Bij spoed breng en haal je het materiaal altijd zelf.' : '';
     const premiumField=document.querySelector('#singlePremiumField');
     if(premiumField){const allowed=selectedService()==='Onderhoud'&&!maintenanceSelection&&['Brons','Zilver'].includes(getValue('package'))&&['Ski','Snowboard'].includes(getValue('material'));premiumField.hidden=!allowed;form.elements.premiumFiling.disabled=!allowed;if(!allowed)form.elements.premiumFiling.checked=false;}
-    const hideWax = selectedService() !== 'Onderhoud' || !!maintenanceSelection || sharpeningOnly() || getValue('package')==='Opslagwax';
+    const hideWax = selectedService() !== 'Onderhoud' || !!maintenanceSelection || sharpeningOnly() || !['ski','snowboard'].some(kind=>Number(getValue(kind+'Count'))>0&&!['Opslagwax','Brons'].includes(getValue(kind+'Package')));
     document.querySelector('#waxChoiceField').hidden = hideWax;
     document.querySelector('#waxChoiceNote').hidden = hideWax;
     form.elements.performanceWax.disabled = hideWax;
@@ -252,6 +268,7 @@
   }
   const packageChoice = params.get('pakket');
   if ([...form.elements.package.options].some(option => option.value && option.value === packageChoice)) form.elements.package.value = packageChoice;
+  for(const kind of ['ski','snowboard'])form.elements[kind+'Package'].value=form.elements.package.value;
   const waxChoice = [...form.elements.performanceWax.options].find(option => option.dataset.wax === params.get('wax'));
   if (waxChoice) form.elements.performanceWax.value = waxChoice.value;
   if (params.get('spoed') === '1') form.elements.urgent.value = form.elements.urgent.querySelector('[data-urgent="yes"]').value;
@@ -271,6 +288,7 @@
     updateForm();
   });
   form.addEventListener('change', event => {
+    if(!maintenanceSelection&&(event.target.name==='package'||event.target===form))for(const kind of ['ski','snowboard'])form.elements[kind+'Package'].value=getValue('package');
     if (!maintenanceSelection && ['material','amount'].includes(event.target.name)) {
       form.elements.skiCount.value=getValue('material')==='Ski'?getValue('amount'):0;
       form.elements.snowboardCount.value=getValue('material')==='Snowboard'?getValue('amount'):0;
