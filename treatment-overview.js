@@ -30,7 +30,7 @@
   }
   function selection(value,{intensiveCount=0}={}) {
     if(!value)return[];
-    const groups=Object.entries(value.p||{}).filter(([,item])=>item.s+item.b>0).map(([id,item])=>group({title:window.LATTEN_SELECTION.packages[id],storage:id==='opslagwax',tier:id.startsWith('basis_')?'basis':id.startsWith('standaard_')?'standaard':'',filing:id.endsWith('_slijpen')||(!id.includes('_')&&id!=='brons'),wax:id!=='slijpen',premium:!!item.f,premiumIncluded:['goud','platinum','standaard_slijpen'].includes(id),finishWax:item.w,intensive:item.c>0,repair:id==='platinum'||item.r>0}));
+    const groups=Object.entries(value.p||{}).flatMap(([id,item])=>item.bw?[[id,{...item,b:0}],[id,{...item,s:0,w:item.bw}]]:[[id,item]]).filter(([,item])=>item.s+item.b>0).map(([id,item])=>group({title:window.LATTEN_SELECTION.packages[id],storage:id==='opslagwax',tier:id.startsWith('basis_')?'basis':id.startsWith('standaard_')?'standaard':'',filing:id.endsWith('_slijpen')||(!id.includes('_')&&id!=='brons'),wax:id!=='slijpen',premium:!!item.f,premiumIncluded:['goud','platinum','standaard_slijpen'].includes(id),finishWax:item.w,intensive:item.c>0,repair:id==='platinum'||item.r>0}));
     if(intensiveCount>0){const extra=group({title:'Hot Scraping · '+intensiveCount+' materiaal',intensive:true});groups.push(extra);}
     return groups;
   }

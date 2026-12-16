@@ -19,6 +19,7 @@
     const value = model.empty();
     cards.forEach(card => {
       const item = {s:amount(card,'homepageSki'),b:amount(card,'homepageSnowboard'),d:amount(card,'homepageBindings'),w:card.querySelector('[name="homepageWax"]').value,u:card.querySelector('[name="homepageUrgent"]').checked};
+      const boardWax=card.querySelector('[name=homepageBoardWax]');if(boardWax&&item.b){if(item.s&&boardWax.value!==item.w)item.bw=boardWax.value;else if(!item.s)item.w=boardWax.value;}
       const premium = card.querySelector('[name=homepagePremium]');
       if (premium?.checked) item.f = true;
       const repairs = card.querySelector('[name="homepageRepairs"]');
@@ -37,6 +38,7 @@
       card.querySelector('[name="homepageSnowboard"]').value = item.b;
       card.querySelector('[name="homepageBindings"]').value = item.d || 0;
       card.querySelector('[name="homepageWax"]').value = item.w;
+      if(item.bw){const label=card.querySelector('[name="homepageWax"]').closest('label').cloneNode(true);const select=label.querySelector('select');select.name='homepageBoardWax';select.value=item.bw;label.querySelector('span').textContent='Wax voor snowboard';card.querySelector('[name="homepageWax"]').closest('label').after(label);}
       card.querySelector('[name="homepageUrgent"]').checked = item.u;
       const premium = card.querySelector('[name=homepagePremium]');
       if (premium) premium.checked = Boolean(item.f);

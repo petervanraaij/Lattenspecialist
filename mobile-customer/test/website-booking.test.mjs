@@ -91,3 +91,7 @@ test('storage wax uses its own price, survives mixed booking and does not offer 
  const direct=await setup(t,{url:'https://lattenspecialist.nl/afspraak.html?pakket=Opslagwax&wax=performance'});assert.equal(direct.f.elements.package.value,'Opslagwax');assert.equal(direct.f.elements.performanceWax.disabled,true);change(direct.w,direct.f.elements.pickupDate,'In overleg');direct.f.elements.name.value='Opslag test';direct.f.elements.phone.value='0612345678';direct.f.elements.email.value='test@example.test';direct.f.elements.privacyConsent.checked=true;submit(direct.w,direct.f);await turn();await turn();assert.equal(direct.posts.length,1);assert.equal(readAndValidateLattenspecialist(direct.posts[0]).data.priceQuote.knownTotalCents,1495);
  const invalid={p:{opslagwax:{s:1,b:0,w:'performance',u:false}},e:{},u:false};assert.equal(page.model.normalize(invalid),null);
 });
+
+test('mixed waxes survive the advanced selection editor without changing price',t=>{
+ const value={p:{basis_wax:{s:1,b:1,d:1,w:'beta',bw:'ultra',u:false}},e:{},u:false};const page=homepage(t,'https://lattenspecialist.nl/onderhoud-kiezen.html?keuze='+encodeURIComponent(JSON.stringify(value)));const actual=chosen(page.d);assert.equal(actual.p.basis_wax.bw,'ultra');assert.equal(page.model.estimate(actual).total,59.9);
+});

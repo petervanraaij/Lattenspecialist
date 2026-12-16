@@ -24,6 +24,7 @@
     for (const [id, item] of Object.entries(value.p)) {
       if (!own(packages,id) || !item || !quantity(item.s) || !quantity(item.b) || !own(waxes,item.w) || typeof item.u !== 'boolean') return null;
       if ((id === 'slijpen' && item.w !== 'none') || (id !== 'slijpen' && item.w === 'none')) return null;
+      if (item.bw !== undefined && (!item.s || !item.b || !own(waxes,item.bw) || item.bw==='none' || id==='slijpen' || id==='opslagwax'&&item.bw!=='beta')) return null;
       if (item.f !== undefined && typeof item.f !== 'boolean') return null;
       if (id === 'opslagwax' && (item.w !== 'beta' || item.f || item.c)) return null;
       if (item.f && id === 'brons') return null;
@@ -36,6 +37,7 @@
       if (!quantity(cleaning) || cleaning > item.s + item.b || (cleaning && id === 'slijpen')) return null;
       if (item.s + item.b) {
         result.p[id] = {s:item.s,b:item.b,d:bindings,w:item.w,u:item.u};
+        if(item.bw && item.bw!==item.w)result.p[id].bw=item.bw;
         if (item.f) result.p[id].f = true;
         if (repairs) result.p[id].r = repairs;
         if (cleaning) result.p[id].c = cleaning;
@@ -64,8 +66,10 @@
       const packagePrice = prices[id];
       amount += item.s + item.b;
       total += item.s * packagePrice.s + item.b * packagePrice.b;
-      if (['alpha','ultra'].includes(item.w)) total += id.startsWith('basis_') || id.startsWith('standaard_') ? item.s * 5 + item.b * 7.5 : (item.s + item.b) * treatmentPrices.extraEndWax;
-      if (item.w === 'performance') total += item.s * performanceSkiPrice + item.b * performanceSnowboardPrice;
+      for(const [count,wax,kind] of [[item.s,item.w,'s'],[item.b,item.bw||item.w,'b']]){
+        if(wax==='performance')total+=count*(kind==='s'?performanceSkiPrice:performanceSnowboardPrice);
+        else if(['alpha','ultra'].includes(wax))total+=count*(id.startsWith('basis_')||id.startsWith('standaard_')?(kind==='s'?5:7.5):treatmentPrices.extraEndWax);
+      }
       if (item.f && !['goud','platinum','standaard_slijpen'].includes(id)) total += (item.s + item.b) * treatmentPrices.premiumFiling;
       if (item.u) total += urgentPrice;
       total += item.d * treatmentPrices.bindings;
@@ -84,7 +88,7 @@
       const item = value.p[id];
       if (!item) continue;
       const materials = [item.s ? `${item.s}× ski's (paar)` : '',item.b ? `${item.b}× snowboard` : ''].filter(Boolean).join(' + ');
-      lines.push(`${name}: ${materials}${item.w === 'none' ? '' : ` · ${waxes[item.w]}`}${item.u ? ' · Spoed + € 10,00 · zelf brengen en ophalen · minimaal 2 werkdagen vooraf' : ''}${item.d ? ` · ${item.d}× bindingen demonteren + monteren (+ ${bindingPrice(item.d)})` : ''}${item.r ? ` · ${item.r}× kleine belagreparaties in totaal (€ 7,50 per reparatie; grotere schade na overleg)` : ''}`);
+      lines.push(`${name}: ${materials}${item.w === 'none' ? '' : ` · ${item.bw ? `ski’s: ${waxes[item.w]} · snowboard: ${waxes[item.bw]}` : waxes[item.w]}`}${item.u ? ' · Spoed + € 10,00 · zelf brengen en ophalen · minimaal 2 werkdagen vooraf' : ''}${item.d ? ` · ${item.d}× bindingen demonteren + monteren (+ ${bindingPrice(item.d)})` : ''}${item.r ? ` · ${item.r}× kleine belagreparaties in totaal (€ 7,50 per reparatie; grotere schade na overleg)` : ''}`);
       if (id === 'opslagwax') lines.push(`${name}: beschermende waxlaag blijft zitten; vóór gebruik nog laten afwerken`);
       if (id === 'standaard_slijpen') lines.push(`${name}: uitgebreide handmatige kantentuning en hoogwaardige racing-diamantafwerking inbegrepen`);
       else if (['goud','platinum'].includes(id)) lines.push(`${name}: premium slijpen inbegrepen (Racing File S + diamant medium)`);
@@ -105,7 +109,7 @@
       const item = value.p[id];
       if (!item) continue;
       const materials = [item.s ? `${item.s}x ski` : '',item.b ? `${item.b}x snowboard` : ''].filter(Boolean).join('+');
-      lines.push(`${name}: ${materials}${waxNotes[item.w] ? `; ${waxNotes[item.w]}` : ''}${item.u ? '; spoed+€10' : ''}${item.d ? `; bindingen ${item.d}x à€7,50` : ''}${item.r ? `; kleine rep. ${item.r}x €7,50/st.` : ''}`);
+      lines.push(`${name}: ${materials}${waxNotes[item.w] ? `; ${item.bw ? `ski: ${waxNotes[item.w]}; sb: ${waxNotes[item.bw]}` : waxNotes[item.w]}` : ''}${item.u ? '; spoed+€10' : ''}${item.d ? `; bindingen ${item.d}x à€7,50` : ''}${item.r ? `; kleine rep. ${item.r}x €7,50/st.` : ''}`);
       if (id === 'opslagwax') lines.push('Opslagwax: beschermende waxlaag blijft zitten; voor gebruik nog afwerken');
       if (item.f && !['goud','platinum','standaard_slijpen'].includes(id)) lines.push(`${name}: premium ${item.s + item.b}x EUR7,50`);
       if (item.c) lines.push(`${name}: extra waxreiniging ${item.c}x à€5`);

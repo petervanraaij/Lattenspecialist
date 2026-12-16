@@ -21,6 +21,11 @@ for(const plan of materialPlans({maintenanceSelection:storageSelection})){
  const flow=definitionFor(material),wax=flow.find(step=>step.code==='wax');assert.ok(wax);assert.match(wax.instruction,/Niet afschrapen/);assert.deepEqual(wax.requiredItems,['24057','24580']);assert.ok(!flow.some(step=>step.code==='filing'||step.code==='filing_premium'||step.code==='deep_clean'));
  const guide=maintenanceGuide('wax',{...material,combinedWax:true});assert.match(guide.title,/Opslagwax/);assert.ok(guide.checks.some(c=>c.id==='storage_layer'));assert.ok(!guide.checks.some(c=>c.id==='finish'));assert.match(guide.steps.join(' '),/Schraap de opslagwax niet af/);
 }
+for(const w of ['beta','alpha','ultra','performance'])for(const bw of ['beta','alpha','ultra','performance']){
+ const selection={p:{basis_wax:{s:2,b:1,d:1,w,bw,u:false}},e:{},u:false};
+ const normalized=context.window.LATTEN_SELECTION.normalize(selection);assert.ok(normalized);assert.equal(Math.round(context.window.LATTEN_SELECTION.estimate(normalized).total*100),maintenancePriceQuote(normalized).knownTotalCents);
+ const plans=materialPlans({maintenanceSelection:normalized});assert.equal(plans.length,3);assert.equal(plans[0].waxType,materialPlans({maintenanceSelection:{p:{basis_wax:{s:1,b:0,w,u:false}},e:{},u:false}})[0].waxType);assert.equal(plans[2].waxType,materialPlans({maintenanceSelection:{p:{basis_wax:{s:0,b:1,w:bw,u:false}},e:{},u:false}})[0].waxType);
+}
 const f=await maintenanceFixture();try{
  const ski=f.materials.find(m=>m.kind==='Ski'),row=()=>f.sql.prepare('SELECT * FROM materials WHERE id=?').get(ski.id);
  let flow=await getWorkflow(f.db,row());assert.ok(flow.steps.find(s=>s.code==='base_wax').order<flow.steps.find(s=>s.code==='wax').order);

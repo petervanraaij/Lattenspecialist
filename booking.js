@@ -100,7 +100,7 @@
       }
       else {
         const value=singleSelection();if(value)lines.push(...selectionModel.describe(value));else lines.push('Kies voor elk materiaal een pakket.');
-        if (!sharpeningOnly()) lines.push(`Wax: ${getValue('performanceWax') || 'Holmenkol BetaMix Red (standaard inbegrepen)'}`);
+
       }
       if(!maintenanceSelection&&Number(getValue('snowboardCount'))>0)lines.push(form.elements.snowboardBindings.checked?`Bindingen demonteren en monteren: ${getValue('snowboardCount')} × € 7,50`:'Bindingen zelf verwijderen: geen toeslag');
       if(!maintenanceSelection&&form.elements.premiumFiling?.checked)lines.push('Premium slijpen: Racing File S en World Cup-diamant medium · + € 7,50 per materiaal');
@@ -122,7 +122,9 @@
       const count=Number(getValue(kind+'Count'));if(!count)continue;
       const id=Object.keys(selectionModel.packages).find(key=>selectionModel.packages[key]===getValue(kind+'Package'));
       if(!id)return null;
-      const item=value.p[id]||(value.p[id]={s:0,b:0,d:0,w:id==='slijpen'?'none':id==='opslagwax'?'beta':form.elements.performanceWax.selectedOptions[0]?.dataset.wax||'beta',u:needsRush(),...(id!=='brons'&&form.elements.premiumFiling?.checked?{f:true}:{})});
+      const item=value.p[id]||(value.p[id]={s:0,b:0,d:0,w:id==='slijpen'?'none':id==='opslagwax'?'beta':getValue(kind+'Wax')||'beta',u:needsRush(),...(id!=='brons'&&form.elements.premiumFiling?.checked?{f:true}:{})});
+      const wax=id==='slijpen'?'none':id==='opslagwax'?'beta':getValue(kind+'Wax')||'beta';
+      if(key==='b'&&item.s&&item.w!==wax)item.bw=wax;
       item[key]=count;if(key==='b'&&form.elements.snowboardBindings.checked)item.d=count;
     }
     return selectionModel.normalize(value);
@@ -167,6 +169,9 @@
       form.elements[kind+'Package'].disabled=!active;
       form.elements[kind+'Package'].required=active;
       form.elements[kind+'Package'].closest('label').hidden=!active;
+      const waxActive=active&&!['Opslagwax','Brons'].includes(getValue(kind+'Package'));
+      form.elements[kind+'Wax'].disabled=!waxActive;
+      form.elements[kind+'Wax'].closest('label').hidden=!waxActive;
     }
     const bindingsVisible=!maintenanceSelection&&Number(getValue('snowboardCount'))>0;
     document.querySelector('#snowboardBindingsField').hidden=!bindingsVisible;
@@ -185,8 +190,8 @@
     const premiumField=document.querySelector('#singlePremiumField');
     if(premiumField){const allowed=selectedService()==='Onderhoud'&&!maintenanceSelection&&['Brons','Zilver'].includes(getValue('package'))&&['Ski','Snowboard'].includes(getValue('material'));premiumField.hidden=!allowed;form.elements.premiumFiling.disabled=!allowed;if(!allowed)form.elements.premiumFiling.checked=false;}
     const hideWax = selectedService() !== 'Onderhoud' || !!maintenanceSelection || sharpeningOnly() || !['ski','snowboard'].some(kind=>Number(getValue(kind+'Count'))>0&&!['Opslagwax','Brons'].includes(getValue(kind+'Package')));
-    document.querySelector('#waxChoiceField').hidden = hideWax;
-    document.querySelector('#waxChoiceNote').hidden = hideWax;
+    document.querySelector('#waxChoiceField').hidden = true;
+    document.querySelector('#waxChoiceNote').hidden = true;
     form.elements.performanceWax.disabled = hideWax;
     if (rentalPrice && selectedService() === 'Verhuur') rentalPrice.textContent = `${rentalLabels[getValue('rentaltype')] || getValue('rentaltype')}: ${rentalPrices[getValue('rentaltype')] || ''}. Prijzen zijn inclusief btw.`;
     toggleFields(addressFields, false);
@@ -271,6 +276,7 @@
   for(const kind of ['ski','snowboard'])form.elements[kind+'Package'].value=form.elements.package.value;
   const waxChoice = [...form.elements.performanceWax.options].find(option => option.dataset.wax === params.get('wax'));
   if (waxChoice) form.elements.performanceWax.value = waxChoice.value;
+  for(const kind of ['ski','snowboard'])form.elements[kind+'Wax'].value=waxChoice?.dataset.wax||'beta';
   if (params.get('spoed') === '1') form.elements.urgent.value = form.elements.urgent.querySelector('[data-urgent="yes"]').value;
 
   const loadTurnstile = () => {
@@ -288,6 +294,7 @@
     updateForm();
   });
   form.addEventListener('change', event => {
+    if(event.target.name==='performanceWax')for(const kind of ['ski','snowboard'])form.elements[kind+'Wax'].value=form.elements.performanceWax.selectedOptions[0]?.dataset.wax||'beta';
     if(!maintenanceSelection&&(event.target.name==='package'||event.target===form))for(const kind of ['ski','snowboard'])form.elements[kind+'Package'].value=getValue('package');
     if (!maintenanceSelection && ['material','amount'].includes(event.target.name)) {
       form.elements.skiCount.value=getValue('material')==='Ski'?getValue('amount'):0;
