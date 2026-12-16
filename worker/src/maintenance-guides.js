@@ -9,7 +9,7 @@ const sources={
 };
 const video=(id,label,language='Nederlands',provider='SkiWebShop')=>({url:`https://www.youtube.com/watch?v=${id}`,label,language,provider,sourceUrl:provider==='SWIX'?sources.wax.url:sources.videos.url});
 const waxVideo=video('sWby1KRJahw','Warme wax aanbrengen, schrapen en borstelen');
-const edgeVideo=video('DSuaxY464q8','Kanten slijpen: gereedschap en werkwijze');
+const edgeVideo=video('DSuaxY464q8','Staalkanten aan belag- én zijkant slijpen: gereedschap en werkwijze');
 const brushVideo=video('FArLKV3vvns','Werken met de Holmenkol Speedborstelset');
 const check=(id,label)=>({id,label});
 const definitions={

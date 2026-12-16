@@ -14,7 +14,7 @@
       standard.push('Belag reinigen met waxreiniger en volledig laten drogen vóór de waxbeurt.');
       standard.push('Verzorgen met Holmenkol BetaMix hotwax, zorgvuldig afwerken en de belagstructuur vrijborstelen.');
       standard.push('Belag polijsten voor een verzorgde afwerking.');
-      if(scope.filing)standard.push('Volledig handmatig kanten slijpen en fijn afwerken met passende vijlen en diamantstenen op de afgesproken hoek.');
+      if(scope.filing)standard.push('Volledig handmatig staalkanten aan belag- én zijkant slijpen en fijn afwerken met passende vijlen en diamantstenen op de afgesproken hoek.');
     }
     if(!scope.tier&&scope.filing)standard.push(...filing);
     if(!scope.tier&&scope.wax)standard.push(...waxing);

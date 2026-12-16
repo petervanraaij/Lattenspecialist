@@ -2,8 +2,8 @@
   const packages={standaard_slijpen:'Seizoensklaar',standaard_wax:'Tussen seizoen door compleet',basis_slijpen:'Tussen seizoen door opfrissen',basis_wax:'Tussen seizoen door bijvullen',opslagwax:'Na het seizoen',slijpen:'Brons',brons:'Koper',zilver:'Zilver',goud:'Goud',platinum:'Platinum'};
   const waxes = {none:'Geen wax', beta:'BetaMix Red', alpha:'AlphaMix Yellow (ski + € 5,00 · snowboard + € 8,00)', ultra:'UltraMix Blue (ski + € 5,00 · snowboard + € 8,00)', performance:'Performance Purple (ski + € 5,00 · snowboard + € 8,00)'};
   const waxNotes = {none:'', beta:'BetaMix Red', alpha:'AlphaMix Yellow (ski + € 5,00 · snowboard + € 8,00)', ultra:'UltraMix Blue (ski + € 5,00 · snowboard + € 8,00)', performance:'Perf. +€5 ski/+€8 sb'};
-  const extras = {edges:'Kanten slijpen en tunen', repair:'Kleine, oppervlakkige belagreparaties', complex:'Grotere of complexere reparaties', bindings:'Snowboardbindingen demonteren + monteren'};
-  const extraNotes = {edges:'Kanten slijpen', repair:'Kleine reparaties', complex:'Complexe reparaties (prijs in overleg)', bindings:'Bindingen dem./mont.'};
+  const extras = {edges:'Staalkanten aan belag- én zijkant slijpen en tunen', repair:'Kleine, oppervlakkige belagreparaties', complex:'Grotere of complexere reparaties', bindings:'Snowboardbindingen demonteren + monteren'};
+  const extraNotes = {edges:'Staalkanten aan belag- én zijkant slijpen', repair:'Kleine reparaties', complex:'Complexe reparaties (prijs in overleg)', bindings:'Bindingen dem./mont.'};
   const prices = {opslagwax:{s:15,b:20},basis_wax:{s:19.95,b:24.95},basis_slijpen:{s:35,b:40},standaard_wax:{s:25,b:30},standaard_slijpen:{s:45,b:50},
     brons:{s:19.95,b:24.95},
     slijpen:{s:24.95,b:29.95},
@@ -90,7 +90,7 @@
       const materials = [item.s ? `${item.s}× ski's (paar)` : '',item.b ? `${item.b}× snowboard` : ''].filter(Boolean).join(' + ');
       lines.push(`${name}: ${materials}${item.w === 'none' ? '' : ` · ${item.bw ? `ski’s: ${waxes[item.w]} · snowboard: ${waxes[item.bw]}` : waxes[item.w]}`}${item.u ? ' · Spoed + € 10,00 · zelf brengen en ophalen · minimaal 2 werkdagen vooraf' : ''}${item.d ? ` · ${item.d}× bindingen demonteren + monteren (+ ${bindingPrice(item.d)})` : ''}${item.r ? ` · ${item.r}× kleine belagreparaties in totaal (€ 8,00 per reparatie; grotere schade na overleg)` : ''}`);
       if (id === 'opslagwax') lines.push(`${name}: beschermende waxlaag blijft zitten; vóór gebruik nog laten afwerken`);
-      if (id === 'standaard_slijpen') lines.push(`${name}: uitgebreide handmatige kantentuning en hoogwaardige racing-diamantafwerking inbegrepen`);
+      if (id === 'standaard_slijpen') lines.push(`${name}: handmatig slijpen van belag- en zijkant van de staalkanten en hoogwaardige racing-diamantafwerking inbegrepen`);
       else if (['goud','platinum'].includes(id)) lines.push(`${name}: premium slijpen inbegrepen (Racing File S + diamant medium)`);
       else if (item.f) lines.push(`${name}: premium slijpen (fijne vijl + diamant medium), ${item.s + item.b}x EUR 8,00 = ${formatPrice((item.s + item.b)*8)}`);
       if (item.c) lines.push(`${name}: Hot Scraping (extra waxreiniging) ${item.c}× € 5,00 = ${formatPrice(item.c * 5)}`);

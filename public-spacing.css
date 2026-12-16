@@ -1,0 +1,54 @@
+/* Public-page spacing; independent of the admin and native app. */
+.home-page .section{padding:40px 0}
+.home-page .packages-top{padding:28px 0}
+.home-page .section-head{margin-bottom:20px}
+.home-page .home-comparison{gap:24px 32px}
+.home-page .home-extras,.home-page .cleaning-example{margin-top:16px}
+.home-page #eindwax .wax-guide{margin:20px 0}
+.home-page #eindwax .wax-guide>.wax-card{padding-top:22px;padding-bottom:22px}
+.home-page #eindwax .wax-card::before{top:22px;bottom:22px}
+.home-page .wax-conclusion{margin-top:24px}
+.home-page .hotwax-promo-copy{padding:8px 0}
+.home-page #ambachtelijk-hotwaxen{padding-bottom:12px}
+.home-page #ambachtelijk-hotwaxen .hotwax-promo-copy{padding-bottom:0}
+.home-page #handmatig-slijpen{padding-top:12px}
+.home-page #handmatig-slijpen .hotwax-promo-copy{padding-top:0}
+.home-page .workshop-gallery--comparison{max-width:1000px;gap:20px}
+.home-page .faq .section-head{margin-bottom:8px}
+.booking-choice-page .packages .section-head{margin-bottom:24px}
+.booking-choice-page .packages .section-head h1{margin-top:8px;margin-bottom:16px}
+.booking-choice-page .maintenance-layout .package-card{display:flex;flex-direction:column;grid-row:auto;gap:0;padding:22px 18px}
+.booking-choice-page .maintenance-layout .package-card h3{min-height:0;margin:8px 0 14px}
+.booking-choice-page .maintenance-layout .package-card .price-row{margin:0 0 14px}
+.booking-choice-page .maintenance-topic{padding:20px 0}
+.booking-choice-page .maintenance-topic>h3{margin:0 0 10px}
+.booking-choice-page .hotwax-promo{margin:24px 0}
+.shop-page .shop-hero{padding:56px 0}
+.shop-page .section{padding:48px 0}
+.shop-page .shop-hero-grid,.shop-page .waxstick-grid{gap:36px}
+.shop-page .shop-hero h1{font-size:clamp(2.4rem,4.7vw,4.2rem)}
+.legal-main{padding:44px 0 56px}
+.legal-shell h2{margin-top:26px}
+@media(max-width:700px){
+ .home-page .section{padding:28px 0}
+ .home-page .packages-top{padding:20px 0}
+ .home-page .section-head{margin-bottom:16px}
+ .home-page .home-comparison{gap:20px}
+ .home-page #eindwax .wax-guide>.wax-card{padding-top:18px;padding-bottom:18px}
+ .home-page #eindwax .wax-card::before{top:18px;bottom:18px}
+ .home-page .workshop-gallery--comparison{gap:10px}
+ .booking-choice-page .packages .section-head{margin-bottom:20px}
+ .booking-choice-page .maintenance-topic{padding:18px 0}
+ .shop-page .shop-hero{padding:36px 0}
+ .shop-page .section{padding:32px 0}
+ .shop-page .shop-hero-grid,.shop-page .waxstick-grid{gap:24px}
+ .legal-main{padding:30px 0 40px}
+}
+
+/* Align the six visible card rows, without the old ten-row layout. */
+@supports(grid-template-rows:subgrid){
+ @media(min-width:701px){
+  .booking-choice-page .maintenance-layout .package-card{display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0;align-self:stretch}
+  .booking-choice-page .maintenance-layout .package-card>*{grid-row:auto}
+ }
+}
