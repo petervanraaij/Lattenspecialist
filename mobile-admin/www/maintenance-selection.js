@@ -1,17 +1,17 @@
 (() => {
   const packages = {opslagwax:'Opslagwax',basis_wax:'Tussentijds bijwaxen',basis_slijpen:'Basis waxen & slijpen',standaard_wax:'Complete waxbeurt',standaard_slijpen:'Complete seizoensbeurt',slijpen:'Brons', brons:'Koper', zilver:'Zilver', goud:'Goud', platinum:'Platinum'};
-  const waxes = {none:'Geen wax', beta:'BetaMix Red', alpha:'AlphaMix Yellow (ski + € 5,00 · snowboard + € 7,50)', ultra:'UltraMix Blue (ski + € 5,00 · snowboard + € 7,50)', performance:'Performance Purple (ski + € 5,00 · snowboard + € 7,50)'};
-  const waxNotes = {none:'', beta:'BetaMix Red', alpha:'AlphaMix Yellow (ski + € 5,00 · snowboard + € 7,50)', ultra:'UltraMix Blue (ski + € 5,00 · snowboard + € 7,50)', performance:'Perf. +€5 ski/+€7,50 sb'};
+  const waxes = {none:'Geen wax', beta:'BetaMix Red', alpha:'AlphaMix Yellow (ski + € 5,00 · snowboard + € 8,00)', ultra:'UltraMix Blue (ski + € 5,00 · snowboard + € 8,00)', performance:'Performance Purple (ski + € 5,00 · snowboard + € 8,00)'};
+  const waxNotes = {none:'', beta:'BetaMix Red', alpha:'AlphaMix Yellow (ski + € 5,00 · snowboard + € 8,00)', ultra:'UltraMix Blue (ski + € 5,00 · snowboard + € 8,00)', performance:'Perf. +€5 ski/+€8 sb'};
   const extras = {edges:'Kanten slijpen en tunen', repair:'Kleine, oppervlakkige belagreparaties', complex:'Grotere of complexere reparaties', bindings:'Snowboardbindingen demonteren + monteren'};
   const extraNotes = {edges:'Kanten slijpen', repair:'Kleine reparaties', complex:'Complexe reparaties (prijs in overleg)', bindings:'Bindingen dem./mont.'};
-  const prices = {opslagwax:{s:14.95,b:19.95},basis_wax:{s:19.95,b:24.95},basis_slijpen:{s:34.95,b:39.95},standaard_wax:{s:24.95,b:29.95},standaard_slijpen:{s:45,b:50},
+  const prices = {opslagwax:{s:14.95,b:19.95},basis_wax:{s:19.95,b:24.95},basis_slijpen:{s:34.95,b:39.95},standaard_wax:{s:25,b:30},standaard_slijpen:{s:45,b:50},
     brons:{s:19.95,b:24.95},
     slijpen:{s:24.95,b:29.95},
     zilver:{s:34.95,b:39.95},
     goud:{s:42.45,b:47.45},
     platinum:{s:49.95,b:54.95}
   };
-  const treatmentPrices=Object.freeze({premiumFiling:7.5,extraEndWax:2.5,purpleSki:5,purpleSnowboard:7.5,intensiveCleaning:5,urgent:10,repair:7.5,bindings:7.5});
+  const treatmentPrices=Object.freeze({premiumFiling:8,extraEndWax:2.5,purpleSki:5,purpleSnowboard:8,intensiveCleaning:5,urgent:10,repair:8,bindings:7.5});
   const performanceSkiPrice = treatmentPrices.purpleSki, performanceSnowboardPrice = treatmentPrices.purpleSnowboard, urgentPrice = treatmentPrices.urgent, repairPrice = treatmentPrices.repair;
   const own = (map, key) => Object.prototype.hasOwnProperty.call(map, key);
   const quantity = value => Number.isInteger(value) && value >= 0 && value <= 20;
@@ -68,7 +68,7 @@
       total += item.s * packagePrice.s + item.b * packagePrice.b;
       for(const [count,wax,kind] of [[item.s,item.w,'s'],[item.b,item.bw||item.w,'b']]){
         if(wax==='performance')total+=count*(kind==='s'?performanceSkiPrice:performanceSnowboardPrice);
-        else if(['alpha','ultra'].includes(wax))total+=count*(id.startsWith('basis_')||id.startsWith('standaard_')?(kind==='s'?5:7.5):treatmentPrices.extraEndWax);
+        else if(['alpha','ultra'].includes(wax))total+=count*(id.startsWith('basis_')||id.startsWith('standaard_')?(kind==='s'?5:8):treatmentPrices.extraEndWax);
       }
       if (item.f && !['goud','platinum','standaard_slijpen'].includes(id)) total += (item.s + item.b) * treatmentPrices.premiumFiling;
       if (item.u) total += urgentPrice;
@@ -88,11 +88,11 @@
       const item = value.p[id];
       if (!item) continue;
       const materials = [item.s ? `${item.s}× ski's (paar)` : '',item.b ? `${item.b}× snowboard` : ''].filter(Boolean).join(' + ');
-      lines.push(`${name}: ${materials}${item.w === 'none' ? '' : ` · ${item.bw ? `ski’s: ${waxes[item.w]} · snowboard: ${waxes[item.bw]}` : waxes[item.w]}`}${item.u ? ' · Spoed + € 10,00 · zelf brengen en ophalen · minimaal 2 werkdagen vooraf' : ''}${item.d ? ` · ${item.d}× bindingen demonteren + monteren (+ ${bindingPrice(item.d)})` : ''}${item.r ? ` · ${item.r}× kleine belagreparaties in totaal (€ 7,50 per reparatie; grotere schade na overleg)` : ''}`);
+      lines.push(`${name}: ${materials}${item.w === 'none' ? '' : ` · ${item.bw ? `ski’s: ${waxes[item.w]} · snowboard: ${waxes[item.bw]}` : waxes[item.w]}`}${item.u ? ' · Spoed + € 10,00 · zelf brengen en ophalen · minimaal 2 werkdagen vooraf' : ''}${item.d ? ` · ${item.d}× bindingen demonteren + monteren (+ ${bindingPrice(item.d)})` : ''}${item.r ? ` · ${item.r}× kleine belagreparaties in totaal (€ 8,00 per reparatie; grotere schade na overleg)` : ''}`);
       if (id === 'opslagwax') lines.push(`${name}: beschermende waxlaag blijft zitten; vóór gebruik nog laten afwerken`);
       if (id === 'standaard_slijpen') lines.push(`${name}: uitgebreide handmatige kantentuning en hoogwaardige racing-diamantafwerking inbegrepen`);
       else if (['goud','platinum'].includes(id)) lines.push(`${name}: premium slijpen inbegrepen (Racing File S + diamant medium)`);
-      else if (item.f) lines.push(`${name}: premium slijpen (fijne vijl + diamant medium), ${item.s + item.b}x EUR 7,50 = ${formatPrice((item.s + item.b)*7.5)}`);
+      else if (item.f) lines.push(`${name}: premium slijpen (fijne vijl + diamant medium), ${item.s + item.b}x EUR 8,00 = ${formatPrice((item.s + item.b)*8)}`);
       if (item.c) lines.push(`${name}: Hot Scraping (extra waxreiniging) ${item.c}× € 5,00 = ${formatPrice(item.c * 5)}`);
     }
     for (const [id,name] of Object.entries(extras)) {
@@ -109,9 +109,9 @@
       const item = value.p[id];
       if (!item) continue;
       const materials = [item.s ? `${item.s}x ski` : '',item.b ? `${item.b}x snowboard` : ''].filter(Boolean).join('+');
-      lines.push(`${name}: ${materials}${waxNotes[item.w] ? `; ${item.bw ? `ski: ${waxNotes[item.w]}; sb: ${waxNotes[item.bw]}` : waxNotes[item.w]}` : ''}${item.u ? '; spoed+€10' : ''}${item.d ? `; bindingen ${item.d}x à€7,50` : ''}${item.r ? `; kleine rep. ${item.r}x €7,50/st.` : ''}`);
+      lines.push(`${name}: ${materials}${waxNotes[item.w] ? `; ${item.bw ? `ski: ${waxNotes[item.w]}; sb: ${waxNotes[item.bw]}` : waxNotes[item.w]}` : ''}${item.u ? '; spoed+€10' : ''}${item.d ? `; bindingen ${item.d}x à€7,50` : ''}${item.r ? `; kleine rep. ${item.r}x €8/st.` : ''}`);
       if (id === 'opslagwax') lines.push('Opslagwax: beschermende waxlaag blijft zitten; voor gebruik nog afwerken');
-      if (item.f && !['goud','platinum','standaard_slijpen'].includes(id)) lines.push(`${name}: premium ${item.s + item.b}x EUR7,50`);
+      if (item.f && !['goud','platinum','standaard_slijpen'].includes(id)) lines.push(`${name}: premium ${item.s + item.b}x EUR8`);
       if (item.c) lines.push(`${name}: extra waxreiniging ${item.c}x à€5`);
     }
     for (const [id,name] of Object.entries(extraNotes)) {

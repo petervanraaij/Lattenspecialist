@@ -16,7 +16,7 @@ Installeer voor het genereren van de appafbeeldingen eenmalig Pillow 12.3.0 voor
 
 ## Update 1.8.45 (66) · 16 december 2026
 
-Drie behandelingen: tussentijds bijwaxen (€ 19,95 / € 24,95), complete waxbeurt met hot scraping (€ 24,95 / € 29,95) en complete seizoensbeurt met slijpen (€ 45 / € 50). Ski’s per paar / snowboard per stuk. Alle waxbeurten inclusief polijsten. Oude pakketten blijven voor bestaande opdrachten bewaard. Widgetmateriaalkeuze opent dezelfde nieuwe behandelingen. Foto’s blijven optioneel.
+Drie behandelingen: tussentijds bijwaxen (€ 19,95 / € 24,95), complete waxbeurt met hot scraping (€ 25 / € 30) en complete seizoensbeurt met slijpen (€ 45 / € 50). Ski’s per paar / snowboard per stuk. Alle waxbeurten inclusief polijsten. Oude pakketten blijven voor bestaande opdrachten bewaard. Widgetmateriaalkeuze opent dezelfde nieuwe behandelingen. Foto’s blijven optioneel.
 
 ## Update 1.8.44 (65) · 16 december 2026
 

@@ -37,7 +37,7 @@ const waxChoices={beta:'Holmenkol BetaMix Red (standaard inbegrepen)',alpha:'Hol
 const ids=['basis_wax','standaard_wax','standaard_slijpen'];
 test('five offers include storage wax and every link opens the preselected reservation',async t=>{
  const {d}=homepage(t);const landing=new JSDOM(await read('index.html'));t.after(()=>landing.window.close());
- assert.deepEqual([...d.querySelectorAll('[data-package] .price-row strong')].map(e=>e.textContent),['€ 19,95','€ 24,95','€ 24,95','€ 29,95','€ 45,00','€ 50,00']);assert.equal(d.querySelectorAll('[data-package]').length,3);assert.equal(d.querySelectorAll('.package-grid--packages > [data-package]').length,3);
+ assert.deepEqual([...d.querySelectorAll('[data-package] .price-row strong')].map(e=>e.textContent),['€ 19,95','€ 24,95','€ 25,00','€ 30,00','€ 45,00','€ 50,00']);assert.equal(d.querySelectorAll('[data-package]').length,3);assert.equal(d.querySelectorAll('.package-grid--packages > [data-package]').length,3);
  assert.equal(landing.window.document.querySelectorAll('.offer-grid--packages > .offer-card').length,3);
  for(const id of ids){const card=landing.window.document.querySelector(`[data-offer-card=${id}]`);const link=new URL(card.querySelector('a').getAttribute('href'),'https://lattenspecialist.nl');assert.equal(link.pathname,'/afspraak.html');assert.equal(link.searchParams.get('pakket'),Object.values({basis_wax:'Tussentijds bijwaxen',standaard_wax:'Complete waxbeurt',standaard_slijpen:'Complete seizoensbeurt'})[ids.indexOf(id)]);}
  assert.equal(d.querySelectorAll('[name=homepageCleaning],[name=homepagePremium]').length,0);
@@ -45,10 +45,10 @@ test('five offers include storage wax and every link opens the preselected reser
 });
 test('all four treatments price every wax, repairs and both materials identically on client and server',async t=>{
  const {model}=homepage(t);const {maintenancePriceQuote}=await import('../../worker/src/maintenance-pricing.js');
- const prices=[[1995,2495],[2495,2995],[4500,5000]];
+ const prices=[[1995,2495],[2500,3000],[4500,5000]];
  for(const [i,id]of ids.entries())for(const w of ['beta','alpha','ultra','performance'])for(const kind of ['s','b']){
   const value=model.normalize({p:{[id]:{s:kind==='s'?1:0,b:kind==='b'?1:0,w,u:false,r:2}},e:{},u:false});
-  const expected=prices[i][kind==='s'?0:1]+1500+(w==='beta'?0:kind==='s'?500:750);
+  const expected=prices[i][kind==='s'?0:1]+1600+(w==='beta'?0:kind==='s'?500:800);
   assert.equal(Math.round(model.estimate(value).total*100),expected);
   assert.equal(maintenancePriceQuote(value).knownTotalCents,expected);
  }
@@ -58,12 +58,12 @@ test('mixed selection transfers repairs, wax, bindings and rush to one valid req
  change(w,d.querySelector('#basis_wax-ski'),'2');change(w,d.querySelector('#basis_wax-repairs'),'3');
  change(w,d.querySelector('#standaard_slijpen-snowboard'),'1');change(w,d.querySelector('#standaard_slijpen-bindings'),'1');
  const standard=d.querySelector('[data-package=standaard_slijpen]');change(w,standard.querySelector('[name=homepageWax]'),'ultra');standard.querySelector('[name=homepageUrgent]').click();
- const value=chosen(d);assert.equal(model.estimate(value).total,137.4);
+ const value=chosen(d);assert.equal(model.estimate(value).total,139.4);
  const page=await setup(t,{url:d.querySelector('#packageRequest').href});complete(page.w,page.f);page.f.elements.waxstickCount.value='1';page.f.elements.notes.value='Graag vooraf bellen.';
  submit(page.w,page.f);await turn();await turn();assert.equal(page.posts.length,1,page.d.querySelector('#bookingStatus').textContent);
  assert.deepEqual(JSON.parse(page.posts[0].maintenanceSelection),value);assert.equal(page.posts[0].firstWaxCount||0,0);assert.equal(Number(page.posts[0].waxstickCount),1);
  const {readAndValidateLattenspecialist}=await import('../../worker/src/index.js');const record=readAndValidateLattenspecialist(page.posts[0]).data;
- assert.equal(record.priceQuote.knownTotalCents,15490);assert.match(record.notes,/Graag vooraf bellen/);
+ assert.equal(record.priceQuote.knownTotalCents,15690);assert.match(record.notes,/Graag vooraf bellen/);
  const restored=homepage(t,page.d.querySelector('#editMaintenanceSelection').href);assert.deepEqual(chosen(restored.d),value);
 });
 test('new direct bookings submit a structured package with included standard cleaning and no optional surcharge',async t=>{
@@ -92,5 +92,5 @@ test('retired storage wax remains readable in historical selections but is absen
 });
 
 test('mixed waxes survive the advanced selection editor without changing price',t=>{
- const value={p:{basis_wax:{s:1,b:1,d:1,w:'beta',bw:'ultra',u:false}},e:{},u:false};const page=homepage(t,'https://lattenspecialist.nl/onderhoud-kiezen.html?keuze='+encodeURIComponent(JSON.stringify(value)));const actual=chosen(page.d);assert.equal(actual.p.basis_wax.bw,'ultra');assert.equal(page.model.estimate(actual).total,59.9);
+ const value={p:{basis_wax:{s:1,b:1,d:1,w:'beta',bw:'ultra',u:false}},e:{},u:false};const page=homepage(t,'https://lattenspecialist.nl/onderhoud-kiezen.html?keuze='+encodeURIComponent(JSON.stringify(value)));const actual=chosen(page.d);assert.equal(actual.p.basis_wax.bw,'ultra');assert.equal(page.model.estimate(actual).total,60.4);
 });

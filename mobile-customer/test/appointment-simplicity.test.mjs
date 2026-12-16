@@ -64,7 +64,7 @@ test('direct reservation needs only contact details and consent, with optional c
  assert.equal(f.elements.pickupDate.selectedIndex,1);
  f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
  assert.equal(posts.length,1);assert.match(posts[0].notes,/Brengen \d{4}-\d{2}-\d{2}; ophalen op afspraak/);const record=readAndValidateLattenspecialist(posts[0]).data;
- assert.equal(record.priceQuote.knownTotalCents,2495);assert.equal(posts[0].pickupDate,'In overleg');
+ assert.equal(record.priceQuote.knownTotalCents,2500);assert.equal(posts[0].pickupDate,'In overleg');
 });
 
 test('two material rows price and submit ski pairs and snowboards together',async t=>{
@@ -101,7 +101,7 @@ test('each material keeps its own package and the server receives both with corr
  assert.equal(value.p.basis_wax.s,2);assert.equal(value.p.basis_wax.b,0);assert.equal(value.p.standaard_slijpen.b,1);assert.equal(value.p.standaard_slijpen.d,1);assert.equal(readAndValidateLattenspecialist(posts[0]).data.priceQuote.knownTotalCents,9740);
 });
 test('both materials can choose complete cleaning without sharpening',async t=>{
- const {w,d,f}=await setup(t);change(w,f.elements.skiPackage,'Complete waxbeurt');change(w,f.elements.snowboardCount,'1');change(w,f.elements.snowboardPackage,'Complete waxbeurt');f.elements.snowboardBindings.checked=false;f.elements.snowboardBindings.dispatchEvent(new w.Event('change',{bubbles:true}));assert.match(d.querySelector('#requestSummary').textContent,/54,90/);
+ const {w,d,f}=await setup(t);change(w,f.elements.skiPackage,'Complete waxbeurt');change(w,f.elements.snowboardCount,'1');change(w,f.elements.snowboardPackage,'Complete waxbeurt');f.elements.snowboardBindings.checked=false;f.elements.snowboardBindings.dispatchEvent(new w.Event('change',{bubbles:true}));assert.match(d.querySelector('#requestSummary').textContent,/55,00/);
 });
 
 test('only material rows with a quantity require a package',t=>{
@@ -112,8 +112,8 @@ test('only material rows with a quantity require a package',t=>{
 
 test('same package can have different ski and snowboard wax, with matching server prices and workshop plans',async t=>{
  const {w,d,f,posts}=setup(t,'https://lattenspecialist.nl/afspraak.html?pakket=Basis%20waxen');change(w,f.elements.snowboardCount,'1');change(w,f.elements.skiWax,'beta');change(w,f.elements.snowboardWax,'performance');
- assert.equal(f.elements.skiWax.value,'beta');assert.match(d.querySelector('#reservationExtrasTotal').textContent,/59,90/);
- f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();assert.equal(posts.length,1);const value=JSON.parse(posts[0].maintenanceSelection);assert.equal(value.p.basis_wax.w,'beta');assert.equal(value.p.basis_wax.bw,'performance');assert.equal(readAndValidateLattenspecialist(posts[0]).data.priceQuote.knownTotalCents,5990);
+ assert.equal(f.elements.skiWax.value,'beta');assert.match(d.querySelector('#reservationExtrasTotal').textContent,/60,40/);
+ f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();assert.equal(posts.length,1);const value=JSON.parse(posts[0].maintenanceSelection);assert.equal(value.p.basis_wax.w,'beta');assert.equal(value.p.basis_wax.bw,'performance');assert.equal(readAndValidateLattenspecialist(posts[0]).data.priceQuote.knownTotalCents,6040);
  const {materialPlans}=await import('../../worker/src/inventory.js');const plans=materialPlans(posts[0]);assert.match(plans.find(p=>p.kind==='Ski').waxType,/BetaMix/);assert.match(plans.find(p=>p.kind==='Snowboard').waxType,/Performance/);assert.match(posts[0].notes,/sb: Perf/);
 });
 

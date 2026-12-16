@@ -21,5 +21,5 @@ test('a received request can be closed directly without photos or a workplan',as
 });
 test('manual selection preserves different ski and snowboard wax for one package',t=>{
  const dom=new JSDOM('<form><input type="checkbox" name="urgent"><div id="manualMaintenanceSelection"></div></form>',{runScripts:'outside-only'});t.after(()=>dom.window.close());const w=dom.window;w.eval(model);w.eval(manual);const editor=w.LattenManualSelection.mount(w.document.querySelector('form'));
- editor.set({p:{basis_wax:{s:1,b:1,d:1,w:'beta',bw:'performance',u:false}},e:{},u:false});const value=editor.get().selection;assert.equal(value.p.basis_wax.bw,'performance');assert.equal(w.LATTEN_SELECTION.estimate(value).total,59.9);
+ editor.set({p:{basis_wax:{s:1,b:1,d:1,w:'beta',bw:'performance',u:false}},e:{},u:false});const value=editor.get().selection;assert.equal(value.p.basis_wax.bw,'performance');assert.equal(w.LATTEN_SELECTION.estimate(value).total,60.4);
 });
