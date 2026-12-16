@@ -1,7 +1,7 @@
-const CACHE_NAME = 'lattenspecialist-v193-handmatig-slijpen';
+const CACHE_NAME = 'lattenspecialist-v194-bredere-teksten';
 const APP_SHELL = [
   '/',
-  '/hotwax-promo.css?v=20261216-1',
+  '/hotwax-promo.css?v=20261216-2',
   '/index.html',
   '/afspraak.html',
   '/quick-booking.css?v=20261216-6',

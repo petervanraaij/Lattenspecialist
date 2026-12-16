@@ -1,10 +1,10 @@
 /* The full hotwax story stays readable on every screen. */
 .hotwax-promo{background:#151412;color:#f7f1e7;scroll-margin-top:100px}
-.hotwax-promo-copy{max-width:980px;margin:auto;padding:44px 0}
+.hotwax-promo-copy{max-width:none;margin:0;padding:16px 0}
 .hotwax-promo .eyebrow{color:#e6c46f}
 .hotwax-promo h2{color:#fff8eb;font-size:clamp(1.9rem,3.8vw,3.3rem)!important;line-height:1.12;margin:14px 0 24px;letter-spacing:-.03em}
 .hotwax-promo h2 span,.hotwax-promo-closing{color:#e6c46f}
-.hotwax-promo p{font-size:1.02rem;line-height:1.75;color:#eee5d7;max-width:850px;margin:18px 0}
+.hotwax-promo p{font-size:1.02rem;line-height:1.75;color:#eee5d7;max-width:none;margin:18px 0}
 .hotwax-promo .hotwax-promo-lead{font-size:1.14rem}
 .hotwax-promo-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0}
 .hotwax-promo-comparison>div{padding:24px;border:1px solid #6b6049;border-radius:12px;background:#201e19;min-width:0}
