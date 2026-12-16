@@ -1,17 +1,16 @@
 <!doctype html>
-<html lang="nl">
-<head>
+<html lang="nl"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Onderhoud aanvragen | De Lattenspecialist</title>
-  <meta name="description" content="Vraag ski- of snowboardonderhoud aan bij De Lattenspecialist. Kies je pakket, wax en brengafspraak in drie rustige stappen.">
+  <meta name="description" content="Reserveer ski- of snowboardonderhoud met één kort formulier. Kies je pakket en vul je gegevens in; het brengmoment spreken we samen af.">
   <meta name="theme-color" content="#0b0b0c">
   <meta name="google-site-verification" content="jAJ5Rp_uk-YnodPuMr8gK2VtJBOcbYpHct2pxnJP464">
   <link rel="canonical" href="https://lattenspecialist.nl/afspraak.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:site_name" content="De Lattenspecialist">
-  <meta property="og:title" content="De Lattenspecialist | Ski- & snowboardonderhoud">
+  <meta property="og:title" content="De Lattenspecialist | Ski- &amp; snowboardonderhoud">
   <meta property="og:description" content="Ski- en snowboardonderhoud in Wamel. Woensdag is onze vaste breng- en ophaaldag, op afspraak. Andere dagen in overleg. App vooraf om een tijdstip af te spreken.">
   <meta property="og:url" content="https://lattenspecialist.nl/afspraak.html">
   <meta property="og:image" content="https://lattenspecialist.nl/images/social-preview.png">
@@ -29,11 +28,11 @@
   <meta name="apple-mobile-web-app-title" content="De Lattenspecialist">
   <link rel="stylesheet" href="styles.css?v=20">
   <link rel="stylesheet" href="homepage.css?v=20261210-hotscraping">
-  <link rel="stylesheet" href="waxstick-offer.css?v=20261109-1">
+
   <link rel="stylesheet" href="customer-booking.css?v=1">
   <script src="customer-booking.js?v=20261210-opslagwax"></script>
 <link rel="stylesheet" href="treatment-overview.css?v=20261101-gold-3">
-</head>
+<link rel="stylesheet" href="quick-booking.css?v=20261216-2"></head>
 <body class="booking-page">
   <a class="skip-link" href="#main">Naar de inhoud</a>
   <header class="site-header" id="top">
@@ -57,32 +56,28 @@
       <div class="container booking-shell">
         <div class="booking-intro">
           <span class="eyebrow light">De Lattenspecialist</span>
-          <h1 id="booking-title">Kies je onderhoud.</h1>
-          <p>Reserveer je onderhoud in Wamel, in Maas en Waal. Je brengt en haalt het materiaal zelf, nadat we je afspraak hebben bevestigd.</p>
+          <h1 id="booking-title">Snel je onderhoud reserveren.</h1>
+          <p>Kies je pakket en vul je gegevens in. Het breng- en ophaalmoment in Wamel spreken we persoonlijk met je af.</p>
           <a class="quiet-link" href="/#pakketten">Bekijk de pakketten <span aria-hidden="true">→</span></a>
           <div class="contact-quick">
             <a href="https://wa.me/31618327132?text=Hallo%20De%20Lattenspecialist%2C%20ik%20wil%20graag%20een%20afspraak%20aanvragen." target="_blank" rel="noopener">Reserveer via WhatsApp</a>
           </div>
         </div>
-        <form id="requestForm" class="request-form step-form" method="post">
-          <ol class="form-progress" aria-label="Voortgang aanvraag">
-            <li class="is-active" data-progress-step="1"><span>1</span><small>Materiaal &amp; pakket</small></li>
-            <li data-progress-step="2"><span>2</span><small id="planningProgressLabel">Brengafspraak</small></li>
-            <li data-progress-step="3"><span>3</span><small>Gegevens &amp; bevestigen</small></li>
-          </ol>
+        <form id="requestForm" class="request-form step-form quick-booking" method="post">
 
-          <fieldset class="form-step" data-form-step="1">
-            <legend><span>Stap 1 van 3</span>Materiaal &amp; pakket</legend>
-          <div class="form-section service-choice">
+
+          <fieldset class="form-step">
+            <legend>Je onderhoud</legend>
+          <div class="form-section service-choice" hidden="">
             <label class="form-label">Je aanvraag</label>
             <div class="choice-buttons">
-              <label><input type="radio" name="service" value="Onderhoud" checked><span>Onderhoud</span></label>
+              <label><input type="radio" name="service" value="Onderhoud" checked=""><span>Onderhoud</span></label>
 
             </div>
           </div>
 
           <div id="maintenanceFields">
-            <div id="maintenanceSelection" class="maintenance-selection" hidden>
+            <div id="maintenanceSelection" class="maintenance-selection" hidden="">
               <h3>Jouw onderhoudskeuze</h3>
               <ul id="maintenanceSelectionItems"></ul>
               <p id="maintenanceSelectionTotal" class="maintenance-selection-total"></p>
@@ -91,43 +86,43 @@
             </div>
             <div id="singleMaintenanceFields">
             <div class="form-grid">
-              <label><span>Materiaal</span><select name="material"><option>Ski</option><option>Snowboard</option><option>Meerdere / combinatie</option></select></label>
-              <label><span>Aantal</span><input type="number" name="amount" min="1" max="20" value="1" required></label>
-              <label><span>Pakket</span><select name="package" required><option value="">Kies je pakket</option><option>Basis waxen</option><option>Basis waxen &amp; slijpen</option><option>Standaard waxen</option><option>Standaard waxen &amp; slijpen</option><option>Opslagwax</option><option>Losse werkzaamheden / advies</option><option value="Meerdere pakketten / losse werkzaamheden" hidden>Meerdere pakketten / losse werkzaamheden</option></select></label>
-              <label id="waxChoiceField"><span>Waxkeuze</span><select id="performanceWax" name="performanceWax"><option value="Holmenkol BetaMix Red (standaard inbegrepen)" data-wax="beta">BetaMix Red (standaard inbegrepen)</option><option value="Holmenkol AlphaMix Yellow (ski + € 5,00 · snowboard + € 7,50)" data-wax="alpha">AlphaMix Yellow (ski + € 5,00 · snowboard + € 7,50)</option><option value="Holmenkol UltraMix Blue (ski + € 5,00 · snowboard + € 7,50)" data-wax="ultra">UltraMix Blue (ski + € 5,00 · snowboard + € 7,50)</option><option value="Performance Wax (ski + € 5,00 · snowboard + € 7,50)" data-wax="performance">Performance Purple (ski + € 5,00 · snowboard + € 7,50)</option></select></label>
+              <label><span>Materiaal</span><select name="material"><option>Ski</option><option>Snowboard</option><option hidden>Meerdere / combinatie</option></select></label>
+              <label><span>Aantal paren ski’s</span><input type="number" name="amount" min="1" max="20" value="1" required=""></label>
+              <label><span>Pakket</span><select name="package" required=""><option value="">Kies je pakket</option><option>Basis waxen</option><option>Basis waxen &amp; slijpen</option><option>Standaard waxen</option><option>Standaard waxen &amp; slijpen</option><option>Opslagwax</option><option>Losse werkzaamheden / advies</option><option value="Meerdere pakketten / losse werkzaamheden" hidden="">Meerdere pakketten / losse werkzaamheden</option></select></label>
+
             </div>
-            <p class="field-note" id="waxChoiceNote">BetaMix hotwax en vrijborstelen zijn inbegrepen. Standaard bevat ook hot scraping en polijsten. Gele, blauwe of Performance eindwax: + € 5,00 per paar ski’s en + € 7,50 per snowboard.</p>
-            <label id="singlePremiumField" hidden><span>Premium slijpen · + € 7,50 per materiaal</span><input type="checkbox" name="premiumFiling"><small>Na standaard slijpen: Racing File S en World Cup-diamant medium, op dezelfde afgesproken hoek.</small></label>
+
+
             <a class="quiet-link" href="onderhoud-kiezen.html#pakketten">Meerdere pakketten en kleine reparaties kiezen</a>
             </div>
           </div>
 
-          <div id="maintenanceExtras" class="reservation-extras"><h3>Waxstick om mee te nemen</h3><input type="hidden" name="firstWaxCount" value="0"><label><span>Holmenkol Natural Skiwax Stick 50 g meebestellen?</span><input type="number" name="waxstickCount" min="0" max="20" step="1" value="0" required><small>€ 17,50 per stuk · meenemen bij het ophalen.</small></label><p id="reservationExtrasTotal" aria-live="polite"></p></div>
-          <div id="rentalFields" hidden><input type="hidden" name="rentaltype" value=""></div>
-          <div class="form-step-actions"><span></span><button class="btn btn-dark step-next" id="planningNextLabel" type="button">Volgende: brengafspraak</button></div>
+
+          <div id="rentalFields" hidden=""><input type="hidden" name="rentaltype" value=""></div>
+
           </fieldset>
 
-          <fieldset class="form-step" data-form-step="2" hidden>
-            <legend><span>Stap 2 van 3</span><b id="planningStepTitle">Brengafspraak</b></legend>
+
+
+          <details class="booking-options"><summary>Extra’s of een voorkeursdatum toevoegen <small>Optioneel</small></summary><div class="form-grid"><label id="waxChoiceField"><span>Waxkeuze</span><select id="performanceWax" name="performanceWax"><option value="Holmenkol BetaMix Red (standaard inbegrepen)" data-wax="beta">BetaMix Red (standaard inbegrepen)</option><option value="Holmenkol AlphaMix Yellow (ski + € 5,00 · snowboard + € 7,50)" data-wax="alpha">AlphaMix Yellow (ski + € 5,00 · snowboard + € 7,50)</option><option value="Holmenkol UltraMix Blue (ski + € 5,00 · snowboard + € 7,50)" data-wax="ultra">UltraMix Blue (ski + € 5,00 · snowboard + € 7,50)</option><option value="Performance Wax (ski + € 5,00 · snowboard + € 7,50)" data-wax="performance">Performance Purple (ski + € 5,00 · snowboard + € 7,50)</option></select></label></div><p class="field-note" id="waxChoiceNote">BetaMix hotwax en vrijborstelen zijn inbegrepen. Standaard bevat ook hot scraping en polijsten. Gele, blauwe of Performance eindwax: + € 5,00 per paar ski’s en + € 7,50 per snowboard.</p><label id="singlePremiumField" hidden=""><span>Premium slijpen · + € 7,50 per materiaal</span><input type="checkbox" name="premiumFiling"><small>Na standaard slijpen: Racing File S en World Cup-diamant medium, op dezelfde afgesproken hoek.</small></label><div id="maintenanceExtras" class="reservation-extras"><h3>Waxstick om mee te nemen</h3><input type="hidden" name="firstWaxCount" value="0"><label><span>Holmenkol Natural Skiwax Stick 50 g meebestellen?</span><input type="number" name="waxstickCount" min="0" max="20" step="1" value="0" required=""><small>€ 17,50 per stuk · meenemen bij het ophalen.</small></label></div><fieldset class="form-step">
+
             <div id="maintenancePlanningFields">
               <div class="form-grid">
-                <label><span>Brengen &amp; ophalen</span><select name="logistics"><option value="Zelf brengen en zelf ophalen">Zelf brengen en ophalen in Wamel</option></select></label>
-                <label id="pickupDateField"><span>Brengdatum (voorkeur)</span><select name="pickupDate" required><option value="">Kies een woensdag of op afspraak</option><option>In overleg</option></select></label>
+                <label hidden=""><span>Brengen &amp; ophalen</span><select name="logistics"><option value="Zelf brengen en zelf ophalen">Zelf brengen en ophalen in Wamel</option></select></label>
+                <label id="pickupDateField"><span>Brengdatum (voorkeur)</span><select name="pickupDate" required=""><option value="">Kies een woensdag of op afspraak</option><option selected="">In overleg</option></select></label>
                 <label><span>Spoed</span><select name="urgent"><option>Nee</option><option data-urgent="yes">Ja, in overleg (+ € 10,00, minimaal 2 werkdagen vooraf)</option></select></label>
               </div>
               <p class="field-note">Woensdag is onze vaste breng- en ophaaldag, op afspraak. App vooraf om een tijdstip af te spreken. Een andere dag kan in overleg; kies dan ‘In overleg’. We bevestigen je breng- en ophaalmoment persoonlijk. Spoed is in overleg mogelijk met minimaal 2 werkdagen beschikbaar.</p>
             </div>
-            <div id="rentalPlanningFields" hidden><input type="hidden" name="rentfrom"><input type="hidden" name="rentto"></div>
-            <div class="form-step-actions"><button class="quiet-step step-back" type="button">← Terug</button><button class="btn btn-dark step-next" type="button">Volgende: gegevens</button></div>
-          </fieldset>
+            <div id="rentalPlanningFields" hidden=""><input type="hidden" name="rentfrom"><input type="hidden" name="rentto"></div>
 
-          <fieldset class="form-step" data-form-step="3" hidden>
-            <legend><span>Stap 3 van 3</span>Gegevens &amp; bevestigen</legend>
+          </fieldset><label class="full-field"><span>Opmerking / schade / bijzonderheden</span><textarea name="notes" rows="4" maxlength="800" aria-describedby="notesRemaining" placeholder="Bijvoorbeeld: lichte kras, gewenste breng- of ophaaltijd of vraag over het pakket."></textarea><small id="notesRemaining"></small></label></details><p id="reservationExtrasTotal" aria-live="polite" class="quick-booking-total"></p><fieldset class="form-step">
+            <legend>Je gegevens</legend>
           <div class="form-section customer-details">
             <div class="form-grid">
-              <label><span>Naam</span><input type="text" name="name" autocomplete="name" required></label>
-              <label><span>Mobiel nummer</span><input type="tel" name="phone" autocomplete="tel" required></label>
-              <label><span>E-mailadres</span><input type="email" name="email" autocomplete="email" required></label>
+              <label><span>Naam</span><input type="text" name="name" autocomplete="name" required=""></label>
+              <label><span>Mobiel nummer</span><input type="tel" name="phone" autocomplete="tel" required=""></label>
+              <label><span>E-mailadres</span><input type="email" name="email" autocomplete="email" required=""></label>
             </div>
             <div id="pickupAddressFields">
             <div class="form-grid">
@@ -138,21 +133,21 @@
             </div>
             <div class="address-status" id="addressStatus" role="status" aria-live="polite">Het adres verschijnt na het invullen van postcode en huisnummer.</div>
             </div>
-            <label class="full-field"><span>Opmerking / schade / bijzonderheden</span><textarea name="notes" rows="4" maxlength="800" aria-describedby="notesRemaining" placeholder="Bijvoorbeeld: lichte kras, gewenste breng- of ophaaltijd of vraag over het pakket."></textarea><small id="notesRemaining"></small></label>
+
           </div>
 
           <details class="booking-overview"><summary>Bekijk je aanvraag</summary><div class="request-summary" id="requestSummary"></div></details>
           <label class="website-field" aria-hidden="true"><span>Website</span><input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <label class="privacy-check whatsapp-consent"><input type="checkbox" name="whatsappConsent"><span>Ja, ik wil via WhatsApp statusupdates over deze aanvraag ontvangen van De Lattenspecialist. Afmelden kan in de WhatsApp-chat.</span></label>
-          <label class="privacy-check"><input type="checkbox" name="privacyConsent" required><span>Ik geef toestemming om mijn gegevens te gebruiken voor deze aanvraag en heb de <a href="privacy.html" target="_blank">privacy-informatie</a> gelezen.</span></label>
-          <div id="turnstileContainer" class="turnstile-container" hidden></div>
-          <div class="form-step-actions submit-actions"><button class="quiet-step step-back" type="button">← Terug</button><button class="btn btn-gold form-submit" type="submit" disabled>Aanvraag versturen</button></div>
+          <label class="privacy-check"><input type="checkbox" name="privacyConsent" required=""><span>Ik geef toestemming om mijn gegevens te gebruiken voor deze aanvraag en heb de <a href="privacy.html" target="_blank">privacy-informatie</a> gelezen.</span></label>
+          <div id="turnstileContainer" class="turnstile-container" hidden=""></div>
+          <div class="form-step-actions submit-actions"><button class="btn btn-gold form-submit" type="submit" disabled="">Reserveer onderhoud</button></div>
           <noscript><p>Schakel JavaScript in om online een aanvraag te versturen, of neem contact op via <a href="https://wa.me/31618327132">WhatsApp</a>.</p></noscript>
           <div class="booking-status" id="bookingStatus" role="status" aria-live="polite"></div>
           <p class="form-footnote">Je afspraak is definitief zodra wij de planning hebben bevestigd.</p>
           </fieldset>
         </form>
-        <section id="bookingConfirmation" class="booking-confirmation" aria-labelledby="confirmationTitle" tabindex="-1" hidden>
+        <section id="bookingConfirmation" class="booking-confirmation" aria-labelledby="confirmationTitle" tabindex="-1" hidden="">
           <span class="eyebrow">Bedankt voor je aanvraag</span>
           <h2 id="confirmationTitle">Je aanvraag is ontvangen.</h2>
           <p>Je aanvraagcode: <strong id="confirmationReference"></strong></p>
@@ -172,7 +167,7 @@
         <p>Ambachtelijk ski- en snowboardonderhoud.<br>Zorgeloos pisteplezier.</p>
       </div>
       <div><strong>Snel naar</strong><a href="/#pakketten">Pakketten</a><a href="/#onderhoud">Onderhoud</a><a href="/#wax">Wax</a><a href="/#haalbreng">Brengen &amp; ophalen</a><a href="afspraak.html">Onderhoud aanvragen</a><a href="app.html">Mijn Lattenspecialist</a></div>
-      <div><strong>Contact & bedrijfsgegevens</strong><a href="mailto:info@lattenspecialist.nl">info@lattenspecialist.nl</a><a href="https://wa.me/31618327132" target="_blank" rel="noopener">WhatsApp · 06 18 32 71 32</a><span>Bezoek uitsluitend op afspraak · Hollenhof 13 · 6659 BB Wamel</span><span>KvK 99668637</span><span>BTW-id NL005403580B64</span></div>
+      <div><strong>Contact &amp; bedrijfsgegevens</strong><a href="mailto:info@lattenspecialist.nl">info@lattenspecialist.nl</a><a href="https://wa.me/31618327132" target="_blank" rel="noopener">WhatsApp · 06 18 32 71 32</a><span>Bezoek uitsluitend op afspraak · Hollenhof 13 · 6659 BB Wamel</span><span>KvK 99668637</span><span>BTW-id NL005403580B64</span></div>
     </div>
     <div class="container footer-legal"><a href="privacy.html">Privacy</a><a href="service.html">Servicevoorwaarden</a><a href="ervaring.html">Deel je ervaring</a><nav class="social-links" aria-label="Social media"><a href="https://www.facebook.com/profile.php?id=61594509161948" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">f</span>Facebook</a><a href="https://www.instagram.com/delattenspecialist/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◎</span>Instagram</a><a href="https://www.linkedin.com/company/146672352/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">in</span>LinkedIn</a></nav></div>
     <div class="container footer-bottom">© <span id="year"></span> De Lattenspecialist · Van Raaij Services · Hollenhof 13, 6659 BB Wamel · KvK 99668637 · BTW-id NL005403580B64 · Prijzen onder voorbehoud van typefouten en wijzigingen.</div>
@@ -183,8 +178,9 @@
   <script src="booking-config.js?v=2"></script>
   <script src="maintenance-selection.js?v=20261210-opslagwax-2"></script><script src="treatment-overview.js?v=20261210-opslagwax"></script>
   <script src="service-options.js?v=20261210-pakketten"></script>
-  <script src="waxstick-offer.js?v=20261109-1"></script>
-  <script src="booking.js?v=20261210-opslagwax"></script>
+
+  <script src="booking.js?v=20261216-snel"></script>
   <script src="website-metrics.js?v=1"></script>
-</body>
-</html>
+
+
+</body></html>

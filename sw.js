@@ -1,8 +1,9 @@
-const CACHE_NAME = 'lattenspecialist-v179-waxvergelijking';
+const CACHE_NAME = 'lattenspecialist-v180-snel-reserveren';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/afspraak.html',
+  '/quick-booking.css?v=20261216-2',
   '/waxstick-offer.js?v=20261109-1',
   '/waxstick-offer.css?v=20261109-1',
   '/onderhoud-kiezen.html',
@@ -29,7 +30,7 @@ const APP_SHELL = [
   '/images/pierfinity-digital.png',
   '/script.js?v=10',
   '/booking-config.js?v=2',
-  '/booking.js?v=20261210-opslagwax',
+  '/booking.js?v=20261216-snel',
   '/service-options.js?v=20261210-pakketten',
   '/test-reservation-modal.js?v=20261101-gold-3',
   '/images/holmenkol-natural-skiwax-stick.png',
