@@ -112,7 +112,7 @@
     } else {
       lines.push(`Dakkoffer: ${getValue('rentaltype')}`, `Huurprijs: ${rentalPrices[getValue('rentaltype')] || '-'}`, `Periode: ${formatDate(getValue('rentfrom'))} t/m ${formatDate(getValue('rentto'))}`);
     }
-    lines.push('', `Naam: ${getValue('name') || '-'}`, `Mobiel: ${getValue('phone') || '-'}`, `E-mail: ${getValue('email') || '-'}`, `WhatsApp-updates: ${form.elements.whatsappConsent.checked ? 'Ja' : 'Nee'}`);
+    lines.push('', `Naam: ${getValue('name') || '-'}`, `Mobiel: ${getValue('phone') || '-'}`, `WhatsApp-updates: ${form.elements.whatsappConsent.checked ? 'Ja' : 'Nee'}`);
     if (getValue('notes')) lines.push(`Opmerking: ${getValue('notes')}`);
     return lines.join('\n');
   };
@@ -350,15 +350,15 @@
       if (!result.ok || !/^LS-\d{4}-[A-Z2-9]{6}$/.test(result.reference || '')) throw new Error('We kunnen de ontvangst nog niet bevestigen. Neem contact met ons op voordat je opnieuw verstuurt.');
       document.querySelector('#confirmationReference').textContent = result.reference;
       document.querySelector('#confirmationSummary').textContent = submittedSummary;
-      document.querySelector('#confirmationDelivery').textContent = result.confirmationSent === true ? 'We hebben je ook een bevestiging per e-mail gestuurd. Nog niet zichtbaar? Kijk ook in je spammap.' : result.confirmationSent === false ? 'Je aanvraag is opgeslagen, maar de bevestigingsmail kon niet worden verstuurd. Bewaar de aanvraagcode hierboven.' : 'Bewaar je aanvraagcode voor vragen over de planning.';
-      document.querySelector('#confirmationTracking').textContent = payload.whatsappConsent ? 'Zodra je onderhoud is geregistreerd, ontvang je je persoonlijke statuslink bij een update. Daarmee open je direct je onderhoud, zonder code of installatie.' : 'Zodra je onderhoud is geregistreerd, kun je het volgen via een persoonlijke statuslink. Je hoeft daarvoor geen app te installeren.';
+      document.querySelector('#confirmationDelivery').textContent = !payload.email ? 'We nemen contact op via je telefoonnummer om de planning af te spreken. Bewaar je aanvraagcode.' : result.confirmationSent === true ? 'We hebben je ook een bevestiging per e-mail gestuurd. Nog niet zichtbaar? Kijk ook in je spammap.' : result.confirmationSent === false ? 'Je aanvraag is opgeslagen, maar de bevestigingsmail kon niet worden verstuurd. Bewaar de aanvraagcode hierboven.' : 'Bewaar je aanvraagcode voor vragen over de planning.';
+      document.querySelector('#confirmationTracking').textContent = payload.whatsappConsent ? 'We houden je via WhatsApp op de hoogte.' : 'Bij vragen kun je ons bellen of appen. Vermeld daarbij je aanvraagcode.';
       document.body.classList.add('has-confirmation');
       form.hidden = true; confirmation.hidden = false; confirmation.focus({preventScroll:true});
       confirmation.scrollIntoView?.({block:'start', behavior:'instant'});
       resetRequest();
       window.dispatchEvent(new CustomEvent('lattenspecialist:booking-submitted', {detail:{reference:result.reference}}));
     } catch (error) {
-      showStatus(error.name === 'AbortError' ? 'De ontvangst kon niet op tijd worden bevestigd. Controleer je e-mail of neem contact op voordat je opnieuw verstuurt, om een dubbele aanvraag te voorkomen.' : error.message, 'error');
+      showStatus(error.name === 'AbortError' ? 'De ontvangst kon niet op tijd worden bevestigd. Neem contact op voordat je opnieuw verstuurt, om een dubbele aanvraag te voorkomen.' : error.message, 'error');
     } finally {
       window.clearTimeout(timeout); submitting = false;
       submitButton.disabled = false; submitButton.textContent = 'Reserveer onderhoud';

@@ -14,10 +14,10 @@ function setup(t,url='https://lattenspecialist.nl/afspraak.html'){
  const w=dom.window,d=w.document,posts=[];
  w.LATTENSPECIALIST_BOOKING={endpoint:'https://fixture.invalid',turnstileSiteKey:'synthetic-public-key'};
  w.turnstile={render:()=>1,getResponse:()=> 'synthetic-token',reset:()=>{}};
- w.fetch=async(url,config={})=>{if(config.method==='POST')posts.push(JSON.parse(config.body));return{ok:true,json:async()=>({ok:true,reference:'LS-2611-TEST01'})};};
+ w.fetch=async(url,config={})=>{if(config.method==='POST')posts.push(JSON.parse(config.body));return{ok:true,json:async()=>({ok:true,reference:'LS-2611-TEST23'})};};
  [model,options,booking].forEach(code=>w.eval(code));
  d.querySelector('script[src*=turnstile]').dispatchEvent(new w.Event('load'));
- const f=d.querySelector('#requestForm');f.elements.name.value='Fictieve klant';f.elements.phone.value='0612345678';f.elements.email.value='fixture@example.test';f.elements.privacyConsent.checked=true;
+ const f=d.querySelector('#requestForm');f.elements.name.value='Fictieve klant';f.elements.phone.value='0612345678';f.elements.privacyConsent.checked=true;
  return{w,d,f,posts};
 }
 
@@ -118,3 +118,9 @@ test('same package can have different ski and snowboard wax, with matching serve
  const {materialPlans}=await import('../../worker/src/inventory.js');const plans=materialPlans(posts[0]);assert.match(plans.find(p=>p.kind==='Ski').waxType,/BetaMix/);assert.match(plans.find(p=>p.kind==='Snowboard').waxType,/Performance/);assert.match(posts[0].notes,/sb: Perf/);
 });
 
+
+test('booking requires no email and shows the request code with phone follow-up',async t=>{
+ const {w,d,f,posts}=setup(t,'https://lattenspecialist.nl/afspraak.html?pakket=Basis%20waxen');assert.equal(f.elements.email,undefined);
+ f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));for(let i=0;i<20&&d.querySelector('#bookingConfirmation').hidden;i++)await tick();
+ assert.equal(posts.length,1);assert.equal(readAndValidateLattenspecialist(posts[0]).data.email,'');assert.equal(d.querySelector('#confirmationReference').textContent,'LS-2611-TEST23');assert.match(d.querySelector('#confirmationDelivery').textContent,/telefoonnummer/);assert.doesNotMatch(d.querySelector('#confirmationDelivery').textContent,/kon niet/);
+});
