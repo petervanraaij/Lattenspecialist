@@ -65,6 +65,7 @@
     container.querySelectorAll('input, select, textarea').forEach(input => { input.disabled = !visible; });
   };
   const showStep = (step, focus = true) => {
+    if (form.classList.contains("quick-booking")) return;
     currentStep = Math.min(3, Math.max(1, step));
     steps.forEach(panel => { panel.hidden = Number(panel.dataset.formStep) !== currentStep; });
     progressSteps.forEach(item => {
@@ -141,10 +142,12 @@
     return value;
   }
   const updateForm = () => {
-    const planningTitle=selectedService()==='Onderhoud'?'Brengafspraak':'Huurperiode';
-    document.getElementById('planningStepTitle').textContent=planningTitle;
-    document.getElementById('planningProgressLabel').textContent=planningTitle;
-    document.getElementById('planningNextLabel').textContent='Volgende: '+planningTitle.toLowerCase();
+    if (form.classList.contains('quick-booking')) {
+      form.elements.amount.previousElementSibling.textContent=getValue('material')==='Snowboard'?'Aantal snowboards':'Aantal paren ski’s';
+    }
+
+
+
     toggleFields(maintenanceFields, selectedService() === 'Onderhoud');
     toggleFields(rentalFields, selectedService() === 'Verhuur');
     toggleFields(maintenancePlanningFields, selectedService() === 'Onderhoud');
@@ -171,7 +174,7 @@
     toggleFields(addressFields, false);
     toggleFields(pickupDateField, selectedService()==='Onderhoud');
     toggleFields(document.querySelector('#maintenanceExtras'),selectedService()==='Onderhoud');
-    if(selectedService()==='Onderhoud'){const extra=extraOptions(),total=totalWithExtras();document.querySelector('#reservationExtrasTotal').textContent=extra.valid?`Gekozen extra’s: ${serviceOptions.price(extra.total)}${total!==null?` · Totaal vanaf ${serviceOptions.price(total)}`:''}`:'Controleer de aantallen.';}
+    if(selectedService()==='Onderhoud'){const extra=extraOptions(),total=totalWithExtras();document.querySelector('#reservationExtrasTotal').textContent=extra.valid?(total!==null?`Totaal vanaf ${serviceOptions.price(total)}`:'Kies je pakket om de prijs te zien.'):'Controleer de aantallen.';}
     if(maintenanceSelection&&selectedService()==='Onderhoud')document.getElementById('editMaintenanceSelection').href=`/onderhoud-kiezen.html?keuze=${encodeURIComponent(JSON.stringify(currentEditingSelection()))}#pakketten`;
     ['postcode','houseNumber','address'].forEach(name=>{form.elements[name].required=false;});
     form.elements.pickupDate.required=selectedService()==='Onderhoud';
@@ -273,6 +276,9 @@
     showStep(currentStep + 1);
   }));
   form.querySelectorAll('.step-back').forEach(button => button.addEventListener('click', () => showStep(currentStep - 1)));
+  form.addEventListener('invalid', event => {
+    const details=event.target.closest('details'); if(details) details.open=true;
+  }, true);
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submitting) return;
@@ -323,7 +329,7 @@
       showStatus(error.name === 'AbortError' ? 'De ontvangst kon niet op tijd worden bevestigd. Controleer je e-mail of neem contact op voordat je opnieuw verstuurt, om een dubbele aanvraag te voorkomen.' : error.message, 'error');
     } finally {
       window.clearTimeout(timeout); submitting = false;
-      submitButton.disabled = false; submitButton.textContent = 'Aanvraag versturen';
+      submitButton.disabled = false; submitButton.textContent = 'Reserveer onderhoud';
       if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
     }
   });

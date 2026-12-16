@@ -35,11 +35,11 @@ const chosen=d=>JSON.parse(new URL(d.querySelector('#packageRequest').href).sear
 const waxChoices={beta:'Holmenkol BetaMix Red (standaard inbegrepen)',alpha:'Holmenkol AlphaMix Yellow (+ € 2,50)',ultra:'Holmenkol UltraMix Blue (+ € 2,50)',performance:'Performance Wax (ski + € 5,00 · snowboard + € 7,50)'};
 
 const ids=['basis_wax','basis_slijpen','standaard_wax','standaard_slijpen'];
-test('five offers include storage wax and every link targets the corresponding choice card',async t=>{
+test('five offers include storage wax and every link opens the preselected reservation',async t=>{
  const {d}=homepage(t);const landing=new JSDOM(await read('index.html'));t.after(()=>landing.window.close());
  assert.deepEqual([...d.querySelectorAll('[data-package] .price-row strong')].map(e=>e.textContent),['€ 19,95','€ 24,95','€ 34,95','€ 39,95','€ 24,95','€ 29,95','€ 42,45','€ 47,45','€ 14,95','€ 19,95']);assert.equal(d.querySelectorAll('[data-package]').length,5);assert.equal(d.querySelectorAll('.package-grid--packages > [data-package]').length,5);
  assert.equal(landing.window.document.querySelectorAll('.offer-grid--packages > .offer-card').length,5);
- for(const id of ids){const card=landing.window.document.querySelector(`[data-offer-card=${id}]`);assert.equal(new URL(card.querySelector('a').getAttribute('href'),'https://lattenspecialist.nl').hash,'#'+d.querySelector(`[data-package=${id}]`).id);}
+ for(const id of ids){const card=landing.window.document.querySelector(`[data-offer-card=${id}]`);const link=new URL(card.querySelector('a').getAttribute('href'),'https://lattenspecialist.nl');assert.equal(link.pathname,'/afspraak.html');assert.equal(link.searchParams.get('pakket'),Object.values({basis_wax:'Basis waxen',basis_slijpen:'Basis waxen & slijpen',standaard_wax:'Standaard waxen',standaard_slijpen:'Standaard waxen & slijpen'})[ids.indexOf(id)]);}
  assert.equal(d.querySelectorAll('[name=homepageCleaning],[name=homepagePremium]').length,0);
  assert.equal(chosen(d),null);
 });
