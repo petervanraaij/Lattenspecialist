@@ -99,6 +99,7 @@
         lines.push(`Ski’s (paren): ${getValue('skiCount')}`, `Snowboards: ${getValue('snowboardCount')}`, `Pakket: ${getValue('package') || 'Nog kiezen'}`);
         if (!sharpeningOnly()) lines.push(`Wax: ${getValue('performanceWax') || 'Holmenkol BetaMix Red (standaard inbegrepen)'}`);
       }
+      if(!maintenanceSelection&&Number(getValue('snowboardCount'))>0)lines.push(form.elements.snowboardBindings.checked?`Bindingen demonteren en monteren: ${getValue('snowboardCount')} × € 7,50`:'Bindingen zelf verwijderen: geen toeslag');
       if(!maintenanceSelection&&form.elements.premiumFiling?.checked)lines.push('Premium slijpen: Racing File S en World Cup-diamant medium · + € 7,50 per materiaal');
       lines.push(...extraOptions().lines, `Brengafspraak: ${planningNote()}`);
       if (totalWithExtras()!==null) lines.push(`Totaal vanaf inclusief extra’s: ${serviceOptions.price(totalWithExtras())}`);
@@ -115,14 +116,14 @@
   function singleSelection(){
     const id=Object.keys(selectionModel.packages).find(key=>selectionModel.packages[key]===getValue('package'));
     if(!id)return null;
-    const value=selectionModel.empty();value.p[id]={s:Number(getValue('skiCount')),b:Number(getValue('snowboardCount')),w:id==='slijpen'?'none':id==='opslagwax'?'beta':form.elements.performanceWax.selectedOptions[0]?.dataset.wax||'beta',u:needsRush(),...(id!=='brons'&&form.elements.premiumFiling?.checked?{f:true}:{})};return selectionModel.normalize(value);
+    const value=selectionModel.empty();value.p[id]={s:Number(getValue('skiCount')),b:Number(getValue('snowboardCount')),d:form.elements.snowboardBindings.checked?Number(getValue('snowboardCount')):0,w:id==='slijpen'?'none':id==='opslagwax'?'beta':form.elements.performanceWax.selectedOptions[0]?.dataset.wax||'beta',u:needsRush(),...(id!=='brons'&&form.elements.premiumFiling?.checked?{f:true}:{})};return selectionModel.normalize(value);
   }
   function updateTreatmentOverview(){
     const value=maintenanceSelection||singleSelection();
     let scope=document.querySelector('#requestTreatmentOverview');if(!scope){scope=document.createElement('div');scope.id='requestTreatmentOverview';summary.after(scope);}
     if(window.LSTreatmentOverview)scope.innerHTML=selectedService()==='Onderhoud'?window.LSTreatmentOverview.render(window.LSTreatmentOverview.selection(value,{intensiveCount:Number(form.elements.firstWaxCount.value)||0})):'';
   }
-  const baseSelectionNotes = () => selectedService() !== 'Onderhoud' ? '' : maintenanceSelection ? selectionModel.notes(maintenanceSelection) : (form.elements.premiumFiling?.checked||getValue('material')==='Meerdere / combinatie')&&singleSelection()?selectionModel.notes(singleSelection()):sharpeningOnly() ? 'Alleen kanten slijpen en tunen; geen wax.' : `Waxkeuze: ${getValue('performanceWax') || 'Holmenkol BetaMix Red (standaard inbegrepen)'}`;
+  const baseSelectionNotes = () => selectedService() !== 'Onderhoud' ? '' : maintenanceSelection ? selectionModel.notes(maintenanceSelection) : (form.elements.premiumFiling?.checked||getValue('material')==='Meerdere / combinatie'||form.elements.snowboardBindings.checked&&Number(getValue('snowboardCount'))>0)&&singleSelection()?selectionModel.notes(singleSelection()):sharpeningOnly() ? 'Alleen kanten slijpen en tunen; geen wax.' : `Waxkeuze: ${getValue('performanceWax') || 'Holmenkol BetaMix Red (standaard inbegrepen)'}`;
   const selectionNotes = () => selectedService()!=='Onderhoud'?'':[serviceOptions.compactNote(baseSelectionNotes()),extraOptions().note,planningNote()].filter(Boolean).join(' | ');
   function currentEditingSelection(){
     const value=selectionModel.normalize(maintenanceSelection);
@@ -151,6 +152,9 @@
     toggleFields(rentalPlanningFields, selectedService() === 'Verhuur');
     singleMaintenanceFields.hidden = !!maintenanceSelection;
     for (const name of ['skiCount','snowboardCount']) form.elements[name].disabled=!!maintenanceSelection;
+    const bindingsVisible=!maintenanceSelection&&Number(getValue('snowboardCount'))>0;
+    document.querySelector('#snowboardBindingsField').hidden=!bindingsVisible;
+    form.elements.snowboardBindings.disabled=!bindingsVisible;
     selectionPanel.hidden = !maintenanceSelection;
     form.elements.urgent.closest('label').hidden = !!maintenanceSelection;
     if (maintenanceSelection) {
