@@ -14,3 +14,12 @@
 .hotwax-promo .hotwax-promo-closing{color:#e6c46f;font-size:1.3rem;line-height:1.5}
 .booking-choice-page .hotwax-promo{padding:0 28px;border-radius:14px;margin:32px 0}
 @media(max-width:600px){.hotwax-promo-copy{padding:26px 0}.hotwax-promo-comparison{grid-template-columns:1fr;gap:12px}.hotwax-promo-comparison>div{padding:20px}.booking-choice-page .hotwax-promo{padding:0 20px}.hotwax-promo p{font-size:1rem}}
+
+/* Keep the two maintenance stories close together. */
+.home-page #ambachtelijk-hotwaxen{padding-bottom:12px}
+.home-page #handmatig-slijpen{padding-top:12px}
+#ambachtelijk-hotwaxen .hotwax-promo-copy{padding-bottom:0}
+#ambachtelijk-hotwaxen .hotwax-promo-copy>p:last-child{margin-bottom:0}
+#handmatig-slijpen .hotwax-promo-copy{padding-top:0}
+.booking-choice-page #ambachtelijk-hotwaxen{margin-bottom:16px}
+.booking-choice-page #handmatig-slijpen{margin-top:16px}
