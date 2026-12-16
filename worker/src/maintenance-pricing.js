@@ -12,7 +12,7 @@ export function maintenancePriceQuote(selection,extras={}){
   }
   if(p.f&&!['goud','platinum','standaard_slijpen'].includes(id))cents+=(p.s+p.b)*800;
   if(p.u)cents+=1000;
-  cents+=(p.d||0)*750+(p.r||0)*800+(p.c||0)*500;cleaning+=p.c||0;
+  cents+=(p.d||0)*750+(p.r||0)*500+(p.c||0)*500;cleaning+=p.c||0;
  }
  cents+=Math.max(0,Number(extras.firstWaxCount||0)-cleaning)*500+Number(extras.waxstickCount||0)*1750;
  if(value.u&&Object.keys(value.e).length)cents+=1000;

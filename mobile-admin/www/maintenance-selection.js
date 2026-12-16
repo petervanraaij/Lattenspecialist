@@ -11,7 +11,7 @@
     goud:{s:42.45,b:47.45},
     platinum:{s:49.95,b:54.95}
   };
-  const treatmentPrices=Object.freeze({premiumFiling:8,extraEndWax:2.5,purpleSki:5,purpleSnowboard:8,intensiveCleaning:5,urgent:10,repair:8,bindings:7.5});
+  const treatmentPrices=Object.freeze({premiumFiling:8,extraEndWax:2.5,purpleSki:5,purpleSnowboard:8,intensiveCleaning:5,urgent:10,repair:5,bindings:7.5});
   const performanceSkiPrice = treatmentPrices.purpleSki, performanceSnowboardPrice = treatmentPrices.purpleSnowboard, urgentPrice = treatmentPrices.urgent, repairPrice = treatmentPrices.repair;
   const own = (map, key) => Object.prototype.hasOwnProperty.call(map, key);
   const quantity = value => Number.isInteger(value) && value >= 0 && value <= 20;
@@ -88,7 +88,7 @@
       const item = value.p[id];
       if (!item) continue;
       const materials = [item.s ? `${item.s}× ski's (paar)` : '',item.b ? `${item.b}× snowboard` : ''].filter(Boolean).join(' + ');
-      lines.push(`${name}: ${materials}${item.w === 'none' ? '' : ` · ${item.bw ? `ski’s: ${waxes[item.w]} · snowboard: ${waxes[item.bw]}` : waxes[item.w]}`}${item.u ? ' · Spoed + € 10,00 · zelf brengen en ophalen · minimaal 2 werkdagen vooraf' : ''}${item.d ? ` · ${item.d}× bindingen demonteren + monteren (+ ${bindingPrice(item.d)})` : ''}${item.r ? ` · ${item.r}× kleine belagreparaties in totaal (€ 8,00 per reparatie; grotere schade na overleg)` : ''}`);
+      lines.push(`${name}: ${materials}${item.w === 'none' ? '' : ` · ${item.bw ? `ski’s: ${waxes[item.w]} · snowboard: ${waxes[item.bw]}` : waxes[item.w]}`}${item.u ? ' · Spoed + € 10,00 · zelf brengen en ophalen · minimaal 2 werkdagen vooraf' : ''}${item.d ? ` · ${item.d}× bindingen demonteren + monteren (+ ${bindingPrice(item.d)})` : ''}${item.r ? ` · ${item.r}× kleine belagreparaties in totaal (€ 5,00 per reparatie; grotere schade na overleg)` : ''}`);
       if (id === 'opslagwax') lines.push(`${name}: beschermende waxlaag blijft zitten; vóór gebruik nog laten afwerken`);
       if (id === 'standaard_slijpen') lines.push(`${name}: handmatig slijpen van belag- en zijkant van de staalkanten en hoogwaardige racing-diamantafwerking inbegrepen`);
       else if (['goud','platinum'].includes(id)) lines.push(`${name}: premium slijpen inbegrepen (Racing File S + diamant medium)`);
