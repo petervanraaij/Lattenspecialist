@@ -268,7 +268,7 @@
           ${record.service==='Onderhoud'?`<details class="edit-maintenance" data-edit-maintenance>
             <summary>Sets, pakketten en werkzaamheden aanpassen</summary>
             <label>Aantal paren ski’s<input type="number" min="0" max="20" step="1" required data-ski-count value="${record.material==='Ski'?Number(record.amount)||0:Object.values(window.LATTEN_SELECTION?.parse(record.maintenanceSelection)?.p||{}).reduce((total,item)=>total+item.s,0)}"></label>
-            <label>Pakket voor nieuwe paren<select data-extra-ski-package>${[...new Set([record.package,'Tussentijds bijwaxen','Complete waxbeurt','Complete seizoensbeurt'])].map(name=>`<option${name===record.package?' selected':''}>${name}</option>`).join('')}</select></label>
+            <label>Pakket voor nieuwe paren<select data-extra-ski-package>${[...new Set([record.package,'Seizoensklaar','Tussen seizoen door compleet','Tussen seizoen door opfrissen','Tussen seizoen door bijvullen','Na het seizoen'])].map(name=>`<option${name===record.package?' selected':''}>${name}</option>`).join('')}</select></label>
             <button type="button" class="btn btn-gold" data-add-ski-pair>Aantal opslaan</button>
             <p data-add-ski-message role="status"></p>
             <div><div class="material-labels" aria-live="polite"></div><button class="btn btn-dark create-material-labels" type="button">Onderhoudscodes en QR-stickers maken</button></div>
@@ -540,7 +540,7 @@
     const date=new Intl.DateTimeFormat('nl-NL',{timeZone:'Europe/Amsterdam',year:'2-digit',month:'2-digit'}).formatToParts();
     document.querySelector('#manualServicePrefix').textContent=`LS-${date.find(p=>p.type==='year').value}${date.find(p=>p.type==='month').value}-`;
     manualForm.reset(); manualSelection.reset();
-    if(['Ski','Snowboard'].includes(material)){const value=window.LATTEN_SELECTION.empty();value.p.basis_wax={s:material==='Ski'?1:0,b:material==='Snowboard'?1:0,d:material==='Snowboard'?1:0,w:'beta',u:false};manualSelection.set(value);}
+    if(['Ski','Snowboard'].includes(material)){const value=window.LATTEN_SELECTION.empty();value.p.standaard_slijpen={s:material==='Ski'?1:0,b:material==='Snowboard'?1:0,d:material==='Snowboard'?1:0,w:'beta',u:false};manualSelection.set(value);}
     manualStatus.textContent='';manualDialog.showModal();manualForm.elements.name.focus(); };
   const requestManualOpen = material => {
     pendingManualOpen = true;

@@ -15,7 +15,7 @@ test('practice preview and posted choice agree on extra wax and premium, with no
 });
 test('new offers and summaries distinguish included cleaning and extended edge tuning',async t=>{
  const {w,d}=page(t,html);w.eval(options);w.eval(booking);const f=d.querySelector('#requestForm');
- change(w,f.elements.package,'Tussentijds bijwaxen');assert.match(d.querySelector('#requestTreatmentOverview').textContent,/Belag polijsten/);let text=d.querySelector('#requestTreatmentOverview').textContent;assert.doesNotMatch(text,/Hot scraping|diamantvijlen/);
- change(w,f.elements.package,'Complete waxbeurt');text=d.querySelector('#requestTreatmentOverview').textContent;assert.match(text,/Hot scraping/);assert.match(text,/Belag polijsten/);assert.doesNotMatch(text,/Uitgebreide handmatige kantentuning/);
- change(w,f.elements.package,'Complete seizoensbeurt');assert.match(d.querySelector('#requestTreatmentOverview').textContent,/Uitgebreide handmatige kantentuning/);assert.match(d.querySelector('#requestSummary').textContent,/45,00/);
+ change(w,f.elements.package,'Tussen seizoen door bijvullen');assert.match(d.querySelector('#requestTreatmentOverview').textContent,/Belag polijsten/);let text=d.querySelector('#requestTreatmentOverview').textContent;assert.doesNotMatch(text,/Hot scraping|diamantvijlen/);
+ change(w,f.elements.package,'Tussen seizoen door compleet');text=d.querySelector('#requestTreatmentOverview').textContent;assert.match(text,/Hot scraping/);assert.match(text,/Belag polijsten/);assert.doesNotMatch(text,/Volledig handmatig kanten slijpen/g);
+ change(w,f.elements.package,'Seizoensklaar');assert.match(d.querySelector('#requestTreatmentOverview').textContent,/Volledig handmatig kanten slijpen/g);assert.match(d.querySelector('#requestSummary').textContent,/45,00/);
 });

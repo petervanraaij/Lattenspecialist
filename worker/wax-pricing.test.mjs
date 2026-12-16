@@ -8,14 +8,14 @@ for(const w of ['beta','alpha','ultra','performance'])for(const c of [0,1]){cons
 for(const id of ['basis_wax','basis_slijpen','standaard_wax','standaard_slijpen']){
  const selection={p:{[id]:{s:1,b:0,w:'alpha',u:false,r:2}},e:{},u:false};
  assert.equal(Math.round(context.window.LATTEN_SELECTION.estimate(selection).total*100),maintenancePriceQuote(selection).knownTotalCents);
- const plan=materialPlans({maintenanceSelection:selection})[0];assert.equal(plan.options.extraCleaning,id.startsWith('standaard_'));assert.equal(plan.options.premiumIncluded,id==='standaard_slijpen');assert.equal(plan.options.repairCount,2);
+ const plan=materialPlans({maintenanceSelection:selection})[0];assert.equal(plan.options.extraCleaning,id.startsWith('standaard_'));assert.equal(plan.options.premiumIncluded,['basis_slijpen','standaard_slijpen'].includes(id));assert.equal(plan.options.repairCount,2);
  const steps=definitionFor({kind:plan.kind,package_code:plan.packageCode,wax_type:plan.waxType,selected_options:JSON.stringify({...plan.options,waxSku:plan.waxSku})});
- const codes=steps.map(s=>s.code);assert.equal(codes.includes('deep_clean'),id.startsWith('standaard_'));assert.equal(codes.includes('filing_premium'),id==='standaard_slijpen');assert.equal(codes.includes('filing'),id==='basis_slijpen');assert.ok(codes.includes('repair'));
+ const codes=steps.map(s=>s.code);assert.equal(codes.includes('deep_clean'),id.startsWith('standaard_'));assert.equal(codes.includes('filing_premium'),['basis_slijpen','standaard_slijpen'].includes(id));assert.equal(codes.includes('filing'),false);assert.ok(codes.includes('repair'));
  assert.ok(codes.indexOf('base_wax')<codes.indexOf('wax'));
  if(id.startsWith('standaard_'))assert.ok(codes.indexOf('liquid_clean')<codes.indexOf('deep_clean')&&codes.indexOf('deep_clean')<codes.indexOf('base_wax'));
 }
 const storageSelection={p:{opslagwax:{s:1,b:1,w:'beta',u:false}},e:{},u:false};
-assert.equal(maintenancePriceQuote(storageSelection).knownTotalCents,3490);
+assert.equal(maintenancePriceQuote(storageSelection).knownTotalCents,3500);
 for(const plan of materialPlans({maintenanceSelection:storageSelection})){
  assert.equal(plan.options.storageWax,true);const material={kind:plan.kind,package_code:plan.packageCode,wax_type:plan.waxType,selected_options:JSON.stringify({...plan.options,waxSku:plan.waxSku})};
  const flow=definitionFor(material),wax=flow.find(step=>step.code==='wax');assert.ok(wax);assert.match(wax.instruction,/Niet afschrapen/);assert.deepEqual(wax.requiredItems,['24057','24580']);assert.ok(!flow.some(step=>step.code==='filing'||step.code==='filing_premium'||step.code==='deep_clean'));
