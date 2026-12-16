@@ -1,9 +1,9 @@
-const CACHE_NAME = 'lattenspecialist-v180-snel-reserveren';
+const CACHE_NAME = 'lattenspecialist-v181-brengdatum-woensdag';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/afspraak.html',
-  '/quick-booking.css?v=20261216-2',
+  '/quick-booking.css?v=20261216-3',
   '/waxstick-offer.js?v=20261109-1',
   '/waxstick-offer.css?v=20261109-1',
   '/onderhoud-kiezen.html',
@@ -31,7 +31,7 @@ const APP_SHELL = [
   '/script.js?v=10',
   '/booking-config.js?v=2',
   '/booking.js?v=20261216-snel',
-  '/service-options.js?v=20261210-pakketten',
+  '/service-options.js?v=20261216-woensdag',
   '/test-reservation-modal.js?v=20261101-gold-3',
   '/images/holmenkol-natural-skiwax-stick.png',
   '/customer-booking.css?v=1',

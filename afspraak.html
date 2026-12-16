@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="customer-booking.css?v=1">
   <script src="customer-booking.js?v=20261210-opslagwax"></script>
 <link rel="stylesheet" href="treatment-overview.css?v=20261101-gold-3">
-<link rel="stylesheet" href="quick-booking.css?v=20261216-2"></head>
+<link rel="stylesheet" href="quick-booking.css?v=20261216-3"></head>
 <body class="booking-page">
   <a class="skip-link" href="#main">Naar de inhoud</a>
   <header class="site-header" id="top">
@@ -86,16 +86,16 @@
             </div>
             <div id="singleMaintenanceFields">
             <div class="form-grid">
-              <label><span>Materiaal</span><select name="material"><option>Ski</option><option>Snowboard</option><option hidden>Meerdere / combinatie</option></select></label>
+              <label><span>Materiaal</span><select name="material"><option>Ski</option><option>Snowboard</option><option hidden="">Meerdere / combinatie</option></select></label>
               <label><span>Aantal paren ski’s</span><input type="number" name="amount" min="1" max="20" value="1" required=""></label>
-              <label><span>Pakket</span><select name="package" required=""><option value="">Kies je pakket</option><option>Basis waxen</option><option>Basis waxen &amp; slijpen</option><option>Standaard waxen</option><option>Standaard waxen &amp; slijpen</option><option>Opslagwax</option><option>Losse werkzaamheden / advies</option><option value="Meerdere pakketten / losse werkzaamheden" hidden="">Meerdere pakketten / losse werkzaamheden</option></select></label>
+              <label class="package-field"><span>Pakket</span><select name="package" required=""><option value="">Kies je pakket</option><option>Basis waxen</option><option>Basis waxen &amp; slijpen</option><option>Standaard waxen</option><option>Standaard waxen &amp; slijpen</option><option>Opslagwax</option><option>Losse werkzaamheden / advies</option><option value="Meerdere pakketten / losse werkzaamheden" hidden="">Meerdere pakketten / losse werkzaamheden</option></select></label>
 
             </div>
 
 
             <a class="quiet-link" href="onderhoud-kiezen.html#pakketten">Meerdere pakketten en kleine reparaties kiezen</a>
             </div>
-          </div>
+          <div class="form-grid"><label id="pickupDateField"><span>Brengdatum · voorstel, zelf aanpasbaar</span><select name="pickupDate" required=""><option value="">Kies een woensdag of op afspraak</option><option>In overleg</option></select></label></div></div>
 
 
           <div id="rentalFields" hidden=""><input type="hidden" name="rentaltype" value=""></div>
@@ -104,12 +104,12 @@
 
 
 
-          <details class="booking-options"><summary>Extra’s of een voorkeursdatum toevoegen <small>Optioneel</small></summary><div class="form-grid"><label id="waxChoiceField"><span>Waxkeuze</span><select id="performanceWax" name="performanceWax"><option value="Holmenkol BetaMix Red (standaard inbegrepen)" data-wax="beta">BetaMix Red (standaard inbegrepen)</option><option value="Holmenkol AlphaMix Yellow (ski + € 5,00 · snowboard + € 7,50)" data-wax="alpha">AlphaMix Yellow (ski + € 5,00 · snowboard + € 7,50)</option><option value="Holmenkol UltraMix Blue (ski + € 5,00 · snowboard + € 7,50)" data-wax="ultra">UltraMix Blue (ski + € 5,00 · snowboard + € 7,50)</option><option value="Performance Wax (ski + € 5,00 · snowboard + € 7,50)" data-wax="performance">Performance Purple (ski + € 5,00 · snowboard + € 7,50)</option></select></label></div><p class="field-note" id="waxChoiceNote">BetaMix hotwax en vrijborstelen zijn inbegrepen. Standaard bevat ook hot scraping en polijsten. Gele, blauwe of Performance eindwax: + € 5,00 per paar ski’s en + € 7,50 per snowboard.</p><label id="singlePremiumField" hidden=""><span>Premium slijpen · + € 7,50 per materiaal</span><input type="checkbox" name="premiumFiling"><small>Na standaard slijpen: Racing File S en World Cup-diamant medium, op dezelfde afgesproken hoek.</small></label><div id="maintenanceExtras" class="reservation-extras"><h3>Waxstick om mee te nemen</h3><input type="hidden" name="firstWaxCount" value="0"><label><span>Holmenkol Natural Skiwax Stick 50 g meebestellen?</span><input type="number" name="waxstickCount" min="0" max="20" step="1" value="0" required=""><small>€ 17,50 per stuk · meenemen bij het ophalen.</small></label></div><fieldset class="form-step">
+          <details class="booking-options"><summary>Extra’s of een opmerking toevoegen <small>Optioneel</small></summary><div class="form-grid"><label id="waxChoiceField"><span>Waxkeuze</span><select id="performanceWax" name="performanceWax"><option value="Holmenkol BetaMix Red (standaard inbegrepen)" data-wax="beta">BetaMix Red (standaard inbegrepen)</option><option value="Holmenkol AlphaMix Yellow (ski + € 5,00 · snowboard + € 7,50)" data-wax="alpha">AlphaMix Yellow (ski + € 5,00 · snowboard + € 7,50)</option><option value="Holmenkol UltraMix Blue (ski + € 5,00 · snowboard + € 7,50)" data-wax="ultra">UltraMix Blue (ski + € 5,00 · snowboard + € 7,50)</option><option value="Performance Wax (ski + € 5,00 · snowboard + € 7,50)" data-wax="performance">Performance Purple (ski + € 5,00 · snowboard + € 7,50)</option></select></label></div><p class="field-note" id="waxChoiceNote">BetaMix hotwax en vrijborstelen zijn inbegrepen. Standaard bevat ook hot scraping en polijsten. Gele, blauwe of Performance eindwax: + € 5,00 per paar ski’s en + € 7,50 per snowboard.</p><label id="singlePremiumField" hidden=""><span>Premium slijpen · + € 7,50 per materiaal</span><input type="checkbox" name="premiumFiling"><small>Na standaard slijpen: Racing File S en World Cup-diamant medium, op dezelfde afgesproken hoek.</small></label><div id="maintenanceExtras" class="reservation-extras"><h3>Waxstick om mee te nemen</h3><input type="hidden" name="firstWaxCount" value="0"><label><span>Holmenkol Natural Skiwax Stick 50 g meebestellen?</span><input type="number" name="waxstickCount" min="0" max="20" step="1" value="0" required=""><small>€ 17,50 per stuk · meenemen bij het ophalen.</small></label></div><fieldset class="form-step">
 
             <div id="maintenancePlanningFields">
               <div class="form-grid">
                 <label hidden=""><span>Brengen &amp; ophalen</span><select name="logistics"><option value="Zelf brengen en zelf ophalen">Zelf brengen en ophalen in Wamel</option></select></label>
-                <label id="pickupDateField"><span>Brengdatum (voorkeur)</span><select name="pickupDate" required=""><option value="">Kies een woensdag of op afspraak</option><option selected="">In overleg</option></select></label>
+
                 <label><span>Spoed</span><select name="urgent"><option>Nee</option><option data-urgent="yes">Ja, in overleg (+ € 10,00, minimaal 2 werkdagen vooraf)</option></select></label>
               </div>
               <p class="field-note">Woensdag is onze vaste breng- en ophaaldag, op afspraak. App vooraf om een tijdstip af te spreken. Een andere dag kan in overleg; kies dan ‘In overleg’. We bevestigen je breng- en ophaalmoment persoonlijk. Spoed is in overleg mogelijk met minimaal 2 werkdagen beschikbaar.</p>
@@ -177,10 +177,12 @@
   <script src="script.js?v=10"></script>
   <script src="booking-config.js?v=2"></script>
   <script src="maintenance-selection.js?v=20261210-opslagwax-2"></script><script src="treatment-overview.js?v=20261210-opslagwax"></script>
-  <script src="service-options.js?v=20261210-pakketten"></script>
+  <script src="service-options.js?v=20261216-woensdag"></script>
 
   <script src="booking.js?v=20261216-snel"></script>
   <script src="website-metrics.js?v=1"></script>
+
+
 
 
 </body></html>

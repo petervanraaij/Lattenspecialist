@@ -24,7 +24,7 @@ function setup(t,url='https://lattenspecialist.nl/afspraak.html'){
 test('maintenance books a bringing preference without holiday details or an invented collection date',async t=>{
  const {w,d,f,posts}=setup(t);
  for(const name of ['skidate','destination','conditions'])assert.equal(f.elements[name],undefined);
- assert.equal(f.elements.pickupDate.value,'In overleg');
+ assert.equal(f.elements.pickupDate.selectedIndex,1);
  assert.doesNotMatch(d.querySelector('#maintenancePlanningFields').textContent,/komend weekend|woensdag erop|eerste skidag/i);
  change(w,f.elements.package,'Basis waxen');change(w,f.elements.waxstickCount,'1');
  const date=[...f.elements.pickupDate.options].find(o=>/^\d{4}-\d{2}-\d{2}$/.test(o.value)).value;
@@ -53,7 +53,7 @@ test('legacy package and rush links still submit while stale embedded trip field
 });
 
 test('retired rental links retain maintenance planning and cannot request rental',t=>{
- const {d,f}=setup(t,'https://lattenspecialist.nl/afspraak.html?dienst=verhuur');assert.equal(f.elements.pickupDate.value,'In overleg');assert.equal(f.querySelector('[name=service][value=Verhuur]'),null);assert.equal(f.elements.rentfrom.disabled,true);
+ const {d,f}=setup(t,'https://lattenspecialist.nl/afspraak.html?dienst=verhuur');assert.equal(f.elements.pickupDate.selectedIndex,1);assert.equal(f.querySelector('[name=service][value=Verhuur]'),null);assert.equal(f.elements.rentfrom.disabled,true);
 });
 
 test('direct reservation needs only contact details and consent, with optional choices collapsed',async t=>{
@@ -61,8 +61,8 @@ test('direct reservation needs only contact details and consent, with optional c
  assert.equal(f.querySelectorAll('.step-next,.step-back,.form-progress').length,0);
  assert.equal(d.querySelector('.booking-options').open,false);
  assert.equal(f.elements.name.closest('fieldset').hidden,false);
- assert.equal(f.elements.pickupDate.value,'In overleg');
+ assert.equal(f.elements.pickupDate.selectedIndex,1);
  f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
- assert.equal(posts.length,1);const record=readAndValidateLattenspecialist(posts[0]).data;
+ assert.equal(posts.length,1);assert.match(posts[0].notes,/Brengen \d{4}-\d{2}-\d{2}; ophalen op afspraak/);const record=readAndValidateLattenspecialist(posts[0]).data;
  assert.equal(record.priceQuote.knownTotalCents,2495);assert.equal(posts[0].pickupDate,'In overleg');
 });
