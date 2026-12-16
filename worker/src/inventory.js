@@ -283,12 +283,7 @@ async function useTools(db,step,row,member,relevantSeconds,timestamp,requested,a
 }
 
 async function finishStep(db,id,member,raw){
- const row=await stepAndMaterial(db,id);assertStepAccess(row,member);const stage=({inspection:'intake',practice_delivery:'delivery'})[row.step_code];
- if(stage && row.is_training && JSON.parse(row.selected_options||'{}').activity==='full'){
-  await ensurePhotos(db);
-  const photo=await db.prepare('SELECT id FROM material_photos WHERE material_id=? AND stage=? LIMIT 1').bind(row.material_id,stage).first();
-  if(!photo)throw new InventoryError(stage==='intake'?'Voeg eerst een binnenkomstfoto toe.':'Voeg eerst een opleverfoto toe.',409);
- }
+ const row=await stepAndMaterial(db,id);assertStepAccess(row,member);
  const session=await db.prepare('SELECT * FROM maintenance_step_sessions WHERE step_id=? AND member_id=? AND ended_at IS NULL').bind(id,member.id).first();if(!session)throw new InventoryError('Start of hervat deze stap eerst.',409);let confirmation;try{confirmation=guideConfirmation(row.step_code,materialFromStep(row),raw.guideChecks,await resolvedGuide(db,row,materialFromStep(row)));}catch(error){throw new InventoryError(error.message);}
  if(yellowCleaningStep(row)&&Number(raw.cleanerMl||0)!==0)throw new InventoryError('Deze reinigingsstap registreert gele wax, geen chemische cleaner.');
  const timestamp=now(),seconds=Math.max(1,Math.round((new Date(timestamp).getTime()-new Date(session.started_at).getTime())/1000)),consumptions=[];

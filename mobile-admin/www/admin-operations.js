@@ -215,7 +215,7 @@ if(window.AdminSecurity?.locked&&!['orders','instructions','workplace','work-que
     <button type="button" class="btn btn-dark" data-save-material-code>Code vervangen</button>
     <button type="button" class="btn btn-dark" data-owner-workplan="${escape(item.id)}">Bekijk onderhoudsplan</button>
     <label>Pakket <select data-set-package>
-    ${[...new Set([item.package,'Koper','Brons','Zilver','Goud','Platinum'])].map(name=>`<option${name===item.package?' selected':''}>${escape(name)}</option>`).join('')}
+    ${[...new Set([item.package,'Basis waxen','Basis waxen & slijpen','Standaard waxen','Standaard waxen & slijpen','Opslagwax'])].map(name=>`<option${name===item.package?' selected':''}>${escape(name)}</option>`).join('')}
     </select></label>
     <button type="button" class="btn btn-dark" data-save-set-package>Pakket wijzigen</button>
     <button type="button" class="btn btn-dark" data-remove-set>Set verwijderen</button>
@@ -341,7 +341,7 @@ if(window.AdminSecurity?.locked&&!['orders','instructions','workplace','work-que
     </div>
     <p data-intake-message role="status" aria-live="polite"></p>
     <button type="submit" class="btn btn-gold" disabled>Koppel en ontvang</button>
-    <button type="button" class="btn btn-gold" data-intake-continue hidden>Ga verder</button>
+    <button type="button" class="btn btn-gold" data-intake-continue hidden>Inname afronden</button>
     <button type="button" class="btn btn-dark" data-intake-close>Sluiten</button>
   </form></section>
   <section data-intake-photos hidden>
@@ -451,8 +451,8 @@ if(window.AdminSecurity?.locked&&!['orders','instructions','workplace','work-que
   }
   function updateReceived(){
    continueButton.hidden=!allReceived;
-   continueButton.disabled=!allReceived||!receivedSets.every(inspectionDone);
-   if(allReceived)message.textContent=continueButton.disabled?'Rond de inspectie van elke set af.':'Alle sets zijn ontvangen en geïnspecteerd.';
+   continueButton.disabled=!allReceived;
+   if(allReceived)message.textContent='Alle sets zijn ontvangen. Foto’s en inspectie zijn optioneel.';
    const list=dialog.querySelector('[data-intake-received-list]');
    list.replaceChildren(...receivedSets.map(item=>{
     const done=inspectionDone(item);
@@ -462,7 +462,7 @@ if(window.AdminSecurity?.locked&&!['orders','instructions','workplace','work-que
      entry.className='btn btn-dark';
      entry.dataset.intakePhotoMaterial=item.id;
     }
-    entry.textContent=`Set ${item.itemNumber} · ${item.displayCode}${done?' · ✓ Geïnspecteerd':' · Foto’s en inspectie'}`;
+    entry.textContent=`Set ${item.itemNumber} · ${item.displayCode}${done?' · ✓ Geïnspecteerd':' · Foto’s en inspectie (optioneel)'}`;
     return entry;
    }));
   }
@@ -496,7 +496,7 @@ if(window.AdminSecurity?.locked&&!['orders','instructions','workplace','work-que
     input.value='';
     message.textContent=`${received.displayCode} ontvangen. ${remaining?'Scan de sticker van de volgende set.':'Alle sets van deze aanvraag zijn ontvangen.'}`;
     document.dispatchEvent(new CustomEvent('ls-intake-updated',{detail:result.record}));
-    showPhotoStep(received);
+    if(remaining)input.focus();else continueButton.focus();
     const whatsapp = dialog.querySelector('[data-intake-whatsapp]');
     const url = !remaining && receiptWhatsAppUrl?.(result.record);
     if (url) {
@@ -530,7 +530,7 @@ if(window.AdminSecurity?.locked&&!['orders','instructions','workplace','work-que
   continueButton.onclick=()=>{
    const card=Array.from(document.querySelectorAll('.admin-record')).find(item=>item.dataset.reference===reference);
    dialog.close();
-   card?.querySelector('[data-move-to-workshop]')?.click();
+   card?.querySelector('[data-simple-close]')?.focus();
   };
   dialog.querySelector('[data-intake-close]').onclick=()=>dialog.close();
   dialog.addEventListener('cancel',event=>{if(photoBusy||busy)event.preventDefault();});

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lattenspecialist-v187-naam-telefoon';
+const CACHE_NAME = 'lattenspecialist-v188-beheer-eenvoudig';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -14,7 +14,7 @@ const APP_SHELL = [
   '/wax-comparison.css?v=20261214-1',
   '/homepage.js?v=3',
   '/maintenance-selection.js?v=20261216-wax-per-regel',
-  '/manual-maintenance.js?v=20261210-opslagwax',
+  '/manual-maintenance.js?v=20261216-eenvoudig',
   '/maintenance-guide-ui.js?v=20261101-gold-3',
   '/maintenance-guide.css?v=20261030-materials-3',
   '/work-instructions.js?v=20261030-premium-1',
@@ -40,11 +40,11 @@ const APP_SHELL = [
   '/customer-status.css',
   '/customer-app.js?v=20261210-opslagwax-1',
   '/pwa-install.js?v=1',
-  '/beheer.js?v=20261210-opslagwax',
+  '/beheer.js?v=20261216-eenvoudig',
   '/admin-team.js?v=1',
   '/team.css?v=1',
   '/admin-metrics.css?v=1',
-  '/admin-operations.js?v=20261111-request-scan',
+  '/admin-operations.js?v=20261216-eenvoudig',
   '/admin-operations.css?v=20261111-header-tabs',
   '/admin-operations-extra.css?v=1',
   '/vendor/qrcode.js',

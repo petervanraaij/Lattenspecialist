@@ -151,7 +151,7 @@
     }
     const running=active(step), resumed=paused(step);
     const state=running||resumed?'is-active':actionable?'is-next':'is-locked';
-    const title=`<div class="workflow-step-head"><h4>${escape(!isTraining&&step.code==='finish' ? "Eindcontrole en opleverfoto’s" : step.title)}</h4><span>${running?'Bezig':resumed?'Gepauzeerd':actionable?'Volgende stap':'Wacht'}</span></div>`;
+    const title=`<div class="workflow-step-head"><h4>${escape(!isTraining&&step.code==='finish' ? "Eindcontrole · foto’s optioneel" : step.title)}</h4><span>${running?'Bezig':resumed?'Gepauzeerd':actionable?'Volgende stap':'Wacht'}</span></div>`;
     const supplies=[...step.requirements.map(requirementLabel),...(step.guide?.supplies||[])];
     const needs=supplies.length?`<div class="workflow-needs" aria-label="Benodigdheden"><strong>Nodig</strong>${[...new Set(supplies)].map(item=>`<span>${escape(item)}</span>`).join('')}</div>`:'';
     const instructions=running?`<p class="workflow-instruction">${escape(step.instruction)}</p>${needs}${window.LSMaintenanceGuide?.instruction(step,false,{referencesOnly:true})||''}<div class="workflow-timing">${timing(step)}</div><details data-step-warehouse><summary>Uit magazijn gepakt</summary><div data-step-warehouse-content></div></details>${finishForm(step)}`:'';

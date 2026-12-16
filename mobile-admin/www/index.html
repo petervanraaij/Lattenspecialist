@@ -9,7 +9,7 @@
   <link rel="icon" href="images/badge.webp" type="image/webp">
   <link rel="apple-touch-icon" href="images/app-icon-192.png">
   
-  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="stylesheet" href="styles.css?v=23">
   <link rel="stylesheet" href="admin-metrics.css?v=1">
   <link rel="stylesheet" href="team.css?v=20261109-alerts">
   <link rel="stylesheet" href="admin-operations.css?v=20261111-mobile-header">
@@ -96,12 +96,11 @@
 
   <dialog id="manualRequestDialog" class="manual-request-dialog" aria-labelledby="manualRequestTitle">
     <form id="manualRequestForm">
-      <div class="manual-request-head"><div><span class="eyebrow">Snelle invoer</span><h2 id="manualRequestTitle">Nieuwe onderhoudsaanvraag</h2><p>Voor aanvragen via telefoon, WhatsApp, e-mail of persoonlijk contact.</p></div><button type="button" class="manual-request-close" aria-label="Sluiten">×</button></div>
+      <div class="manual-request-head"><div><span class="eyebrow">Snelle invoer</span><h2 id="manualRequestTitle">Nieuwe aanvraag</h2><p>Voor aanvragen via telefoon, WhatsApp, e-mail of persoonlijk contact.</p></div><button type="button" class="manual-request-close" aria-label="Sluiten">×</button></div>
       <div class="manual-request-grid">
         <label><span>Binnengekomen via</span><select name="sourceChannel" required><option>Telefoon</option><option>WhatsApp</option><option>E-mail</option><option>Persoonlijk</option><option>Anders</option></select></label>
         <label><span>Naam</span><input name="name" autocomplete="name" required></label>
         <label><span>Telefoonnummer</span><input name="phone" type="tel" autocomplete="tel" required></label>
-        <label><span>E-mail <small>(optioneel)</small></span><input name="email" type="email" autocomplete="email"></label>
         <label><span>Servicecode voor klant <small>(optioneel)</small></span><div class="admin-code-row"><span id="manualServicePrefix"></span><input name="serviceCodeSuffix" placeholder="Bijv. ABC123" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" pattern="[A-Z0-9]{6}" aria-describedby="manualServiceCodeHint"></div><small id="manualServiceCodeHint">Jaar en maand worden automatisch ingevuld. Vul zelf zes letters of cijfers in.</small></label>
         <label><span>Gewenste brengdatum (optioneel)</span><input name="pickupDate" type="date"></label>
         <label><span>Voorkeursmoment</span><select name="planningMoment"><option value="">Nog afspreken</option><option>Ochtend, op afspraak</option><option>Middag, op afspraak</option><option>Avond, op afspraak</option></select></label>
@@ -138,10 +137,10 @@
   <script src="vendor/html5-qrcode.min.js"></script>
   <script src="admin-team.js?v=3"></script>
   <script src="admin-inventory.js?v=20261111-workshop-tools"></script>
-  <script src="maintenance-guide-ui.js?v=20261112-single-checklist"></script><script src="tool-images.js?v=20261101-1"></script><script src="work-instructions.js?v=20261101-gallery-1"></script><script src="material-photos.js?v=20261112-late-delivery-photos"></script><script src="admin-dossiers.js?v=20261111-phone-link"></script><script src="medewerkers-warehouse.js?v=20261112-step-checklist"></script><script src="admin-workplace-planning.js?v=3"></script><script src="admin-workplace.js?v=6"></script><script src="admin-operations.js?v=20261112-workstep-focus"></script>
-  <script src="maintenance-selection.js?v=20261109-techniques-1"></script><script src="treatment-overview.js?v=20261112-grouped-workflow"></script><script src="manual-maintenance.js?v=20261111-package-description"></script>
-  <script src="medewerkers-workflow.js?v=20261112-grouped-workflow"></script>
-  <script src="beheer.js?v=20261112-late-delivery-photos"></script>
+  <script src="maintenance-guide-ui.js?v=20261112-single-checklist"></script><script src="tool-images.js?v=20261101-1"></script><script src="work-instructions.js?v=20261101-gallery-1"></script><script src="material-photos.js?v=20261112-late-delivery-photos"></script><script src="admin-dossiers.js?v=20261111-phone-link"></script><script src="medewerkers-warehouse.js?v=20261112-step-checklist"></script><script src="admin-workplace-planning.js?v=3"></script><script src="admin-workplace.js?v=6"></script><script src="admin-operations.js?v=20261216-eenvoudig"></script>
+  <script src="maintenance-selection.js?v=20261216-wax-per-regel"></script><script src="treatment-overview.js?v=20261216-wax-per-regel"></script><script src="manual-maintenance.js?v=20261216-eenvoudig"></script>
+  <script src="medewerkers-workflow.js?v=20261216-fotos-optioneel"></script>
+  <script src="beheer.js?v=20261216-eenvoudig"></script>
   <script src="native.js"></script>
 </body>
 </html>
