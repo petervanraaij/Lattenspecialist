@@ -14,6 +14,10 @@ npm run sync
 
 Installeer voor het genereren van de appafbeeldingen eenmalig Pillow 12.3.0 voor Python. `npm run prepare:assets` maakt alle Android- en iPhone-formaten van het bestaande Lattenspecialist-icoon. `npm run sync` kopieert de actuele beheerpagina, scripts en styling naar de app en werkt daarna Android en iOS bij.
 
+## Update 1.8.48 (69) · 16 december 2026
+
+Slijpbeurten vermelden expliciet de belagzijde én zijkant van de staalkanten. Behandelingen en prijzen blijven gelijk.
+
 ## Update 1.8.47 (68) · 16 december 2026
 
 Onderhoudsteksten verduidelijkt naar belagstructuur vrijborstelen en polijsten. De vijf behandelingen, prijzen, widgets en bediening blijven gelijk. Foto’s blijven optioneel.

@@ -21,7 +21,7 @@ const PACKAGE_NAMES={standaard_slijpen:'Seizoensklaar',standaard_wax:'Tussen sei
 const PACKAGE_CODES={opslagwax:'wax_only',basis_wax:'wax_only',basis_slijpen:'wax_file',standaard_wax:'wax_only',standaard_slijpen:'gold',slijpen:'file_only',brons:'wax_only',zilver:'wax_file',goud:'gold',platinum:'platinum'};
 const WAX_SKUS={beta:'24057',alpha:'24101',ultra:'24121',performance:'27933'};
 const WAX_NAMES={beta:'BetaMix Red',alpha:'AlphaMix Yellow',ultra:'UltraMix Blue',performance:'Performance Purple'};
-const EXTRA_PACKAGES={edges:{name:'Los kanten slijpen',code:'file_only'},repair:{name:'Losse belagreparatie',code:'repair_only'},complex:{name:'Complexe belagreparatie',code:'repair_only'},bindings:{name:'Bindingenservice',code:'binding_only'}};
+const EXTRA_PACKAGES={edges:{name:'Los staalkanten aan belag- én zijkant slijpen',code:'file_only'},repair:{name:'Losse belagreparatie',code:'repair_only'},complex:{name:'Complexe belagreparatie',code:'repair_only'},bindings:{name:'Bindingenservice',code:'binding_only'}};
 const validQuantity=value=>Number.isInteger(value)&&value>=0&&value<=20;
 function legacyPackageCode(name){const value=String(name||'').toLowerCase();if(value==='seizoensklaar')return'gold';if(['tussen seizoen door compleet','tussen seizoen door bijvullen','na het seizoen'].includes(value))return'wax_only';if(value.startsWith('basis ')||value.startsWith('standaard '))return value.includes('slijpen')?'wax_file':'wax_only';if(value.includes('platinum'))return'platinum';if(value.includes('goud'))return'gold';if(value.includes('zilver'))return'wax_file';if(value.includes('brons')||value.includes('slijp'))return'file_only';if(value.includes('koper')||value.includes('wax'))return'wax_only';if(value.includes('repar'))return'repair_only';return'custom';}
 function waxSkuFrom(value){const text=String(value||'').toLowerCase();if(text.includes('alpha')||text.includes('yellow')||text.includes('warm'))return'24101';if(text.includes('ultra')||text.includes('blue')||text.includes('koud'))return'24121';if(text.includes('performance')||text.includes('purple')||text.includes('hard'))return'27933';return'24057';}
@@ -58,7 +58,7 @@ export function definitionFor(material){
  if(hasRepair)add('repair','Belag repareren','Reinig de beschadiging, vul deze met de gekozen repair-strip en werk de plek vlak af.','repair',['24408','24409','25635']);
  if(hasFiling){
   const filingItems=['20551','24498','25521','25564','24684'];
-  if(options.premiumFiling&&!material.is_training)add('filing_premium',options.serviceTier==='legacy'?'Slijpen en premium afwerken':'Kanten slijpen en zorgvuldig afwerken','Slijp op de afgesproken hoek en werk de kanten fijn af.','filing',filingItems);
+  if(options.premiumFiling&&!material.is_training)add('filing_premium',options.serviceTier==='legacy'?'Slijpen en premium afwerken':'Staalkanten aan belag- én zijkant slijpen en zorgvuldig afwerken','Slijp op de afgesproken hoek en werk de kanten fijn af.','filing',filingItems);
   else{
    add('filing','Kanten vijlen en slijpen','Werk zijwand en kanten gecontroleerd af. Gebruik alleen de vijlen en slijphulpen die je werkelijk inzet.','filing',filingItems);
    if(options.premiumFiling){

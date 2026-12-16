@@ -179,8 +179,8 @@
 
   const packageWork = new Map([
     ['koper','waxen'],
-    ['brons','kanten slijpen'],
-    ['zilver','waxen en kanten slijpen'],
+    ['brons','staalkanten aan belag- én zijkant slijpen'],
+    ['zilver','waxen en staalkanten aan belag- én zijkant slijpen'],
     ['goud','waxen en premium slijpen'],
     ['platinum','waxen, premium slijpen en lichte belagreparaties']
   ]);
