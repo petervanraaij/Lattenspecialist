@@ -44,11 +44,8 @@
   const totalWithExtras=()=>{
     if(selectedService()!=='Onderhoud')return null;
     if(maintenanceSelection)return selectionModel.estimate(maintenanceSelection).total+extraOptions().total;
-    const id=Object.keys(selectionModel.packages).find(key=>selectionModel.packages[key]===getValue('package'));
-    if(!id||!['Ski','Snowboard'].includes(getValue('material')))return null;
-    const value=selectionModel.empty(), amount=Number(getValue('amount'));
-    value.p[id]={s:getValue('material')==='Ski'?amount:0,b:getValue('material')==='Snowboard'?amount:0,w:id==='slijpen'?'none':id==='opslagwax'?'beta':form.elements.performanceWax.selectedOptions[0]?.dataset.wax||'beta',u:needsRush(),...(form.elements.premiumFiling?.checked&&id!=='brons'?{f:true}:{})};
-    const estimate=selectionModel.estimate(value);
+    const value=singleSelection();
+    const estimate=value&&selectionModel.estimate(value);
     return estimate?estimate.total+extraOptions().total:null;
   };
   const formatDate = value => {
@@ -99,7 +96,7 @@
         lines.push(`Totaal vanaf: ${selectionModel.estimate(maintenanceSelection).formatted}`);
       }
       else {
-        lines.push(`Materiaal: ${getValue('material')}`, `Aantal: ${getValue('amount')}`, `Pakket: ${getValue('package') || 'Nog kiezen'}`);
+        lines.push(`Ski’s (paren): ${getValue('skiCount')}`, `Snowboards: ${getValue('snowboardCount')}`, `Pakket: ${getValue('package') || 'Nog kiezen'}`);
         if (!sharpeningOnly()) lines.push(`Wax: ${getValue('performanceWax') || 'Holmenkol BetaMix Red (standaard inbegrepen)'}`);
       }
       if(!maintenanceSelection&&form.elements.premiumFiling?.checked)lines.push('Premium slijpen: Racing File S en World Cup-diamant medium · + € 7,50 per materiaal');
@@ -117,15 +114,15 @@
   };
   function singleSelection(){
     const id=Object.keys(selectionModel.packages).find(key=>selectionModel.packages[key]===getValue('package'));
-    if(!id||!['Ski','Snowboard'].includes(getValue('material')))return null;
-    const value=selectionModel.empty();value.p[id]={s:getValue('material')==='Ski'?Number(getValue('amount')):0,b:getValue('material')==='Snowboard'?Number(getValue('amount')):0,w:id==='slijpen'?'none':id==='opslagwax'?'beta':form.elements.performanceWax.selectedOptions[0]?.dataset.wax||'beta',u:needsRush(),...(id!=='brons'&&form.elements.premiumFiling?.checked?{f:true}:{})};return selectionModel.normalize(value);
+    if(!id)return null;
+    const value=selectionModel.empty();value.p[id]={s:Number(getValue('skiCount')),b:Number(getValue('snowboardCount')),w:id==='slijpen'?'none':id==='opslagwax'?'beta':form.elements.performanceWax.selectedOptions[0]?.dataset.wax||'beta',u:needsRush(),...(id!=='brons'&&form.elements.premiumFiling?.checked?{f:true}:{})};return selectionModel.normalize(value);
   }
   function updateTreatmentOverview(){
     const value=maintenanceSelection||singleSelection();
     let scope=document.querySelector('#requestTreatmentOverview');if(!scope){scope=document.createElement('div');scope.id='requestTreatmentOverview';summary.after(scope);}
     if(window.LSTreatmentOverview)scope.innerHTML=selectedService()==='Onderhoud'?window.LSTreatmentOverview.render(window.LSTreatmentOverview.selection(value,{intensiveCount:Number(form.elements.firstWaxCount.value)||0})):'';
   }
-  const baseSelectionNotes = () => selectedService() !== 'Onderhoud' ? '' : maintenanceSelection ? selectionModel.notes(maintenanceSelection) : form.elements.premiumFiling?.checked&&singleSelection()?selectionModel.notes(singleSelection()):sharpeningOnly() ? 'Alleen kanten slijpen en tunen; geen wax.' : `Waxkeuze: ${getValue('performanceWax') || 'Holmenkol BetaMix Red (standaard inbegrepen)'}`;
+  const baseSelectionNotes = () => selectedService() !== 'Onderhoud' ? '' : maintenanceSelection ? selectionModel.notes(maintenanceSelection) : (form.elements.premiumFiling?.checked||getValue('material')==='Meerdere / combinatie')&&singleSelection()?selectionModel.notes(singleSelection()):sharpeningOnly() ? 'Alleen kanten slijpen en tunen; geen wax.' : `Waxkeuze: ${getValue('performanceWax') || 'Holmenkol BetaMix Red (standaard inbegrepen)'}`;
   const selectionNotes = () => selectedService()!=='Onderhoud'?'':[serviceOptions.compactNote(baseSelectionNotes()),extraOptions().note,planningNote()].filter(Boolean).join(' | ');
   function currentEditingSelection(){
     const value=selectionModel.normalize(maintenanceSelection);
@@ -142,17 +139,18 @@
     return value;
   }
   const updateForm = () => {
-    if (form.classList.contains('quick-booking')) {
-      form.elements.amount.previousElementSibling.textContent=getValue('material')==='Snowboard'?'Aantal snowboards':'Aantal paren ski’s';
+    if (!maintenanceSelection) {
+      const skis=Number(getValue('skiCount')), boards=Number(getValue('snowboardCount'));
+      form.elements.material.value=skis&&boards?'Meerdere / combinatie':boards?'Snowboard':'Ski';
+      form.elements.amount.value=skis+boards;
+      form.elements.skiCount.setCustomValidity(skis+boards<1?'Vul minstens één paar ski’s of één snowboard in.':skis+boards>20?'Kies maximaal 20 materialen in totaal.':'');
     }
-
-
-
     toggleFields(maintenanceFields, selectedService() === 'Onderhoud');
     toggleFields(rentalFields, selectedService() === 'Verhuur');
     toggleFields(maintenancePlanningFields, selectedService() === 'Onderhoud');
     toggleFields(rentalPlanningFields, selectedService() === 'Verhuur');
     singleMaintenanceFields.hidden = !!maintenanceSelection;
+    for (const name of ['skiCount','snowboardCount']) form.elements[name].disabled=!!maintenanceSelection;
     selectionPanel.hidden = !maintenanceSelection;
     form.elements.urgent.closest('label').hidden = !!maintenanceSelection;
     if (maintenanceSelection) {
@@ -268,7 +266,12 @@
     if (event.target.matches('[name="postcode"], [name="houseNumber"]')) scheduleAddressLookup();
     updateForm();
   });
-  form.addEventListener('change', () => { updateForm(); if (usesPickup()) lookupAddress(); });
+  form.addEventListener('change', event => {
+    if (!maintenanceSelection && ['material','amount'].includes(event.target.name)) {
+      form.elements.skiCount.value=getValue('material')==='Ski'?getValue('amount'):0;
+      form.elements.snowboardCount.value=getValue('material')==='Snowboard'?getValue('amount'):0;
+    }
+    updateForm(); if (usesPickup()) lookupAddress(); });
   form.querySelectorAll('.step-next').forEach(button => button.addEventListener('click', () => {
     clearStatus(); updateForm();
     if (!validateCurrentStep()) return;
@@ -295,7 +298,7 @@
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
     // Ignore trip data from older embedded app versions; appointments need no ski holiday details.
-    ['skidate','destination','conditions'].forEach(name=>{delete payload[name];});
+    ['skidate','destination','conditions','skiCount','snowboardCount'].forEach(name=>{delete payload[name];});
     payload.privacyConsent = formData.get('privacyConsent') === 'on';
     payload.whatsappConsent = formData.get('whatsappConsent') === 'on';
     if (selectedService() === 'Onderhoud') {

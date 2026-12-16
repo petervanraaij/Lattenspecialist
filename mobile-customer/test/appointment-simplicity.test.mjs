@@ -66,3 +66,17 @@ test('direct reservation needs only contact details and consent, with optional c
  assert.equal(posts.length,1);assert.match(posts[0].notes,/Brengen \d{4}-\d{2}-\d{2}; ophalen op afspraak/);const record=readAndValidateLattenspecialist(posts[0]).data;
  assert.equal(record.priceQuote.knownTotalCents,2495);assert.equal(posts[0].pickupDate,'In overleg');
 });
+
+test('two material rows price and submit ski pairs and snowboards together',async t=>{
+ const {w,d,f,posts}=setup(t,'https://lattenspecialist.nl/afspraak.html?pakket=Basis%20waxen');
+ change(w,f.elements.skiCount,'2');change(w,f.elements.snowboardCount,'1');
+ assert.match(d.querySelector('#reservationExtrasTotal').textContent,/64,85/);
+ assert.equal(f.elements.material.value,'Meerdere / combinatie');assert.equal(f.elements.amount.value,'3');
+ f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
+ assert.equal(posts.length,1);const value=JSON.parse(posts[0].maintenanceSelection);assert.equal(value.p.basis_wax.s,2);assert.equal(value.p.basis_wax.b,1);
+ assert.equal(readAndValidateLattenspecialist(posts[0]).data.priceQuote.knownTotalCents,6485);
+});
+test('material counts require at least one item and at most twenty, with no fractional or negative amounts',t=>{
+ const {w,f}=setup(t);for(const [ski,board]of [['0','0'],['20','1'],['-1','1'],['1.5','0']]){change(w,f.elements.skiCount,ski);change(w,f.elements.snowboardCount,board);assert.equal(f.checkValidity(),false);}
+ change(w,f.elements.skiCount,'0');change(w,f.elements.snowboardCount,'2');change(w,f.elements.package,'Basis waxen');assert.equal(f.checkValidity(),true);assert.equal(f.elements.material.value,'Snowboard');
+});
