@@ -14,6 +14,10 @@ npm run sync
 
 Installeer voor het genereren van de appafbeeldingen eenmalig Pillow 12.3.0 voor Python. `npm run prepare:assets` maakt alle Android- en iPhone-formaten van het bestaande Lattenspecialist-icoon. `npm run sync` kopieert de actuele beheerpagina, scripts en styling naar de app en werkt daarna Android en iOS bij.
 
+## Update 1.8.44 (65) · 16 december 2026
+
+Actuele basis-, standaard- en opslagwaxpakketten, aparte ski- en snowboardwax en correcte bindingentoeslag. De widget vult het gekozen materiaal alvast in. De overzichtswidget toont nieuw, te brengen, ontvangen en afgemeld. Inname opent geen verplicht fotoscherm meer; ontvangen aanvragen kunnen direct worden afgemeld. Foto’s blijven optioneel beschikbaar.
+
 ## Android
 
 ### Updatecontrole 1.8.1 (20)

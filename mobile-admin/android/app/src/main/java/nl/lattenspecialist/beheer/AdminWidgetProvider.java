@@ -77,15 +77,12 @@ public class AdminWidgetProvider extends AppWidgetProvider {
         if (records == null) return counts;
         for (int index = 0; index < records.length(); index++) {
             JSONObject record = records.optJSONObject(index);
-            if (record == null || !record.isNull("closedAt") && !record.optString("closedAt").isEmpty()) continue;
-            counts.open++;
+            if (record == null || !record.optString("deletedAt").isEmpty() && !record.isNull("deletedAt")) continue;
+            if (!record.isNull("closedAt") && !record.optString("closedAt").isEmpty()) { counts.customerBrings++; continue; }
             int step = Math.max(1, record.optInt("currentStep", 1));
             if (step == 1) counts.newRequests++;
-            if (step >= 3 || !"Onderhoud".equalsIgnoreCase(record.optString("service"))) continue;
-            int amount = Math.max(1, record.optInt("amount", 1));
-            String logistics = record.optString("logistics").toLowerCase(Locale.ROOT);
-            if (logistics.contains("gratis") && logistics.contains("ophalen")) counts.toCollect += amount;
-            else if (logistics.contains("zelf brengen")) counts.customerBrings += amount;
+            if (step < 3) counts.open++; else counts.toCollect++;
+
         }
         return counts;
     }
