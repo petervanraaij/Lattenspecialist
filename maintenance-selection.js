@@ -1,10 +1,10 @@
 (() => {
-  const packages = {opslagwax:'Opslagwax',basis_wax:'Basis waxen',basis_slijpen:'Basis waxen & slijpen',standaard_wax:'Standaard waxen',standaard_slijpen:'Standaard waxen & slijpen',slijpen:'Brons', brons:'Koper', zilver:'Zilver', goud:'Goud', platinum:'Platinum'};
+  const packages = {opslagwax:'Opslagwax',basis_wax:'Tussentijds bijwaxen',basis_slijpen:'Basis waxen & slijpen',standaard_wax:'Complete waxbeurt',standaard_slijpen:'Complete seizoensbeurt',slijpen:'Brons', brons:'Koper', zilver:'Zilver', goud:'Goud', platinum:'Platinum'};
   const waxes = {none:'Geen wax', beta:'BetaMix Red', alpha:'AlphaMix Yellow (ski + € 5,00 · snowboard + € 7,50)', ultra:'UltraMix Blue (ski + € 5,00 · snowboard + € 7,50)', performance:'Performance Purple (ski + € 5,00 · snowboard + € 7,50)'};
   const waxNotes = {none:'', beta:'BetaMix Red', alpha:'AlphaMix Yellow (ski + € 5,00 · snowboard + € 7,50)', ultra:'UltraMix Blue (ski + € 5,00 · snowboard + € 7,50)', performance:'Perf. +€5 ski/+€7,50 sb'};
   const extras = {edges:'Kanten slijpen en tunen', repair:'Kleine, oppervlakkige belagreparaties', complex:'Grotere of complexere reparaties', bindings:'Snowboardbindingen demonteren + monteren'};
   const extraNotes = {edges:'Kanten slijpen', repair:'Kleine reparaties', complex:'Complexe reparaties (prijs in overleg)', bindings:'Bindingen dem./mont.'};
-  const prices = {opslagwax:{s:14.95,b:19.95},basis_wax:{s:19.95,b:24.95},basis_slijpen:{s:34.95,b:39.95},standaard_wax:{s:24.95,b:29.95},standaard_slijpen:{s:42.45,b:47.45},
+  const prices = {opslagwax:{s:14.95,b:19.95},basis_wax:{s:19.95,b:24.95},basis_slijpen:{s:34.95,b:39.95},standaard_wax:{s:24.95,b:29.95},standaard_slijpen:{s:45,b:50},
     brons:{s:19.95,b:24.95},
     slijpen:{s:24.95,b:29.95},
     zilver:{s:34.95,b:39.95},

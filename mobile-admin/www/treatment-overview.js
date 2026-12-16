@@ -13,7 +13,7 @@
       if(scope.tier==='standaard')standard.push('Hot scraping: intensieve waxreiniging om oude waxresten en vervuiling zoveel mogelijk te verwijderen.');
       standard.push('Belag zorgvuldig schoonmaken en voorbereiden op de waxbeurt.');
       standard.push('Verzorgen met Holmenkol BetaMix hotwax, zorgvuldig afwerken en de bestaande structuur vrijborstelen.');
-      if(scope.tier==='standaard')standard.push('Belag polijsten: extra polijstafwerking van het glijvlak.');
+      standard.push('Belag polijsten voor een verzorgde afwerking.');
       if(scope.filing)standard.push(scope.tier==='standaard'?'Uitgebreide handmatige kantentuning, met hoogwaardige racing-diamantvijlen voor een extra fijne kantenafwerking.':'Kanten op de afgesproken hoek slijpen en zorgvuldig afwerken voor grip en controle.');
     }
     if(!scope.tier&&scope.filing)standard.push(...filing);
@@ -25,7 +25,7 @@
     if(waxes[scope.finishWax])extra.push({title:'Extra eindwax · '+waxes[scope.finishWax][0],fee:scope.tier||scope.finishWax==='performance'?'ski’s '+price(rates().purpleSki)+' · snowboard '+price(rates().purpleSnowboard):price(rates().extraEndWax)+' per materiaal',steps:['Eerst de rode basis aanbrengen, laten afkoelen en overtollige wax afschrapen. Base Brushing & Finishing: bestaande structuur vrijborstelen en belag polijsten.','Daarna de gekozen eindwax aanbrengen, laten afkoelen en overtollige wax afschrapen. Base Brushing & Finishing: bestaande structuur vrijborstelen en belag polijsten.',waxes[scope.finishWax][1]+'.']});
     if(scope.intensive)extra.push({title:'Hot Scraping – intensieve warmwaxreiniging',fee:price(rates().intensiveCleaning)+' per materiaal',steps:['Een vrijwillige aanvulling die je vooraf zelf kiest; normale voorbereiding blijft inbegrepen.','Bij Hot Scraping brengen we warme reinigingswax aan en schrapen we die af terwijl de wax nog warm is. Zo nemen we extra vuil en oude waxresten mee vóór de nieuwe waxbeurt.']});
     if(scope.tier)extra.filter(item=>item.title.startsWith('Extra eindwax')).forEach(item=>{item.steps=['Extra eindwax bovenop de BetaMix-basis, met een verzorgde borstelafwerking.',waxes[scope.finishWax][1]+'.'];});
-    if(scope.tier==='basis')extra.forEach(item=>{item.steps=item.steps.map(step=>step.replace(' en polijsten we het belag','').replace(' en belag polijsten',''));});
+
     return {title:scope.title||'Gekozen behandeling',standard,extra,training:!!scope.training,yellowPractice:!!scope.yellowPractice};
   }
   function selection(value,{intensiveCount=0}={}) {
@@ -39,7 +39,7 @@
     const wax=steps.find(step=>['practice_finish_wax','wax'].includes(step.code));
     const finish=skuKey(wax?.waxDetails?.sku || wax?.requiredItems?.find(i=>skuKey(i.sku))?.sku || '') || (/alpha|yellow/i.test(material.waxType||'')?'alpha':/ultra|blue/i.test(material.waxType||'')?'ultra':/purple|performance/i.test(material.waxType||'')?'performance':'beta');
     const base=has('base_wax')||steps.some(step=>['practice_wax','wax'].includes(step.code)&&(step.waxDetails?.sku==='24057'||step.requiredItems?.some(i=>i.sku==='24057')));
-    const tier=(material.package||'').startsWith('Basis ')?'basis':(material.package||'').startsWith('Standaard ')?'standaard':'';
+    const tier=((material.package||'').startsWith('Basis ')||material.package==='Tussentijds bijwaxen')?'basis':((material.package||'').startsWith('Standaard ')||['Complete waxbeurt','Complete seizoensbeurt'].includes(material.package))?'standaard':'';
     const result=group({title:material.package||'Deze opdracht',storage:material.package==='Opslagwax',tier,filing:has('filing')||has('filing_premium')||has('practice_filing'),wax:base,premium:has('filing_premium')||has('premium_file')||has('premium_diamond'),premiumIncluded:!!material.premiumIncluded,finishWax:finish!=='beta'&&wax?finish:'',intensive:!tier&&has('deep_clean'),structure:has('structure'),repair:has('repair')||has('practice_repair'),training:!!value.isTraining||!!value.summary?.isTraining,yellowPractice:has('practice_clean')});
     // Historical workplans describe their actual stored steps, never promise a newly inserted base layer.
     if(wax&&!base)result.standard.push('Voer de vastgelegde waxbewerking uit volgens de bewaarde instructie bij deze stap.');

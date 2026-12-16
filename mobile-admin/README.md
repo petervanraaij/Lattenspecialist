@@ -14,6 +14,10 @@ npm run sync
 
 Installeer voor het genereren van de appafbeeldingen eenmalig Pillow 12.3.0 voor Python. `npm run prepare:assets` maakt alle Android- en iPhone-formaten van het bestaande Lattenspecialist-icoon. `npm run sync` kopieert de actuele beheerpagina, scripts en styling naar de app en werkt daarna Android en iOS bij.
 
+## Update 1.8.45 (66) · 16 december 2026
+
+Drie behandelingen: tussentijds bijwaxen (€ 19,95 / € 24,95), complete waxbeurt met hot scraping (€ 24,95 / € 29,95) en complete seizoensbeurt met slijpen (€ 45 / € 50). Ski’s per paar / snowboard per stuk. Alle waxbeurten inclusief polijsten. Oude pakketten blijven voor bestaande opdrachten bewaard. Widgetmateriaalkeuze opent dezelfde nieuwe behandelingen. Foto’s blijven optioneel.
+
 ## Update 1.8.44 (65) · 16 december 2026
 
 Actuele basis-, standaard- en opslagwaxpakketten, aparte ski- en snowboardwax en correcte bindingentoeslag. De widget vult het gekozen materiaal alvast in. De overzichtswidget toont nieuw, te brengen, ontvangen en afgemeld. Inname opent geen verplicht fotoscherm meer; ontvangen aanvragen kunnen direct worden afgemeld. Foto’s blijven optioneel beschikbaar.

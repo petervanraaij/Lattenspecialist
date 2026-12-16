@@ -1,4 +1,6 @@
 (() => {
+  const oldPackageNames={'Basis waxen':'Tussentijds bijwaxen','Standaard waxen':'Complete waxbeurt','Standaard waxen & slijpen':'Complete seizoensbeurt'};
+  const bookingUrl=new URL(location.href);if(oldPackageNames[bookingUrl.searchParams.get('pakket')]){bookingUrl.searchParams.set('pakket',oldPackageNames[bookingUrl.searchParams.get('pakket')]);history.replaceState(null,'',bookingUrl);}
   const form = document.querySelector('#requestForm');
   if (!form) return;
   const config = window.LATTENSPECIALIST_BOOKING || {};
