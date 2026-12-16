@@ -110,3 +110,11 @@ test('only material rows with a quantity require a package',t=>{
  change(w,f.elements.snowboardCount,'1');assert.equal(f.checkValidity(),false);change(w,f.elements.snowboardPackage,'Standaard waxen');assert.equal(f.checkValidity(),true);
  change(w,f.elements.snowboardCount,'0');assert.equal(f.elements.snowboardPackage.disabled,true);change(w,f.elements.snowboardCount,'1');assert.equal(f.elements.snowboardPackage.value,'Standaard waxen');
 });
+
+test('same package can have different ski and snowboard wax, with matching server prices and workshop plans',async t=>{
+ const {w,d,f,posts}=setup(t,'https://lattenspecialist.nl/afspraak.html?pakket=Basis%20waxen');change(w,f.elements.snowboardCount,'1');change(w,f.elements.skiWax,'beta');change(w,f.elements.snowboardWax,'performance');
+ assert.equal(f.elements.skiWax.value,'beta');assert.match(d.querySelector('#reservationExtrasTotal').textContent,/59,90/);
+ f.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();assert.equal(posts.length,1);const value=JSON.parse(posts[0].maintenanceSelection);assert.equal(value.p.basis_wax.w,'beta');assert.equal(value.p.basis_wax.bw,'performance');assert.equal(readAndValidateLattenspecialist(posts[0]).data.priceQuote.knownTotalCents,5990);
+ const {materialPlans}=await import('../../worker/src/inventory.js');const plans=materialPlans(posts[0]);assert.match(plans.find(p=>p.kind==='Ski').waxType,/BetaMix/);assert.match(plans.find(p=>p.kind==='Snowboard').waxType,/Performance/);assert.match(posts[0].notes,/sb: Perf/);
+});
+

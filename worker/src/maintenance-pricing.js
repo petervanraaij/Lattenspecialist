@@ -6,8 +6,10 @@ export function maintenancePriceQuote(selection,extras={}){
  let cents=0,cleaning=0;
  for(const [id,p]of Object.entries(value.p)){
   cents+=p.s*prices[id][0]+p.b*prices[id][1];
-  if(['alpha','ultra'].includes(p.w))cents+=id.startsWith('basis_')||id.startsWith('standaard_')?p.s*500+p.b*750:(p.s+p.b)*250;
-  if(p.w==='performance')cents+=p.s*500+p.b*750;
+  for(const [count,wax,kind]of [[p.s,p.w,'s'],[p.b,p.bw||p.w,'b']]){
+   if(wax==='performance')cents+=count*(kind==='s'?500:750);
+   else if(['alpha','ultra'].includes(wax))cents+=count*(id.startsWith('basis_')||id.startsWith('standaard_')?(kind==='s'?500:750):250);
+  }
   if(p.f&&!['goud','platinum','standaard_slijpen'].includes(id))cents+=(p.s+p.b)*750;
   if(p.u)cents+=1000;
   cents+=(p.d||0)*750+(p.r||0)*750+(p.c||0)*500;cleaning+=p.c||0;
