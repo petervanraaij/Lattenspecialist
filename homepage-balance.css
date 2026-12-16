@@ -32,3 +32,10 @@
 .home-page #eindwax .wax-guide>.wax-card:nth-last-child(2){border-bottom:1px solid #ded6c6}
 .home-page #eindwax .wax-card::before{left:16px;top:24px;bottom:24px}
 }
+
+/* Compact questions without losing their clickable area. */
+.home-page .faq details{padding:0}
+.home-page .faq summary{padding:14px 0;min-height:48px;align-items:center}
+.home-page .faq .section-head{margin-bottom:8px}
+.home-page .faq details p{margin:0 0 16px}
+.home-page .faq-more{margin-top:16px}

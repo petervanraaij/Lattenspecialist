@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lattenspecialist-v196-verhalen-ruimte';
+const CACHE_NAME = 'lattenspecialist-v197-compacte-vragen';
 const APP_SHELL = [
   '/',
   '/hotwax-promo.css?v=20261216-4',
