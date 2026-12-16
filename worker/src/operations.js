@@ -143,7 +143,7 @@ const materialView = row => ({
   qrValue:`https://lattenspecialist.nl/medewerkers.html#scan=${encodeURIComponent(row.scan_token)}`
 });
 
-const setPackages = {'Opslagwax':'wax_only','Basis waxen':'wax_only','Basis waxen & slijpen':'wax_file','Standaard waxen':'wax_only','Standaard waxen & slijpen':'gold',Koper:'wax_only',Brons:'file_only',Zilver:'wax_file',Goud:'gold',Platinum:'platinum'};
+const setPackages = {'Tussentijds bijwaxen':'wax_only','Complete waxbeurt':'wax_only','Complete seizoensbeurt':'gold','Opslagwax':'wax_only','Basis waxen':'wax_only','Basis waxen & slijpen':'wax_file','Standaard waxen':'wax_only','Standaard waxen & slijpen':'gold',Koper:'wax_only',Brons:'file_only',Zilver:'wax_file',Goud:'gold',Platinum:'platinum'};
 async function editIssuedSet(db,id,raw,remove){
   const material=await db.prepare('SELECT * FROM materials WHERE id=?').bind(id).first();
   if(!material||material.is_training||material.internal_status==='material_removed')throw new OperationsError('Set niet gevonden.',404);
@@ -156,9 +156,9 @@ async function editIssuedSet(db,id,raw,remove){
   if(!remove){
     const purchasedPremium=options.premiumFiling&&!options.premiumIncluded;
     options.storageWax=packageName==='Opslagwax';
-    options.serviceTier=packageName.startsWith('Basis ')?'basis':packageName.startsWith('Standaard ')?'standaard':'legacy';
+    options.serviceTier=(packageName.startsWith('Basis ')||packageName==='Tussentijds bijwaxen')?'basis':(packageName.startsWith('Standaard ')||['Complete waxbeurt','Complete seizoensbeurt'].includes(packageName))?'standaard':'legacy';
     if(options.serviceTier!=='legacy')options.extraCleaning=options.serviceTier==='standaard';
-    options.premiumIncluded=['Goud','Platinum','Standaard waxen & slijpen'].includes(packageName);
+    options.premiumIncluded=['Goud','Platinum','Standaard waxen & slijpen','Complete seizoensbeurt'].includes(packageName);
     options.premiumFiling=options.premiumIncluded||(packageName!=='Koper'&&Boolean(purchasedPremium));
     if(packageName!=='Brons'&&!options.waxSku)options.waxSku='24057';
     if(options.storageWax){options.extraCleaning=false;options.premiumFiling=false;options.premiumIncluded=false;options.waxSku='24057';}
@@ -222,8 +222,8 @@ async function addSkiPair(db,raw){
   if(active.length+delta>20)throw new OperationsError('Een aanvraag kan maximaal 20 sets bevatten.');
   const stamp=now();
   const wax=packageName==='Brons'?'':'BetaMix Red';
-  const premium=['Goud','Platinum','Standaard waxen & slijpen'].includes(packageName);
-  const options=JSON.stringify({storageWax:packageName==='Opslagwax',serviceTier:packageName.startsWith('Basis ')?'basis':packageName.startsWith('Standaard ')?'standaard':'legacy',extraCleaning:packageName.startsWith('Standaard '),waxSku:wax?'24057':'',premiumIncluded:premium,premiumFiling:premium});
+  const premium=['Goud','Platinum','Standaard waxen & slijpen','Complete seizoensbeurt'].includes(packageName);
+  const options=JSON.stringify({storageWax:packageName==='Opslagwax',serviceTier:(packageName.startsWith('Basis ')||packageName==='Tussentijds bijwaxen')?'basis':(packageName.startsWith('Standaard ')||['Complete waxbeurt','Complete seizoensbeurt'].includes(packageName))?'standaard':'legacy',extraCleaning:(packageName.startsWith('Standaard ')||['Complete waxbeurt','Complete seizoensbeurt'].includes(packageName)),waxSku:wax?'24057':'',premiumIncluded:premium,premiumFiling:premium});
   const newSets=Array.from({length:Math.max(delta,0)},()=>({id:crypto.randomUUID(),token:randomHex(24),code:'LSM-'+randomHex(3).toUpperCase()}));
   const remove=skis.slice(target).map(item=>item.id);
   const mutation=delta>0

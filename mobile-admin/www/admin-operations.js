@@ -215,7 +215,7 @@ if(window.AdminSecurity?.locked&&!['orders','instructions','workplace','work-que
     <button type="button" class="btn btn-dark" data-save-material-code>Code vervangen</button>
     <button type="button" class="btn btn-dark" data-owner-workplan="${escape(item.id)}">Bekijk onderhoudsplan</button>
     <label>Pakket <select data-set-package>
-    ${[...new Set([item.package,'Basis waxen','Basis waxen & slijpen','Standaard waxen','Standaard waxen & slijpen','Opslagwax'])].map(name=>`<option${name===item.package?' selected':''}>${escape(name)}</option>`).join('')}
+    ${[...new Set([item.package,'Tussentijds bijwaxen','Complete waxbeurt','Complete seizoensbeurt'])].map(name=>`<option${name===item.package?' selected':''}>${escape(name)}</option>`).join('')}
     </select></label>
     <button type="button" class="btn btn-dark" data-save-set-package>Pakket wijzigen</button>
     <button type="button" class="btn btn-dark" data-remove-set>Set verwijderen</button>

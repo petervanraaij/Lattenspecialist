@@ -751,7 +751,7 @@
 
 /* Keep the four maintenance packages and storage wax on one desktop row. */
 .home-page .compact-offers .offer-grid--packages,
-.booking-choice-page .package-grid--packages { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.booking-choice-page .package-grid--packages { grid-template-columns:repeat(3,minmax(0,1fr)); }
 @media(max-width:1000px) {
   .home-page .compact-offers .offer-grid--packages,
   .booking-choice-page .package-grid--packages { grid-template-columns:repeat(2,minmax(0,1fr)); }

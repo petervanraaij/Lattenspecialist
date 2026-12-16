@@ -41,8 +41,8 @@ test('Wednesday bringing preferences cross the Dutch year boundary without promi
 });
 test('waxstick is the only separate checkout extra and never duplicates included standard hot scraping',async t=>{
  const page=appointment(t,'https://lattenspecialist.nl/afspraak.html?pakket=Standaard%20waxen');assert.equal(page.f.elements.firstWaxCount.value,'0');assert.equal(page.f.elements.firstWaxCount.type,'hidden');
- change(page.w,page.f.elements.waxstickCount,'2');assert.match(page.d.querySelector('#reservationExtrasTotal').textContent,/59,95/);await submit(page);
- assert.equal(page.posts.length,1);assert.equal(readAndValidateLattenspecialist(page.posts[0]).data.priceQuote.knownTotalCents,5995);
+ change(page.w,page.f.elements.waxstickCount,'2');assert.match(page.d.querySelector('#reservationExtrasTotal').textContent,/60,00/);await submit(page);
+ assert.equal(page.posts.length,1);assert.equal(readAndValidateLattenspecialist(page.posts[0]).data.priceQuote.knownTotalCents,6000);
 });
 test('invalid waxstick quantities cannot submit',async t=>{
  const page=appointment(t);for(const n of ['-1','1.5','21']){change(page.w,page.f.elements.waxstickCount,n);await submit(page);assert.equal(page.posts.length,0);}
