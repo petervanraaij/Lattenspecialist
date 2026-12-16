@@ -47,3 +47,10 @@ test('waxstick is the only separate checkout extra and never duplicates included
 test('invalid waxstick quantities cannot submit',async t=>{
  const page=appointment(t);for(const n of ['-1','1.5','21']){change(page.w,page.f.elements.waxstickCount,n);await submit(page);assert.equal(page.posts.length,0);}
 });
+
+test('first upcoming Wednesday is proposed and later choices survive regeneration',t=>{
+ const {w,f}=appointment(t),RealDate=w.Date;w.Date=class extends RealDate{constructor(...args){super(...(args.length?args:['2026-12-16T10:00:00Z']));}};
+ const select=f.elements.pickupDate;select.value='';w.LATTEN_SERVICE.dates(select);assert.equal(select.value,'2026-12-23');
+ select.value='2026-12-30';w.LATTEN_SERVICE.dates(select);assert.equal(select.value,'2026-12-30');
+ select.value='In overleg';w.LATTEN_SERVICE.dates(select);assert.equal(select.value,'In overleg');
+});

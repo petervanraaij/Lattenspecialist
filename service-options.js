@@ -13,7 +13,8 @@
       select.append(new Option(label(value),value));
     }
     select.append(new Option('Op afspraak · moment in overleg','In overleg'));
-    if ([...select.options].some(o=>o.value===chosen)) select.value=chosen;
+    if (chosen && [...select.options].some(o=>o.value===chosen)) select.value=chosen;
+    else select.selectedIndex=1;
   }
   function read(form, waxAmount) {
     const clean=form.elements.firstWaxCount, sticks=form.elements.waxstickCount;
