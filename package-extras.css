@@ -10,3 +10,9 @@
 @media(min-width:901px) and (max-width:1399px){.home-page .packages-with-extras .offer-grid--packages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.packages-with-extras{grid-template-columns:1fr}.package-extras{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.home-page .packages-top>.container{width:calc(100% - 32px)}.package-extras{grid-template-columns:1fr}}
+
+@media(min-width:901px){
+ .packages-with-extras{align-items:stretch}
+ .packages-with-extras>.offer-grid,.packages-with-extras>.package-extras{align-self:stretch}
+ .packages-with-extras>.package-extras{grid-template-rows:repeat(4,1fr)}
+}
