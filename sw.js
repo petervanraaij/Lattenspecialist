@@ -1,6 +1,6 @@
-const CACHE_NAME = 'lattenspecialist-v201-compacte-extra-blokken';
+const CACHE_NAME = 'lattenspecialist-v202-extra-gelijke-hoogte';
 const APP_SHELL = [
-  '/package-extras.css?v=20261216-2',
+  '/package-extras.css?v=20261216-3',
   '/public-spacing.css?v=20261216-2',
   '/',
   '/hotwax-promo.css?v=20261216-4',
