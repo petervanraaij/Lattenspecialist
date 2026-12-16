@@ -20,7 +20,7 @@ function appointment(t,url='https://lattenspecialist.nl/afspraak.html?pakket=Bas
  w.turnstile={render:()=>1,getResponse:()=> 'synthetic-token',reset:()=>{}};
  w.fetch=async(url,config={})=>{assert.equal(config.method,'POST','No retired pickup-availability request is needed');posts.push(JSON.parse(config.body));return{ok:true,json:async()=>({ok:true,reference:'LS-2611-TEST01',confirmationSent:true})};};
  [selection,options,booking].forEach(code=>w.eval(code));d.querySelector('script[src*=turnstile]').dispatchEvent(new w.Event('load'));
- const f=d.getElementById('requestForm');f.elements.name.value='Fictieve klant';f.elements.phone.value='0612345678';f.elements.email.value='fixture@example.test';f.elements.privacyConsent.checked=true;
+ const f=d.getElementById('requestForm');f.elements.name.value='Fictieve klant';f.elements.phone.value='0612345678';f.elements.privacyConsent.checked=true;
  change(w,f.elements.pickupDate,'In overleg');
  return{w,d,f,posts};
 }

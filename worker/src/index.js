@@ -140,7 +140,7 @@ const readAndValidateLattenspecialist = (raw, trustedAdmin = false) => {
   };
   if (data.website) return {data, spam: true};
   if (!['Onderhoud', 'Verhuur'].includes(data.service)) throw new ValidationError('Kies onderhoud of verhuur.');
-  if (!data.name || !data.phone || (!trustedAdmin && !data.quickReservation && !data.email)) throw new ValidationError(trustedAdmin || data.quickReservation ? 'Vul naam en telefoonnummer in.' : 'Vul naam, telefoonnummer en e-mailadres in.');
+  if (!data.name || !data.phone || (!trustedAdmin && data.service !== 'Onderhoud' && !data.quickReservation && !data.email)) throw new ValidationError(trustedAdmin || data.quickReservation || data.service==='Onderhoud' ? 'Vul naam en telefoonnummer in.' : 'Vul naam, telefoonnummer en e-mailadres in.');
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) throw new ValidationError('Controleer het e-mailadres.');
   if (data.service === 'Onderhoud' && (!data.material || !/^\d{1,2}$/.test(data.amount) || Number(data.amount) < 1 || Number(data.amount) > 20 || !data.package)) throw new ValidationError('Controleer het materiaal, aantal en pakket.');
   if (data.service === 'Onderhoud' && !validMaintenanceSelection(data.maintenanceSelection)) throw new ValidationError('De gekozen onderhoudspakketten of meerwerken zijn ongeldig.');
@@ -757,8 +757,8 @@ const application = {
       }
       await sendLattenspecialistEmail(result.data, reference, env);
       await saveLattenspecialistReservation(result.data, reference, env, ctx);
-      let confirmationSent = true;
-      try { await sendCustomerConfirmationEmail(result.data, reference, env); } catch { confirmationSent = false; }
+      let confirmationSent = null;
+      if(result.data.email){confirmationSent=true;try { await sendCustomerConfirmationEmail(result.data, reference, env); } catch { confirmationSent = false; }}
       return json({ok: true, reference, confirmationSent}, 202, origin);
     } catch (error) {
       const validation = error instanceof ValidationError;

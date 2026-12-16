@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lattenspecialist-v186-wax-per-regel';
+const CACHE_NAME = 'lattenspecialist-v187-naam-telefoon';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -30,7 +30,7 @@ const APP_SHELL = [
   '/images/pierfinity-digital.png',
   '/script.js?v=10',
   '/booking-config.js?v=2',
-  '/booking.js?v=20261216-wax-per-regel',
+  '/booking.js?v=20261216-naam-telefoon',
   '/service-options.js?v=20261216-woensdag',
   '/test-reservation-modal.js?v=20261101-gold-3',
   '/images/holmenkol-natural-skiwax-stick.png',
